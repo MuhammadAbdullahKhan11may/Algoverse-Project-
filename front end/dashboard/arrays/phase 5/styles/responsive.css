@@ -1,0 +1,12 @@
+/* Phase 5 responsive rules (layout shell breakpoints come from Phase 1's responsive.css, the
+   array row's phone sizing from Phase 3's, and the shared ins-* pieces from Phase 4's). */
+
+@media (max-width: 639.98px) {
+  .del-viz .sort-stage { --pointer-h: 64px; }
+  .del-workspace .code__watch.code__watch--custom,
+  .del-workspace .code__watch.code__watch--custom:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .del-select { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}

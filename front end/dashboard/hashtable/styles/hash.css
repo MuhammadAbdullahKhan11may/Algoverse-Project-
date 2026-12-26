@@ -1,0 +1,131 @@
+/* Hash-table diagram. Cards, inputs, playback, banner, result and the state colours of the entries
+   are the shared ones (stack.css and the Array styles). Every colour is a Theme token. */
+
+.hsh-notice { margin-top: 12px; line-height: 1.55; }
+.hsh-canvas { display: flex; flex-direction: column; gap: 12px; }
+
+/* The calculation and the probe sequence */
+.hsh-calc { display: flex; flex-direction: column; gap: 6px; font-family: var(--d-mono); font-size: 13px; line-height: 1.5; color: var(--text-body); }
+.hsh-calc p { margin: 0; overflow-wrap: anywhere; }
+.hsh-calc p:first-child > span { margin-right: 6px; color: var(--text-muted); }
+.hsh-calc__now { display: flex; flex-direction: column; color: var(--text-strong); font-weight: 600; min-height: 40px; }
+.hsh-calc__row { min-height: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.hsh-path { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0 16px 0 0; list-style: none; }
+.hsh-path li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 40px;
+  min-height: 38px;
+  padding: 2px 8px;
+  border: 1.5px solid var(--accent-text);
+  border-radius: 8px;
+  background: var(--cell-bg);
+  color: var(--text-strong);
+  line-height: 1.25;
+}
+.hsh-path li:not(:last-child)::after { content: '→'; position: absolute; right: -16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.hsh-path small { font-size: 11px; color: var(--text-body); }
+.hsh-path .is-collision { border-color: var(--rose-color); background: linear-gradient(rgb(var(--rose-rgb) / 0.16) 0 0), var(--cell-bg); }
+.hsh-path .is-tombstone { border-color: var(--neutral-color); border-style: dashed; }
+.hsh-path .is-free, .hsh-path .is-match { border-color: var(--success-color); background: linear-gradient(rgb(var(--success-rgb) / 0.14) 0 0), var(--cell-bg); }
+.hsh-held { display: flex; align-items: center; gap: 8px; }
+.hsh-held small { font-size: 11.5px; color: var(--text-muted); }
+
+/* An entry: the key, and its value below it */
+.hsh-entry { position: relative; top: 0; flex: none; width: 60px; height: 36px; align-content: center; line-height: 1; }
+.hsh-entry__key { font-size: 15px; line-height: 17px; }
+.hsh-entry__value { font-size: 11.5px; font-weight: 500; line-height: 13px; }
+
+/* The table: a margin for the pointer, then one row per bucket or slot */
+.hsh-stage { overflow-y: auto; max-height: 480px; padding: 12px 14px 12px 8px; }
+.hsh-table { --row-h: 42px; position: relative; width: max-content; min-width: 100%; padding-left: 66px; }
+.hsh-row { display: flex; align-items: center; height: var(--row-h); }
+.hsh-index {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
+  border: 1.5px solid var(--cell-border-dim);
+  border-right: 0;
+  border-radius: 7px 0 0 7px;
+  background: var(--cell-bg-dim);
+  font-family: var(--d-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hsh-pointer { position: absolute; left: 0; top: 0; width: 64px; height: var(--row-h); display: grid; align-items: center; }
+.hsh-pointer > span {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  padding-right: 8px;
+  background: var(--accent-fill-2);
+  color: var(--on-fill);
+  font-family: var(--d-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%);
+}
+.hsh-row.is-at .hsh-index { border-color: var(--accent-text); color: var(--text-strong); font-weight: 700; }
+.hsh-row.is-home .hsh-index { background: linear-gradient(rgb(var(--accent-rgb) / 0.22) 0 0), var(--cell-bg); color: var(--text-strong); }
+.hsh-row.is-collision .hsh-index { border-color: var(--rose-color); background: linear-gradient(rgb(var(--rose-rgb) / 0.2) 0 0), var(--cell-bg); color: var(--text-strong); font-weight: 700; }
+.hsh-row.is-free .hsh-index, .hsh-row.is-match .hsh-index, .hsh-row.is-stored .hsh-index { border-color: var(--success-color); background: linear-gradient(rgb(var(--success-rgb) / 0.18) 0 0), var(--cell-bg); color: var(--text-strong); }
+.hsh-row.is-visited .hsh-index { border-color: var(--teal-color); }
+
+/* Open addressing */
+.hsh-slot { position: relative; flex: none; width: 104px; height: 36px; border: 1.5px solid var(--cell-border-dim); border-radius: 0 7px 7px 0; }
+.hsh-slot.is-empty { border-style: dashed; }
+.hsh-slot.is-deleted, .hsh-swatch-tombstone { border-color: var(--neutral-color); background: repeating-linear-gradient(135deg, rgb(var(--neutral-rgb) / 0.3) 0 3px, transparent 3px 8px); }
+.hsh-slot__state { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--d-mono); font-size: 11.5px; color: var(--text-muted); }
+.hsh-slot.is-deleted .hsh-slot__state { inset: 7px 18px; border-radius: 5px; background: var(--cell-bg); color: var(--text-strong); font-weight: 600; }
+.hsh-slot__entry { position: absolute; inset: -1.5px; }
+.hsh-slot__entry .hsh-entry { width: 100%; height: 36px; border-radius: 0 7px 7px 0; }
+.hsh-note { margin-left: 10px; font-family: var(--d-mono); font-size: 12px; color: var(--text-body); white-space: nowrap; }
+.hsh-row.is-collision .hsh-note { color: var(--rose-text); }
+
+/* Separate chaining */
+.hsh-bucket { flex: none; display: grid; place-items: center; width: 40px; height: 36px; border: 1.5px solid var(--cell-border-dim); border-radius: 0 7px 7px 0; font-family: var(--d-mono); font-size: 11.5px; color: var(--text-muted); }
+.hsh-bucket.is-null { border-style: dashed; }
+.hsh-dot { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--link-color); }
+.hsh-chain { position: relative; flex: none; height: 36px; }
+.hsh-node { position: absolute; left: 0; top: 0; display: flex; align-items: center; height: 36px; }
+.hsh-arrow { position: relative; flex: none; width: 20px; height: 2px; background: var(--link-color); }
+.hsh-arrow::after { content: ''; position: absolute; right: 0; top: -4px; border-left: 7px solid var(--link-color); border-block: 5px solid transparent; }
+/* The pointer that the step has just written */
+.hsh-arrow.is-changed { height: 3px; background: var(--link-changed); }
+.hsh-arrow.is-changed::after { top: -3.5px; border-left-color: var(--link-changed); }
+.hsh-bucket.is-changed, .hsh-next.is-changed { border: 2px solid var(--link-changed); color: var(--text-strong); }
+.is-changed > .hsh-dot { background: var(--link-changed); }
+.hsh-node .hsh-entry { width: 54px; border-radius: 7px 0 0 7px; }
+.hsh-next { flex: none; display: grid; place-items: center; width: 34px; height: 36px; border: 1.5px solid var(--cell-border); border-left: 0; border-radius: 0 7px 7px 0; background: var(--cell-bg-dim); }
+.hsh-next__null { font-family: var(--d-mono); font-size: 11px; color: var(--text-muted); }
+
+.hsh-swatch-empty { border-color: var(--neutral-color); border-style: dashed; }
+
+/* The sorted copy */
+.hsh-copy { display: flex; flex-direction: column; gap: 6px; }
+.hsh-copy__title { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+.hsh-copy__title strong { color: var(--text-strong); }
+.hsh-copy__stage { padding: 12px; }
+.hsh-copy__plane { position: relative; height: 56px; }
+.hsh-copy__item { position: absolute; left: 0; top: 0; }
+.hsh-copy__index { position: absolute; top: 40px; width: 60px; text-align: center; font-family: var(--d-mono); font-size: 11.5px; line-height: 15px; color: var(--text-muted); }
+.hsh-copy__none { font-family: var(--d-mono); font-size: 12px; color: var(--text-muted); }
+
+@media (max-width: 599.98px) {
+  .hsh-calc { font-size: 12px; }
+  .hsh-stage { max-height: 420px; padding: 10px 10px 10px 4px; }
+  .hsh-table { padding-left: 54px; }
+  .hsh-pointer { width: 52px; }
+  .hsh-pointer > span { font-size: 11px; padding-right: 6px; }
+  .hsh-index { width: 26px; }
+  .hsh-slot { width: 84px; }
+  .hsh-slot.is-deleted .hsh-slot__state { inset: 7px 10px; }
+  .hsh-path li { padding-inline: 5px; }
+  /* The result and the probe number below each other */
+  .hsh-note { display: grid; margin-left: 6px; font-size: 11px; line-height: 1.3; }
+  .hsh-note__sep { display: none; }
+}

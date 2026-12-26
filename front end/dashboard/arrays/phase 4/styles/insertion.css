@@ -1,0 +1,86 @@
+/* Phase 4 Array Insertion: workspace, operation selector, value / index fields, complexity extras.
+   The layout shell, cards, inputs and buttons are Phase 1's; the array row, banner, explanation,
+   variables, key slot and result panel reuse Phase 3's sorting styles. */
+
+/* State colours (the same palette as Phase 3, so the shared pieces look identical). */
+.ins-workspace {
+  --st-compare: var(--warning-color);
+  --st-swap: var(--rose-color);
+  --st-sorted: var(--success-color);
+  --st-active: var(--info-color);
+  --st-partial: var(--teal-color);
+  --st-right: var(--orange-color);
+  --st-target: var(--pink-color);
+}
+
+/* ---------- Operation selector (three cards, Phase 1 .trav-option look) ---------- */
+.ins-select { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ins-option { gap: 10px; padding: 11px 12px; }
+.ins-option .trav-option__icon { width: 34px; height: 34px; flex: none; }
+.ins-option .trav-option__icon svg { width: 18px; height: 18px; }
+.ins-option .trav-option__text { min-width: 0; }
+.ins-option__tagline { font-size: 12.3px; line-height: 1.35; color: var(--text-muted); }
+
+.ins-op-desc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgb(var(--accent-rgb) / 0.06);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
+}
+.ins-op-desc p { font-size: 13.8px; line-height: 1.6; color: var(--text-body); }
+.ins-op-desc strong { color: var(--text-primary); }
+.ins-op-desc .dash-btn { white-space: normal; height: auto; min-height: 32px; padding-block: 5px; text-align: left; }
+
+/* ---------- Value and index fields (inside the shared ArrayInput) ---------- */
+.ins-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.ins-fields.has-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ins-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgb(var(--surface-inset-rgb) / 0.6);
+  border: 1px solid var(--border-color);
+}
+.ins-field__label { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+.ins-field__label svg { width: 17px; height: 17px; color: var(--accent-text); }
+.ins-field__input { width: 100%; max-width: 200px; font-size: 16px; font-weight: 700; }
+.ins-field__input.is-invalid { border-color: var(--error-color); box-shadow: 0 0 0 3px rgb(var(--error-rgb) / 0.18); }
+.ins-field__hint { font-size: 12.8px; line-height: 1.5; color: var(--text-muted); }
+.ins-field__hint strong { color: var(--text-primary); font-family: var(--d-mono); }
+.ins-capacity { font-size: 12.5px; color: var(--text-muted); }
+
+/* ---------- Complexity extras ---------- */
+.ins-capacity-note {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgb(var(--info-rgb) / 0.07);
+  border: 1px solid rgb(var(--info-rgb) / 0.3);
+  font-size: 13px;
+  color: var(--info-text-strong);
+}
+.ins-compare { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.ins-compare h3 span { font-weight: 400; color: var(--text-muted); }
+.ins-compare__scroll { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border-color); }
+.ins-compare table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ins-compare th,
+.ins-compare td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+.ins-compare tbody tr:last-child th,
+.ins-compare tbody tr:last-child td { border-bottom: none; }
+.ins-compare thead th { font-size: 12px; font-weight: 600; color: var(--text-muted); background: rgb(var(--surface-inset-rgb) / 0.7); }
+.ins-compare tbody th { font-weight: 600; color: var(--text-primary); }
+.ins-compare tbody th small { font-weight: 400; color: var(--text-muted); }
+.ins-compare td { font-family: var(--d-mono); color: var(--accent-text); }
+.ins-compare p { font-size: 13px; color: var(--text-muted); }
+
+/* Code panel variable grid (same layout as Phase 3) */
+.ins-workspace .code__watch.code__watch--custom,
+.ins-workspace .code__watch.code__watch--custom:has(> :nth-child(6)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ins-workspace .code__watch.code__watch--custom > div.is-wide { grid-column: 1 / -1; }

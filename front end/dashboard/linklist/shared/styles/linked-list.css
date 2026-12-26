@@ -1,0 +1,319 @@
+/* Linked List module (shared by every list type).
+   Layout shell, cards, inputs, playback and the Learning Panel are the Array dashboard's
+   (Phase 1); the banner, explanation, variables, result and legend reuse Phase 3's sorting
+   styles and the operation cards reuse Phase 4's. Only the list diagram is new here. */
+
+.ll-workspace {
+  /* Same state palette as the Array sorting / insertion / deletion phases. */
+  --st-compare: var(--warning-color);
+  --st-swap: var(--rose-color);
+  --st-sorted: var(--success-color);
+  --st-active: var(--info-color);
+  --st-partial: var(--teal-color);
+  --st-right: var(--orange-color);
+  --st-target: var(--pink-color);
+  --ll-link: var(--link-color);
+  --ll-changed: var(--link-changed);
+  --ll-followed: var(--info-color);
+  --ll-prev: var(--link-prev);
+  --ll-ring: var(--link-ring);
+  --ll-ring-prev: var(--link-ring-prev);
+}
+
+/* ---------- Operation cards ---------- */
+.ll-select--1 { grid-template-columns: minmax(0, 1fr); }
+.ll-select--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ll-select--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ll-select--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ll-fields { margin-top: 2px; }
+.ll-capacity { line-height: 1.5; }
+
+/* ---------- Banner extras ---------- */
+.ll-banner-code { font-family: var(--d-mono); font-size: 14px; color: var(--text-strong); overflow-wrap: anywhere; }
+.ll-badge { overflow-wrap: anywhere; }
+.ll-stats .ins-stats__grid { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+
+/* ---------- Diagram stage ---------- */
+.ll-stage {
+  position: relative;
+  margin-top: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background:
+    radial-gradient(circle at 1px 1px, rgb(var(--accent-rgb) / 0.13) 1px, transparent 0) 0 0 / 18px 18px,
+    rgb(var(--surface-inset-rgb) / 0.6);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--accent-rgb) / 0.5) transparent;
+}
+.ll-stage:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.ll-plane { position: relative; min-width: 100%; margin: 0 auto; }
+
+.ll-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Links */
+.ll-links { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.ll-link { fill: none; stroke: var(--ll-link); stroke-width: 1.8; }
+.ll-link.is-changed { stroke: var(--ll-changed); stroke-width: 2.6; filter: drop-shadow(0 0 4px rgb(var(--link-changed-rgb) / calc(0.7 * var(--glow-strength)))); }
+.ll-link.is-followed { stroke: var(--ll-followed); stroke-width: 2.4; stroke-dasharray: 6 4; }
+.ll-arrowhead.is-base { fill: var(--ll-link); }
+.ll-arrowhead.is-changed { fill: var(--ll-changed); }
+.ll-arrowhead.is-followed { fill: var(--ll-followed); }
+/* Doubly linked lists: prev arrows run below the next arrows, back to the previous node */
+.ll-link--prev { stroke: var(--ll-prev); stroke-width: 1.6; }
+.ll-arrowhead.is-prev { fill: var(--ll-prev); }
+
+/* Circular lists: the closing link runs under the row, from the last node back to the first */
+.ll-link--ring.is-base { stroke: var(--ll-ring); stroke-width: 2.2; }
+.ll-arrowhead.is-ring { fill: var(--ll-ring); }
+/* Circular doubly lists: head.prev has a second lane, in the colour family of the prev arrows */
+.ll-link--ring-prev.is-base { stroke: var(--ll-ring-prev); stroke-width: 2.2; }
+.ll-arrowhead.is-ring-prev { fill: var(--ll-ring-prev); }
+.ll-ring-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--link-ring-rgb) / 0.45);
+  background: var(--cell-bg);
+  font-family: var(--d-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ll-ring);
+  white-space: nowrap;
+}
+.ll-ring-label.is-back { border-color: rgb(var(--link-ring-prev-rgb) / 0.45); color: var(--ll-ring-prev); }
+.ll-ring-label.is-start { transform: translate(0, -50%); }
+
+/* Row labels (sublists, sorted / unsorted parts, detached nodes) */
+.ll-row-label {
+  position: absolute;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.ll-row-label.is-detached { color: var(--link-ring-prev); }
+
+/* Nodes: [ data | next ] */
+.ll-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  grid-template-columns: var(--data-w) 1fr;
+  border-radius: 10px;
+  border: 1.5px solid var(--cell-border);
+  background: var(--cell-bg);
+  color: var(--text-primary);
+  overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.ll-node__data {
+  display: grid;
+  place-items: center;
+  font-family: var(--d-mono);
+  font-weight: 700;
+  font-size: 16px;
+}
+.ll-node__next {
+  display: grid;
+  place-items: center;
+  border-left: 1.5px solid rgb(var(--line-rgb) / 0.35);
+  background: rgb(var(--overlay-rgb) / 0.03);
+}
+.ll-node.is-doubly { grid-template-columns: var(--prev-w) var(--data-w) 1fr; }
+.ll-node__prev {
+  display: grid;
+  place-items: center;
+  border-right: 1.5px solid rgb(var(--line-rgb) / 0.35);
+  background: rgb(var(--overlay-rgb) / 0.03);
+}
+.ll-node__prev .ll-node__dot { background: var(--ll-prev); }
+.ll-node.is-doubly .ll-node__null { font-size: 8px; letter-spacing: -0.02em; }
+.ll-node.has-changed-prev .ll-node__prev { background: rgb(var(--link-changed-rgb) / 0.16); }
+.ll-node.has-changed-prev .ll-node__prev .ll-node__dot { background: var(--ll-changed); box-shadow: 0 0 8px rgb(var(--link-changed-rgb) / calc(0.8 * var(--glow-strength))); }
+.ll-node__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ll-link); }
+.ll-node__null { font-family: var(--d-mono); font-size: 9.5px; color: var(--text-muted); }
+.ll-node.has-changed-link .ll-node__next { background: rgb(var(--link-changed-rgb) / 0.16); }
+.ll-node.has-changed-link .ll-node__dot { background: var(--ll-changed); box-shadow: 0 0 8px rgb(var(--link-changed-rgb) / calc(0.8 * var(--glow-strength))); }
+
+/* Node states (same colours as the Array phases) */
+.ll-node.is-current {
+  border-color: var(--accent-edge);
+  background: linear-gradient(160deg, var(--accent-fill-1), var(--accent-fill-2));
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.22), 0 0 20px rgb(var(--accent-rgb) / calc(0.6 * var(--glow-strength)));
+  color: var(--on-fill);
+}
+.ll-node.is-visited { border-color: var(--teal-color); background: rgb(var(--teal-rgb) / 0.13); }
+.ll-node.is-compared { border-color: rgb(var(--neutral-rgb) / 0.9); background: var(--cell-bg-dim); }
+.ll-node.is-compared .ll-node__data { color: var(--text-soft); }
+.ll-node.is-match,
+.ll-node.is-sorted { border-color: rgb(var(--success-rgb) / 0.85); background: rgb(var(--success-rgb) / 0.18); }
+.ll-node.is-match { box-shadow: 0 0 0 3px rgb(var(--success-rgb) / 0.2), 0 0 20px rgb(var(--success-rgb) / calc(0.5 * var(--glow-strength))); }
+.ll-node.is-comparing {
+  border-color: var(--warning-edge);
+  background: rgb(var(--warning-rgb) / 0.24);
+  box-shadow: 0 0 0 3px rgb(var(--warning-rgb) / 0.2), 0 0 18px rgb(var(--warning-rgb) / calc(0.45 * var(--glow-strength)));
+}
+.ll-node.is-swapping,
+.ll-node.is-deleting {
+  border-color: var(--rose-edge);
+  background: linear-gradient(160deg, var(--rose-fill-1), var(--rose-fill-3));
+  box-shadow: 0 0 0 3px rgb(var(--rose-rgb) / 0.22), 0 0 20px rgb(var(--rose-rgb) / calc(0.55 * var(--glow-strength)));
+  color: var(--on-fill);
+}
+.ll-node.is-selected,
+.ll-node.is-new,
+.ll-node.is-inserted {
+  border-color: var(--accent-edge);
+  background: linear-gradient(160deg, var(--accent-fill-1), var(--accent-fill-2));
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.22), 0 0 20px rgb(var(--accent-rgb) / calc(0.6 * var(--glow-strength)));
+  color: var(--on-fill);
+}
+.ll-node.is-new { border-style: dashed; }
+.ll-node.is-moving { border-color: var(--sky-edge); background: rgb(var(--sky-rgb) / 0.24); box-shadow: 0 0 16px rgb(var(--sky-rgb) / calc(0.45 * var(--glow-strength))); }
+.ll-node.is-partial { border-color: rgb(var(--teal-rgb) / 0.7); background: rgb(var(--teal-rgb) / 0.12); }
+.ll-node.is-current .ll-node__next,
+.ll-node.is-selected .ll-node__next,
+.ll-node.is-new .ll-node__next,
+.ll-node.is-inserted .ll-node__next,
+.ll-node.is-swapping .ll-node__next,
+.ll-node.is-deleting .ll-node__next { border-left-color: rgb(var(--on-fill-rgb) / 0.35); }
+.ll-node.is-current .ll-node__prev,
+.ll-node.is-selected .ll-node__prev,
+.ll-node.is-new .ll-node__prev,
+.ll-node.is-inserted .ll-node__prev,
+.ll-node.is-swapping .ll-node__prev,
+.ll-node.is-deleting .ll-node__prev { border-right-color: rgb(var(--on-fill-rgb) / 0.35); }
+/* Pointer dots on filled nodes */
+.ll-node.is-current,
+.ll-node.is-selected,
+.ll-node.is-new,
+.ll-node.is-inserted,
+.ll-node.is-swapping,
+.ll-node.is-deleting {
+  --ll-link: var(--link-on-fill);
+  --ll-prev: var(--link-prev-on-fill);
+  --ll-changed: var(--link-changed-on-fill);
+}
+.ll-node.is-current .ll-node__null,
+.ll-node.is-selected .ll-node__null,
+.ll-node.is-new .ll-node__null,
+.ll-node.is-inserted .ll-node__null,
+.ll-node.is-swapping .ll-node__null,
+.ll-node.is-deleting .ll-node__null { color: var(--on-fill); }
+
+/* null terminator */
+.ll-null {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1.5px dashed var(--neutral-color);
+  font-family: var(--d-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Position numbers under the list */
+.ll-pos {
+  position: absolute;
+  transform: translateX(-50%);
+  font-family: var(--d-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Pointer variables (head, cur, prev, ...) */
+.ll-chip-anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.ll-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-family: var(--d-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: box-shadow 0.25s ease, outline-color 0.25s ease;
+}
+.ll-chip.is-head { background: var(--chip-head-bg); color: var(--chip-head-text); }
+.ll-chip.is-cur { background: var(--st-active); color: var(--on-info); }
+.ll-chip.is-prev { background: var(--st-partial); color: var(--on-teal); }
+.ll-chip.is-next { background: var(--st-right); color: var(--on-orange); }
+.ll-chip.is-new { background: var(--chip-new-bg); color: var(--chip-new-text); }
+.ll-chip.is-select { background: var(--chip-select-bg); color: var(--chip-select-text); }
+.ll-chip.is-del { background: var(--st-swap); color: var(--on-rose); }
+.ll-chip.is-end { background: var(--chip-end-bg); color: var(--chip-end-text); }
+.ll-chip.is-changed { outline: 2px solid var(--text-primary); outline-offset: 1px; box-shadow: 0 0 12px rgb(var(--overlay-rgb) / 0.55); }
+
+/* ---------- Legend ---------- */
+.ll-legend li { align-items: center; }
+.ll-swatch.is-current,
+.ll-swatch.is-selected,
+.ll-swatch.is-inserted { border-color: var(--accent-edge); background: linear-gradient(160deg, var(--accent-fill-1), var(--accent-fill-2)); }
+.ll-swatch.is-new { border-color: var(--accent-edge); border-style: dashed; background: linear-gradient(160deg, var(--accent-fill-1), var(--accent-fill-2)); }
+.ll-swatch.is-visited,
+.ll-swatch.is-partial { border-color: var(--teal-color); background: rgb(var(--teal-rgb) / 0.2); }
+.ll-swatch.is-compared { border-color: rgb(var(--neutral-rgb) / 0.9); background: var(--cell-bg-dim); }
+.ll-swatch.is-match,
+.ll-swatch.is-sorted { border-color: rgb(var(--success-rgb) / 0.8); background: rgb(var(--success-rgb) / 0.25); }
+.ll-swatch.is-comparing { border-color: var(--warning-edge); background: rgb(var(--warning-rgb) / 0.3); }
+.ll-swatch.is-swapping,
+.ll-swatch.is-deleting { border-color: var(--rose-edge); background: linear-gradient(160deg, var(--rose-fill-1), var(--rose-fill-3)); }
+.ll-swatch.is-moving { border-color: var(--sky-edge); background: rgb(var(--sky-rgb) / 0.3); }
+.ll-swatch-link { display: inline-block; flex: none; width: 22px; height: 0; border-top: 2.5px solid var(--ll-link); }
+.ll-swatch-link.is-changed { border-top-color: var(--ll-changed); }
+.ll-swatch-link.is-followed { border-top: 2.5px dashed var(--ll-followed); }
+.ll-swatch-link.is-prev { border-top-color: var(--ll-prev); }
+.ll-swatch-link.is-ring { border-top-color: var(--ll-ring); }
+.ll-swatch-link.is-ring-prev { border-top-color: var(--ll-ring-prev); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1099.98px) {
+  .ll-select--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639.98px) {
+  .ll-select--2,
+  .ll-select--3,
+  .ll-select--4 { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ll-stats .ins-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ll-stats .viz-stat:last-child { grid-column: auto; }
+  .ll-stats .viz-stat:nth-child(odd):last-child { grid-column: span 2; }
+  .ll-banner-code { font-size: 13px; }
+}
+
+@media (max-width: 599.98px) {
+  /* Compact diagram metrics (see METRICS.compact in layout.js) */
+  .ll-node__data { font-size: 14px; }
+  .ll-node__null { font-size: 8.5px; }
+  .ll-node.is-doubly .ll-node__null { font-size: 7px; }
+  .ll-chip { font-size: 10.5px; padding: 0 5px; }
+  .ll-null { font-size: 11px; }
+  .ll-row-label { font-size: 10.5px; }
+  .ll-ring-label { font-size: 10px; padding: 1px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-node, .ll-chip { transition: none; }
+}

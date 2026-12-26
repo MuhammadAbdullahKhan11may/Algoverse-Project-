@@ -1,0 +1,116 @@
+/*
+ * The LinkedStack class in C++ and Python, for the program builder of Phase 1. Lines carry
+ * the keys that execution states refer to. `extra` adds the member the operation needs
+ * (traverse, or merge sort); all other lines are the same in every program.
+ */
+import { buildStackProgram } from '../../phase 1/operations/stackProgram.js';
+
+const CPP = (extra) => [
+  ['#include <iostream>'],
+  ['#include <stdexcept>'],
+  ['#include <vector>'],
+  ['using namespace std;'],
+  [''],
+  ['struct Node {'],
+  ['    int data;'],
+  ['    Node* next;  // the node below, or nullptr'],
+  ['};'],
+  [''],
+  ['struct LinkedStack {'],
+  ['    Node* top = nullptr;  // the last node pushed'],
+  [''],
+  ['    LinkedStack() = default;'],
+  ['    LinkedStack(const LinkedStack&) = delete;  // two stacks must'],
+  ['    LinkedStack& operator=(const LinkedStack&) = delete;  // never share nodes'],
+  ['    ~LinkedStack() { clear(); }  // frees what is left'],
+  [''],
+  ['    void clear() {'],
+  ['        while (!isEmpty()) pop();'],
+  ['    }'],
+  ['    bool isEmpty() const { return top == nullptr; }'],
+  ['    int peek() const { return top->data; }'],
+  [''],
+  ['    void push(int value) {'],
+  ['        Node* node = new Node;  // throws bad_alloc if there is no memory', 'pushAlloc'],
+  ['        node->data = value;', 'pushData'],
+  ['        node->next = top;  // point to the old top', 'pushLink'],
+  ['        top = node;  // the new node is the top', 'pushTop'],
+  ['    }'],
+  [''],
+  ['    int pop() {'],
+  ['        if (isEmpty()) {', 'popCheck'],
+  ['            throw underflow_error(', 'popThrow'],
+  ['                "Stack Underflow");', 'popThrow'],
+  ['        }'],
+  ['        Node* old = top;', 'popOld'],
+  ['        int value = old->data;', 'popRead'],
+  ['        top = old->next;  // the node below is the new top', 'popTop'],
+  ['        delete old;  // release the removed node', 'popFree'],
+  ['        return value;', 'popReturn'],
+  ['    }'],
+  [''],
+  ...(extra ?? CPP_PRINT),
+  ['};'],
+];
+
+export const CPP_PRINT = [
+  ['    void print() const {'],
+  ['        cout << "Top to bottom:";'],
+  ['        if (isEmpty()) cout << " (empty)";'],
+  ['        for (Node* node = top; node != nullptr; node = node->next) {'],
+  ['            cout << " " << node->data;'],
+  ['        }'],
+  ['        cout << endl;'],
+  ['    }'],
+];
+
+const PYTHON = (extra) => [
+  ['class Node:'],
+  ['    def __init__(self):'],
+  ['        self.data = None'],
+  ['        self.next = None  # the node below, or None'],
+  [''],
+  [''],
+  ['class LinkedStack:'],
+  ['    def __init__(self):'],
+  ['        self.top = None  # the last node pushed'],
+  [''],
+  ['    def is_empty(self):'],
+  ['        return self.top is None'],
+  [''],
+  ['    def peek(self):'],
+  ['        return self.top.data'],
+  [''],
+  ['    def push(self, value):'],
+  ['        node = Node()  # raises MemoryError if there is no memory', 'pushAlloc'],
+  ['        node.data = value', 'pushData'],
+  ['        node.next = self.top  # point to the old top', 'pushLink'],
+  ['        self.top = node  # the new node is the top', 'pushTop'],
+  [''],
+  ['    def pop(self):'],
+  ['        if self.is_empty():', 'popCheck'],
+  ['            raise IndexError(', 'popThrow'],
+  ['                "Stack Underflow")', 'popThrow'],
+  ['        old = self.top', 'popOld'],
+  ['        value = old.data', 'popRead'],
+  ['        self.top = old.next  # the node below is the new top', 'popTop'],
+  ['        del old  # last reference gone: Python frees the node', 'popFree'],
+  ['        return value', 'popReturn'],
+  [''],
+  ...(extra ?? PYTHON_PRINT),
+];
+
+export const PYTHON_PRINT = [
+  ['    def print(self):'],
+  ['        values = []'],
+  ['        node = self.top'],
+  ['        while node is not None:'],
+  ['            values.append(str(node.data))'],
+  ['            node = node.next'],
+  ['        print("Top to bottom:", " ".join(values) or "(empty)")'],
+];
+
+/* extra: { cpp, python } class members that replace print (add CPP_PRINT / PYTHON_PRINT to keep it). */
+export const buildLinkedProgram = (lang, { values, code, extra }) => buildStackProgram(lang, {
+  values, code, struct: { name: 'LinkedStack', cpp: CPP(extra?.cpp), python: PYTHON(extra?.python) },
+});

@@ -1,0 +1,16 @@
+/* Roles that only Phase 2 uses. Everything else comes from the Phase 1 styles. */
+.gr-node.mk-group-1 circle { fill: var(--teal-color); stroke: var(--teal-edge); }
+.gr-node.mk-group-2 circle { fill: var(--warning-color); stroke: var(--warning-edge); }
+.gr-node.mk-group-3 circle { fill: var(--info-color); stroke: var(--info-color); }
+.gr-node.mk-group-4 circle { fill: var(--chip-select-bg); stroke: var(--link-changed); }
+.gr-node.mk-group-1 > text:not(.gr-node__role) { fill: var(--on-teal); }
+.gr-node.mk-group-2 > text:not(.gr-node__role) { fill: var(--on-warning); }
+.gr-node.mk-group-3 > text:not(.gr-node__role) { fill: var(--on-info); }
+.gr-node.mk-group-4 > text:not(.gr-node__role) { fill: var(--chip-select-text); }
+.gr-node.mk-cut circle { fill: var(--error-fill); stroke: var(--error-color); stroke-width: 5; }
+.gr-node.mk-cut > text:not(.gr-node__role) { fill: var(--on-fill); }
+.gr-edge.mk-bridge { stroke: var(--error-color); stroke-width: 6; stroke-dasharray: 14 6; stroke-linecap: butt; }
+
+.al-swatch.is-node.mk-groups { width: 34px; border-radius: 9px; border: 0; background: linear-gradient(90deg, var(--teal-color) 25%, var(--warning-color) 25% 50%, var(--info-color) 50% 75%, var(--chip-select-bg) 75%); }
+.al-swatch.is-node.mk-cut { background: var(--error-fill); border-color: var(--error-color); }
+.al-swatch.is-edge.mk-bridge { border-top: 4px dashed var(--error-color); }

@@ -1,0 +1,123 @@
+/* Linked-list type picker. It sits inside .dash__body (below the navbar), so the
+   navbar stays visible and clickable while the dashboard under it is dimmed and blurred. */
+
+.ll-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.ll-overlay__panel {
+  position: relative;
+  width: min(760px, 100%);
+  padding: 28px 28px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, rgb(var(--surface-secondary-rgb) / 0.97) 0%, rgb(var(--surface-primary-rgb) / 0.97) 100%);
+  box-shadow: 0 24px 70px rgb(var(--shadow-rgb) / calc(0.55 * var(--shadow-strength))), 0 0 40px rgb(var(--accent-rgb) / calc(0.18 * var(--glow-strength)));
+}
+
+.ll-overlay__close { position: absolute; top: 16px; right: 16px; }
+.ll-overlay__close:hover { border-color: var(--border-strong); background: rgb(var(--accent-rgb) / 0.12); }
+
+.ll-overlay__title { margin-top: 6px; font-size: 22px; font-weight: 700; padding-right: 48px; }
+.ll-overlay__desc { margin-top: 6px; color: var(--text-muted); font-size: 14px; line-height: 1.55; max-width: 560px; }
+
+.ll-overlay__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 14px; /* the space below keeps the hint off the cards */
+}
+
+.ll-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: rgb(var(--overlay-rgb) / 0.025);
+  color: var(--text-strong);
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.ll-type.is-ready { cursor: pointer; }
+.ll-type.is-ready:hover,
+.ll-type.is-ready:focus-visible {
+  border-color: rgb(var(--accent-soft-rgb) / 0.75);
+  background: rgb(var(--accent-rgb) / 0.1);
+  box-shadow: 0 0 24px rgb(var(--accent-rgb) / calc(0.25 * var(--glow-strength)));
+  transform: translateY(-2px);
+}
+.ll-type:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.ll-type.is-current { border-color: var(--border-strong); }
+.ll-type.is-soon { cursor: not-allowed; opacity: 0.62; }
+.ll-type.is-soon:focus-visible { opacity: 0.85; }
+
+.ll-type__diagram { width: 150px; max-width: 100%; height: 50px; overflow: visible; }
+.ll-dg-node { fill: rgb(var(--accent-rgb) / 0.16); stroke: var(--accent-text); stroke-width: 1.3; }
+.ll-dg-split { stroke: rgb(var(--accent-soft-rgb) / 0.6); stroke-width: 1; }
+.ll-dg-link { fill: none; stroke: var(--accent-text); stroke-width: 1.4; }
+.ll-dg-link.is-prev { stroke: var(--teal-color); }
+.ll-dg-link.is-ring { stroke-dasharray: 3 3; }
+.ll-dg-head { fill: var(--accent-text); }
+.ll-dg-null { fill: var(--text-muted); font-size: 10px; font-family: var(--d-mono); }
+.is-soon .ll-dg-node { fill: rgb(var(--neutral-rgb) / 0.12); stroke: var(--neutral-color); }
+.is-soon .ll-dg-link, .is-soon .ll-dg-link.is-prev { stroke: var(--neutral-color); }
+.is-soon .ll-dg-head { fill: var(--neutral-color); }
+
+.ll-type__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ll-type__label { font-size: 15.5px; font-weight: 650; }
+.ll-type__desc { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+
+.ll-type__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  border: 1px solid var(--button-border);
+  background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.35), rgb(var(--accent-deep-rgb) / 0.35));
+  color: var(--text-strong);
+}
+.ll-type__badge svg { width: 14px; height: 14px; }
+.is-soon .ll-type__badge { border-color: rgb(var(--neutral-rgb) / 0.45); background: rgb(var(--neutral-rgb) / 0.12); color: var(--text-muted); }
+
+.ll-overlay__hint { margin-top: 16px; font-size: 12.5px; color: var(--text-muted); }
+.ll-overlay__hint kbd {
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  background: rgb(var(--overlay-rgb) / 0.05);
+  font-family: var(--d-mono);
+  font-size: 11.5px;
+}
+
+@media (max-width: 640px) {
+  .ll-overlay { padding: 14px; place-items: start center; }
+  .ll-overlay__panel { padding: 20px 16px 16px; border-radius: 16px; }
+  .ll-overlay__title { font-size: 19px; }
+  .ll-overlay__grid { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  .ll-type { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px; }
+  .ll-type__diagram { width: 112px; height: 38px; flex: none; }
+  .ll-type__text { flex: 1 1 150px; }
+  .ll-type__badge { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-type { transition: none; }
+  .ll-type.is-ready:hover, .ll-type.is-ready:focus-visible { transform: none; }
+}

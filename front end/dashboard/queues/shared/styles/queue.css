@@ -1,0 +1,139 @@
+/* Queue diagram. Cards, inputs, playback and element state colours are the shared ones
+   (stack.css and the Array styles); only the row of slots and its two pointers are new.
+   Every colour is a Theme token. */
+
+.que-stage { overflow-x: hidden; }
+.que-stage .stk-plane { width: 100%; }
+.que-el { top: 0; }
+
+.que-title {
+  position: absolute;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.que-title strong { color: var(--text-strong); }
+.que-title span,
+.que-title em { font-family: var(--d-mono); font-style: normal; }
+
+.que-slot {
+  position: absolute;
+  width: var(--slot-w);
+  height: calc(var(--slot-h) - 4px);
+  border-radius: 7px;
+  border: 1px dashed var(--cell-border-dim);
+}
+.que-slot.is-pending { border: 2px dashed var(--accent-text); background: rgb(var(--accent-rgb) / 0.12); }
+.que-slot.is-unusable, .que-swatch-unusable {
+  border: 1px solid rgb(var(--neutral-rgb) / 0.5);
+  background: repeating-linear-gradient(135deg, rgb(var(--neutral-rgb) / 0.3) 0 3px, transparent 3px 8px);
+}
+.que-index {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 2px;
+  text-align: center;
+  font-family: var(--d-mono);
+  font-size: 11.5px;
+  line-height: 15px;
+  color: var(--text-muted);
+}
+.que-index.is-front, .que-index.is-rear { color: var(--text-strong); font-weight: 700; }
+.que-block.is-absent .que-slot { opacity: 0.4; }
+
+/* Ring: the way from the last slot back to slot 0 */
+.que-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.que-ring__line { fill: none; stroke: rgb(var(--neutral-rgb) / 0.6); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linejoin: round; }
+.que-ring__head { fill: rgb(var(--neutral-rgb) / 0.8); }
+.que-ring.is-active .que-ring__line { stroke: var(--teal-color); stroke-width: 2.5; stroke-dasharray: none; }
+.que-ring.is-active .que-ring__head { fill: var(--teal-color); }
+.que-ring__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--teal-color);
+  color: var(--on-teal);
+  font-family: var(--d-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.que-swatch-ring { flex: none; font-weight: 700; color: var(--teal-color); }
+.que-swatch-place { flex: none; font-family: var(--d-mono); font-size: 11px; color: var(--text-muted); }
+
+/* The slot that a DEQUEUE has just made available */
+.que-slot.is-freed { display: grid; place-items: center; border: 2px dashed var(--teal-color); }
+.que-slot__note { font-size: 11px; font-weight: 700; color: var(--text-strong); }
+
+/* FRONT and REAR */
+.que-tag-anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; }
+.que-tag {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  width: 46px;
+  height: 20px;
+  font-family: var(--d-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+}
+.que-tag.is-front { background: var(--accent-fill-2); color: var(--on-fill); clip-path: polygon(0 0, 100% 0, 100% 70%, 62% 70%, 50% 100%, 38% 70%, 0 70%); }
+.que-tag.is-rear { align-items: end; background: var(--teal-color); color: var(--on-teal); clip-path: polygon(0 30%, 38% 30%, 50% 0, 62% 30%, 100% 30%, 100% 100%, 0 100%); }
+.que-tag.is-legend { position: static; transform: none; display: inline-grid; flex: none; }
+
+@media (max-width: 599.98px) {
+  /* Compact diagram metrics (METRICS.compact in layout.js) */
+  .que-title { font-size: 11.5px; gap: 6px; }
+  .que-index { margin-top: 1px; font-size: 11px; line-height: 14px; }
+  .que-tag { width: 40px; height: 18px; font-size: 10px; line-height: 12.5px; }
+}
+
+/* Priority queue: value, priority and insertion order in one slot. The highest priority is filled. */
+.que-el.has-priority { align-content: center; gap: 3px; line-height: 1; }
+.que-el__value { line-height: 17px; }
+.que-priority {
+  padding: 0 5px;
+  border: 1px solid currentcolor;
+  border-radius: 5px;
+  font-family: var(--d-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+}
+.que-priority.is-best { border-color: var(--text-strong); background: var(--text-strong); color: var(--cell-bg); }
+.que-el__order { font-size: 11px; line-height: 12px; font-weight: 600; }
+.que-legend-order { font-family: var(--d-mono); font-weight: 700; }
+
+/* Deque: the end an operation works on, and the elements as a line that is open at both ends */
+.que-tag-anchor.is-active { filter: drop-shadow(0 0 5px var(--text-strong)); }
+.que-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  padding: 4px 12px 12px;
+  font-family: var(--d-mono);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+.que-order em { font-style: normal; }
+.que-order__end { padding: 0 4px; font-weight: 700; color: var(--text-strong); white-space: nowrap; }
+.que-order__end.is-rear { display: inline-flex; flex-direction: row-reverse; gap: 6px; }
+.que-order__item { padding: 0 7px; text-align: center; border: 1px solid var(--cell-border-dim); border-radius: 6px; color: var(--text-strong); }
+.que-order__item small { display: block; font-size: 11px; white-space: nowrap; color: var(--text-muted); }

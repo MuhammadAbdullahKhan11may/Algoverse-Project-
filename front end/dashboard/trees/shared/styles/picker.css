@@ -1,0 +1,7 @@
+/* Tree picker: the shared overlay with three cards in a row. Loaded with the dashboard. */
+.tree-overlay .ll-overlay__panel { width: min(900px, 100%); }
+.tree-overlay .ll-overlay__grid { margin-bottom: 14px; } /* keeps the hint off the cards */
+.tree-dg-back { fill: var(--surface-secondary); } /* hides the lines under a node */
+@media (min-width: 900px) {
+  .tree-overlay .ll-overlay__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -1,0 +1,166 @@
+/* ---------- Narrower desktops ---------- */
+@media (max-width: 1359.98px) {
+  .dash-workspace { grid-template-columns: minmax(0, 1fr) 380px; }
+  .dash-sidebar { width: 212px; }
+  .dash-nav__item { padding: 8px 9px; font-size: 13.5px; }
+  .viz-stats { grid-template-columns: repeat(3, 1fr); }
+  .complexity__grid { grid-template-columns: repeat(2, 1fr); }
+  .complexity__notations { grid-template-columns: 1fr; }
+  /* 380px learning panel: the three tab labels fit on one line without their icons */
+  .learn-tab { padding-inline: 4px; font-size: 13px; }
+  .learn-tab svg { display: none; }
+}
+
+
+/* ---------- Tablet and mobile: drawer sidebar + view tabs ---------- */
+@media (max-width: 1099.98px) {
+  .dash-nav { gap: 10px; padding: 0 12px; height: 58px; }
+  .dash-nav__brand { font-size: 18px; }
+  .dash-nav__label, .dash-nav__soon { display: none; }
+  .dash-nav__modules { justify-content: flex-start; }
+  .dash-nav__item, .dash-nav__theme { padding: 9px; }
+  .dash-nav__item.is-soon { opacity: 0.7; }
+  .dash-nav__item svg, .dash-nav__theme svg { width: 20px; height: 20px; }
+
+  .dash-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    width: min(300px, 84vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.28s ease, visibility 0.28s;
+    box-shadow: 10px 0 40px rgb(var(--shadow-rgb) / calc(0.5 * var(--shadow-strength)));
+  }
+  .dash-sidebar.is-open { transform: translateX(0); visibility: visible; }
+  .dash-sidebar .dash-sidebar__close { display: grid; }
+  .dash-sidebar__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: var(--scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .dash-sidebar__scrim.is-open { opacity: 1; pointer-events: auto; }
+
+  .dash-workspace { display: flex; flex-direction: column; min-height: 0; }
+  .dash-mobilebar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-panel);
+  }
+  .dash-segment {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--surface-inset);
+    border: 1px solid var(--border-color);
+  }
+  .dash-segment button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .dash-segment button svg { width: 16px; height: 16px; }
+  .dash-segment button.is-active { background: rgb(var(--accent-rgb) / 0.28); color: var(--text-primary); box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.55); }
+
+  .dash-center, .dash-learn { flex: 1; min-height: 0; }
+  .dash-workspace[data-view='visualize'] .dash-learn { display: none; }
+  .dash-workspace[data-view='learn'] .dash-center { display: none; }
+  .dash-learn { border-left: none; }
+  .dash-center { padding: 16px 16px 40px; gap: 14px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 639.98px) {
+  .dash { font-size: 14.5px; }
+  .dash-card { padding: 16px 14px; border-radius: 14px; }
+  .dash-center { padding: 12px 10px 32px; }
+  .config__title { font-size: 24px; }
+  .trav-select { grid-template-columns: 1fr; }
+  .arr-tabs { align-self: stretch; }
+  .arr-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12.5px; }
+  .arr-actions .dash-btn { flex: 1; padding: 0 10px; }
+
+  .viz__head { flex-wrap: wrap; }
+  /* Tighter stage padding, gaps and minimum cell width so seven elements fit a 320px screen. */
+  .viz-stage { --pointer-h: 48px; --cell-h: 54px; padding: 10px 4px 4px; gap: 4px; }
+  .viz-rowlabels { display: none; }
+  .viz-track { gap: 4px; padding: 8px 8px 10px; }
+  .viz-col { min-width: 30px; }
+  .viz-col--end { flex-basis: 46px; min-width: 46px; }
+  .viz-cell { font-size: 15px; }
+  .viz-pointer__label { font-size: 11.5px; padding: 2px 6px; }
+  .viz-stats { grid-template-columns: repeat(2, 1fr); }
+  .viz-stats .viz-stat:last-child { grid-column: span 2; }
+  .viz-progress { grid-template-columns: 1fr; }
+
+  .playback { padding: 14px; }
+  .playback__row { justify-content: center; }
+  .playback__timeline { flex-direction: column; align-items: stretch; gap: 4px; }
+  .playback__label { text-align: center; }
+
+  .complexity__grid { grid-template-columns: repeat(2, 1fr); }
+  .learn-tabs { padding: 8px 8px 0; }
+  .learn-tab { font-size: 12.5px; gap: 4px; }
+  .learn-tab svg { display: none; }
+  .learn-body { padding: 10px; }
+  .code__pre { font-size: 12.5px; }
+  .code__num { width: 32px; padding-right: 8px; }
+  .code__line { padding-right: 8px; }
+  .code__watch { grid-template-columns: 1fr 1fr; }
+  .code__watch div:last-child { grid-column: span 2; }
+  .dash-toast { white-space: normal; max-width: 88vw; }
+}
+
+/* ---------- Narrow phones: header modules on their own row ----------
+   Below this width the brand, eight module icons and the theme menu cannot share one row,
+   so the module icons move to a second, evenly spaced row where all of them fit
+   (8 × 36px buttons fit the 296px row of a 320px screen). The theme menu stays top right. */
+@media (max-width: 579.98px) {
+  .dash-nav { flex-wrap: wrap; height: auto; row-gap: 2px; padding: 6px 12px 4px; }
+  .dash-nav .theme-dropdown { margin-left: auto; }
+  .dash-nav__modules {
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: space-between;
+    gap: 0;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  .dash-nav__item { padding: 7px; }
+  .dash-segment button { white-space: nowrap; }
+}
+
+/* "Code & Steps" stays on one line: the view tabs drop their decorative icons, as the learning-panel tabs do. */
+@media (max-width: 379.98px) {
+  .dash-mobilebar { gap: 8px; padding-inline: 10px; }
+  .dash-segment button svg { display: none; }
+}
+
+@media (max-width: 359.98px) {
+  .learn-tab { white-space: normal; line-height: 1.25; text-align: center; }
+  .playback__buttons { gap: 6px; }
+  .pb-btn { width: 40px; height: 40px; }
+  .pb-btn--main { width: 48px; height: 48px; }
+}

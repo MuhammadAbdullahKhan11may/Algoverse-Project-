@@ -1,0 +1,34 @@
+/* Phase 2 responsive rules (layout shell breakpoints come from Phase 1's responsive.css). */
+
+@media (max-width: 1359.98px) {
+  .srch-stats--linear { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .srch-stats--binary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639.98px) {
+  .srch-notice__arrays { grid-template-columns: 1fr; }
+  .srch-notice__actions .dash-btn { flex: 1 1 100%; justify-content: center; }
+  .srch-target-field { padding: 12px; }
+  .srch-target-field__input { width: 100%; }
+
+  .srch-compare { gap: 8px 10px; padding: 10px 12px; }
+  .srch-compare__operand { min-width: 54px; font-size: 17px; padding: 2px 9px; }
+  .srch-compare__op { font-size: 20px; }
+  .srch-compare__verdict { margin-left: 0; flex-basis: 100%; }
+
+  .srch-stage { --pointer-h: 50px; }
+  .srch-stage--binary { --pointer-h: 82px; --range-h: 12px; }
+  .srch-ptr { font-size: 11px; padding: 1px 5px; }
+  .srch-ptr--i { font-size: 11.5px; padding: 2px 6px; }
+  .srch-col--ghost { flex-basis: 46px; min-width: 46px; }
+
+  .srch-stats--linear, .srch-stats--binary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .srch-stats .viz-stat:last-child { grid-column: auto; }
+  .srch-stats .viz-stat:nth-child(odd):last-child { grid-column: span 2; }
+
+  .srch-result { padding: 12px; }
+  .srch-result__facts div { flex: 1 1 40%; }
+
+  .code__watch.code__watch--custom,
+  .code__watch.code__watch--custom:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

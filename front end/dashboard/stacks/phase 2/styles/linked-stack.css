@@ -1,0 +1,72 @@
+/* Linked stack diagram. Cards, node colours, titles and the TOP chip come from Phase 1's
+   stack.css; only nodes with a next cell, links and pointers are new. Theme tokens only. */
+
+.lst-node, .lst-held { top: 0; height: var(--slot-h); grid-template-columns: minmax(0, 1fr); z-index: 2; }
+.lst-node { grid-template-columns: minmax(0, 1fr) var(--next-w); place-items: stretch; overflow: hidden; }
+.lst-node__value { display: grid; place-items: center; min-width: 0; }
+.lst-node__next { display: grid; place-items: center; border-left: 1.5px solid rgb(var(--accent-rgb) / 0.45); font-size: 13px; }
+.lst-node.is-loose { border-style: dashed; border-width: 2px; }
+.is-merged .stk-tower__title strong { color: var(--teal-text, var(--text-strong)); }
+
+/* Links */
+.lst-links { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.lst-link { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-linecap: round; }
+.lst-link.is-changed { stroke: var(--accent-text); stroke-width: 2.6; }
+.lst-link.is-across { stroke-dasharray: 5 4; }
+.lst-head { fill: var(--text-muted); }
+.lst-head.is-changed { fill: var(--accent-text); }
+.lst-null {
+  position: absolute;
+  transform: translate(-100%, -50%);
+  font-family: var(--d-mono);
+  font-size: 10px;
+  line-height: 11px;
+  color: var(--text-muted);
+}
+.lst-null--top { transform: translate(0, -50%); font-size: 12px; }
+.lst-null.is-changed { color: var(--accent-text); font-weight: 700; }
+
+/* Pointers */
+.stk-top.is-changed { background: var(--accent-fill-1); }
+.lst-pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-50%);
+  z-index: 3;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  font-family: var(--d-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text-strong);
+}
+.lst-pointer.is-left { justify-items: end; padding-right: 13px; }
+.lst-pointer.is-right { left: 3px; padding-left: 13px; }
+.lst-pointer::after { content: ''; position: absolute; top: 50%; transform: translateY(-50%); border: 5px solid transparent; }
+.lst-pointer.is-left::after { right: 0; border-left-color: var(--teal-color); border-right-width: 0; border-left-width: 8px; }
+.lst-pointer.is-right::after { left: 0; border-right-color: var(--teal-color); border-left-width: 0; border-right-width: 8px; }
+
+/* Whether the structure is a valid stack right now */
+.stk-stage .lst-status {
+  width: fit-content;
+  margin: 8px 10px 0 auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--success-rgb) / 0.5);
+  background: var(--cell-bg);
+  color: var(--text-soft);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+.stk-stage .lst-status.is-pending { border: 1px dashed var(--warning-edge); }
+
+@media (max-width: 599.98px) {
+  .lst-node__next { font-size: 11px; }
+  .lst-pointer { font-size: 10.5px; }
+  .lst-pointer.is-left { padding-right: 9px; }
+  .lst-pointer.is-left::after { border-left-width: 6px; }
+  .stk-stage .lst-status { font-size: 10.5px; padding: 1px 7px; }
+}

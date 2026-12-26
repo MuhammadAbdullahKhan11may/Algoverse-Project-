@@ -1,0 +1,36 @@
+/* Phase 5 Array Deletion: workspace, operation selector, notes, complexity extras.
+   The layout shell, cards, inputs and buttons are Phase 1's; the array row, banner, explanation,
+   variables, key slot and result panel are Phase 3's; the option cards, value / index fields,
+   original row, index-change list, statistics grid and comparison table are Phase 4's classes
+   (ins-*), reused here so the two array-modification pages look and behave the same. */
+
+/* State colours (the same palette as Phases 3 and 4, so the shared pieces look identical). */
+.del-workspace {
+  --st-compare: var(--warning-color);
+  --st-swap: var(--rose-color);
+  --st-sorted: var(--success-color);
+  --st-active: var(--info-color);
+  --st-partial: var(--teal-color);
+  --st-right: var(--orange-color);
+  --st-delete: var(--rose-color);
+}
+
+/* ---------- Operation selector (four cards in a 2 × 2 grid) ---------- */
+.del-select { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+/* ---------- Array-only operations: a short note instead of an extra field ---------- */
+.del-note {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgb(var(--surface-inset-rgb) / 0.6);
+  border: 1px solid var(--border-color);
+  font-size: 13.2px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.del-note strong { color: var(--text-primary); font-family: var(--d-mono); }
+
+/* Code panel variable grid (same layout as Phases 3 and 4) */
+.del-workspace .code__watch.code__watch--custom,
+.del-workspace .code__watch.code__watch--custom:has(> :nth-child(6)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.del-workspace .code__watch.code__watch--custom > div.is-wide { grid-column: 1 / -1; }

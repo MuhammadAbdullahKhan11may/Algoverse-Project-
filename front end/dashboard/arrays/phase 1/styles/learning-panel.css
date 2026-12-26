@@ -1,0 +1,190 @@
+/* ---------- Learning panel (right column) ---------- */
+.dash-learn {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-panel);
+  border-left: 1px solid var(--border-color);
+}
+
+.learn-tabs {
+  flex: none;
+  display: grid;
+  /* tabs never push the panel wider; the longer "Execution Steps" label gets a little more room */
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+  padding: 12px 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.learn-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px 12px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.learn-tab svg { width: 16px; height: 16px; }
+.learn-tab:hover { color: var(--text-primary); }
+.learn-tab.is-active { color: var(--text-primary); border-bottom-color: var(--accent-color); }
+.learn-tab.is-active svg { color: var(--accent-text); }
+
+.learn-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px; }
+.learn-empty { color: var(--text-muted); padding: 10px; }
+
+/* ---------- Execution steps ---------- */
+.steps { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+
+.step-card {
+  flex: none;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, rgb(var(--accent-rgb) / 0.14), rgb(var(--surface-primary-rgb) / 0.9));
+}
+.step-card.is-complete { border-color: rgb(var(--success-rgb) / 0.5); background: linear-gradient(180deg, rgb(var(--success-rgb) / 0.1), rgb(var(--surface-primary-rgb) / 0.9)); }
+.step-card__kicker { font-size: 15.5px; font-weight: 700; color: var(--text-primary); }
+.step-card__title { font-size: 13px; color: var(--accent-text); font-weight: 600; }
+.step-card__label { margin-top: 10px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); }
+.step-card__text { margin-top: 3px; font-size: 14.2px; line-height: 1.6; color: var(--text-body); }
+.step-card__facts { margin-top: 12px; display: flex; flex-direction: column; gap: 5px; }
+.step-card__facts div { display: flex; justify-content: space-between; gap: 12px; padding-top: 5px; border-top: 1px solid rgb(var(--line-rgb) / 0.15); font-size: 13.5px; }
+.step-card__facts dt { color: var(--text-muted); }
+.step-card__facts dd { font-family: var(--d-mono); font-weight: 700; text-align: right; }
+.dash .is-true { color: var(--success-color); }
+.dash .is-false { color: var(--error-color); }
+
+.steps__heading { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.steps__heading span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+.steps__list {
+  flex: 1;
+  min-height: 120px;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+  scrollbar-color: rgb(var(--accent-rgb) / 0.4) transparent;
+}
+.steps__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: none;
+  text-align: left;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.steps__item:hover { background: rgb(var(--accent-rgb) / 0.08); }
+.steps__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--neutral-color);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.steps__text { display: flex; flex-direction: column; min-width: 0; }
+.steps__title { font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+.steps__sub { font-size: 12.5px; font-family: var(--d-mono); color: var(--text-muted); }
+.steps__item.is-done .steps__num { border: 1.5px solid var(--teal-color); background: rgb(var(--teal-rgb) / 0.15); color: var(--teal-text); }
+.steps__item.is-current { background: rgb(var(--accent-rgb) / 0.16); border-color: var(--border-strong); }
+.steps__item.is-current .steps__num { border: none; background: var(--accent-color); color: var(--on-fill); box-shadow: 0 0 10px rgb(var(--accent-rgb) / calc(0.6 * var(--glow-strength))); }
+.steps__item.is-current .steps__title { color: var(--text-primary); }
+
+/* ---------- Code viewer ---------- */
+.code { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.code__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.code__lang { font-size: 13px; font-weight: 600; color: var(--text-body); }
+
+.code__scroll {
+  flex: 1;
+  min-height: 160px;
+  overflow: auto;
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--code-bg);
+  scrollbar-color: rgb(var(--accent-rgb) / 0.4) transparent;
+}
+.code__pre {
+  display: block; /* as wide as the panel: long lines wrap instead of widening the code box */
+  margin: 0;
+  padding: 10px 0;
+  font-family: var(--d-mono);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.code__line { display: flex; padding-right: 16px; border-left: 3px solid transparent; transition: background-color 0.25s ease; }
+.code__num {
+  flex: none;
+  width: 40px;
+  padding-right: 12px;
+  text-align: right;
+  color: var(--code-line-number);
+  user-select: none;
+}
+/*
+ * Long lines wrap only at spaces (never inside a name or a number) and string
+ * literals stay in one piece. The continuation starts --wrap characters deeper
+ * than the line's own indentation (--indent, set per line), so it cannot be
+ * mistaken for a nested block (4 spaces) and has no line number of its own.
+ * A single piece of code longer than the panel still scrolls inside the code box.
+ */
+.code__text {
+  --wrap: 2;
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  padding-left: calc((var(--indent, 0) + var(--wrap)) * 1ch);
+  text-indent: calc((var(--indent, 0) + var(--wrap)) * -1ch);
+  font-family: inherit;
+  color: var(--code-text);
+}
+.code__text .tok-str { white-space: pre; }
+.code__line.is-related { background: rgb(var(--accent-rgb) / 0.09); border-left-color: rgb(var(--accent-rgb) / 0.4); }
+.code__line.is-active { background: rgb(var(--accent-rgb) / 0.26); border-left-color: var(--accent-color); }
+.code__line.is-active .code__num { color: var(--text-primary); font-weight: 700; }
+
+.tok-kw { color: var(--code-keyword); }
+.tok-type { color: var(--code-type); }
+.tok-fn { color: var(--code-function); }
+.tok-str { color: var(--code-string); }
+.tok-num { color: var(--code-number); }
+.tok-comment { color: var(--code-comment); font-style: italic; }
+.tok-pre { color: var(--code-preprocessor); }
+
+.code__watch { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; }
+.code__watch div {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: rgb(var(--surface-inset-rgb) / 0.7);
+  min-width: 0;
+}
+.code__watch span { font-size: 11.5px; color: var(--text-muted); font-family: var(--d-mono); }
+.code__watch strong { font-family: var(--d-mono); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.code__output { border-radius: 10px; border: 1px solid var(--border-color); background: var(--code-bg); padding: 8px 12px; }
+.code__output-title { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.code__output-title svg { width: 14px; height: 14px; }
+.code__output pre { margin: 4px 0 0; font-family: var(--d-mono); font-size: 14px; color: var(--code-string); white-space: pre-wrap; word-break: break-word; }
+.code__caret { color: var(--accent-text); animation: code-blink 1s steps(1) infinite; }
+@keyframes code-blink { 50% { opacity: 0; } }

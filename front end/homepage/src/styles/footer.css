@@ -1,0 +1,84 @@
+.footer {
+  position: relative;
+  background: var(--bg-deep);
+  border-top: 1px solid rgb(var(--accent-deep-rgb) / 0.45);
+  box-shadow: 0 -1px 0 rgb(var(--accent-rgb) / 0.12);
+  padding: clamp(32px, calc(var(--s) * 48), 56px) clamp(20px, calc(var(--s) * 95), 160px) 24px;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+}
+
+.footer__brand .logo { font-size: 26px; }
+.footer__tagline {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-subtle);
+  letter-spacing: 0.02em;
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+}
+.footer__nav a {
+  position: relative;
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+.footer__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-color);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.footer__nav a:hover { color: var(--text-primary); }
+.footer__nav a:hover::after { transform: scaleX(1); }
+
+.footer__github {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-accent);
+  background: var(--row-bg);
+  color: var(--accent-pale);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+.footer__github svg { width: 22px; height: 22px; }
+.footer__github:hover {
+  color: var(--text-primary);
+  border-color: var(--border-accent-strong);
+  box-shadow: 0 0 18px rgb(var(--accent-rgb) / calc(0.45 * var(--glow-strength)));
+}
+
+.footer__copy {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(var(--line-accent-rgb) / 0.18);
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-subtle);
+}
+
+@media (max-width: 767.98px) {
+  .footer__inner { flex-direction: column; text-align: center; }
+  .footer__brand { display: flex; flex-direction: column; align-items: center; }
+  .footer__nav { gap: 8px 22px; }
+}

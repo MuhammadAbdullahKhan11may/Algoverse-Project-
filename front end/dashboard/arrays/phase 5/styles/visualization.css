@@ -1,0 +1,74 @@
+/* Deletion visualization: deleted-value slot, original row marks, working array states, index
+   changes and legend. The array row itself is Phase 3's SortArray (.sort-stage / .sort-col);
+   the original row, index-change list and statistics grid are Phase 4's (ins-*). */
+
+.del-viz { gap: 14px; }
+.del-viz .sort-stage { --pointer-h: 72px; }
+
+/* ---------- Deleted-value slot ---------- */
+.del-slot { background: rgb(var(--rose-rgb) / 0.05); border-color: rgb(var(--rose-rgb) / 0.4); }
+.del-slot .sort-key__label { color: var(--rose-text); }
+.del-slot .del-slot__cell {
+  border-color: var(--rose-edge);
+  background: linear-gradient(160deg, var(--rose-fill-1), var(--rose-fill-3));
+  box-shadow: 0 0 16px rgb(var(--rose-rgb) / calc(0.45 * var(--glow-strength)));
+  color: var(--on-fill);
+}
+.del-slot .del-slot__cell .viz-cell__value { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+/* ---------- Original array marks ---------- */
+.ins-original__list li.is-deleted { border-color: rgb(var(--rose-rgb) / 0.8); background: rgb(var(--rose-rgb) / 0.12); }
+.ins-original__list li.is-deleted .ins-original__value { color: var(--rose-text-strong); text-decoration: line-through; }
+
+/* ---------- Working array states (default look: Phase 1 .viz-cell) ---------- */
+.del-viz .sort-col.is-checking .viz-cell {
+  border-color: var(--warning-edge);
+  background: rgb(var(--warning-rgb) / 0.24);
+  box-shadow: 0 0 16px rgb(var(--warning-rgb) / calc(0.4 * var(--glow-strength)));
+}
+.del-viz .sort-col.is-checking .viz-index { color: var(--warning-text); font-weight: 700; }
+.del-viz .sort-col.is-checked .viz-cell { opacity: 0.55; border-style: dashed; }
+.del-viz .sort-col.is-checked .viz-index { opacity: 0.7; }
+.del-viz .sort-col.is-deleting .viz-cell {
+  border-color: var(--rose-edge);
+  background: linear-gradient(160deg, var(--rose-fill-1), var(--rose-fill-3));
+  box-shadow: 0 0 0 3px rgb(var(--rose-rgb) / 0.2), 0 0 20px rgb(var(--rose-rgb) / calc(0.55 * var(--glow-strength)));
+  color: var(--on-fill);
+}
+.del-viz .sort-col.is-deleting .viz-index { color: var(--rose-text); font-weight: 700; }
+.del-viz .sort-col.is-waiting .viz-cell {
+  border-style: dashed;
+  border-color: rgb(var(--warning-rgb) / 0.7);
+  background: rgb(var(--warning-rgb) / 0.07);
+}
+.del-viz .sort-col.is-waiting .viz-index { color: var(--warning-text); }
+/* .is-shifting comes from Phase 3 (bright sky blue) */
+.del-viz .sort-col.is-shifting .viz-index { color: var(--sky-text); font-weight: 700; }
+.del-viz .sort-col.is-shifted .viz-cell { border-color: rgb(var(--sky-rgb) / 0.55); background: rgb(var(--sky-rgb) / 0.1); }
+.del-viz .sort-col.is-shifted .viz-index { color: var(--sky-text); }
+.del-viz .sort-col.is-done .viz-cell { border-color: rgb(var(--success-rgb) / 0.75); background: rgb(var(--success-rgb) / 0.16); color: var(--success-tint-text); }
+.del-viz .sort-col.is-done .viz-index { color: var(--success-text); }
+.del-viz .sort-col.is-capacity .sort-cell--gap { opacity: 0.5; border-color: rgb(var(--neutral-rgb) / 0.8) !important; color: var(--text-muted); }
+.del-viz .sort-col.is-capacity .viz-index { opacity: 0.6; }
+
+.sort-ptr--del { background: var(--st-delete, var(--rose-fill-1)); color: var(--on-rose); box-shadow: 0 0 10px rgb(var(--rose-rgb) / calc(0.5 * var(--glow-strength))); }
+
+/* ---------- Index changes ---------- */
+.ins-moves__list li.del-moves__removed { border-color: rgb(var(--rose-rgb) / 0.55); background: rgb(var(--rose-rgb) / 0.08); }
+.ins-moves__list li.del-moves__removed.is-done .ins-moves__state { color: var(--rose-text); font-weight: 700; }
+.del-moves__dup { font-style: normal; color: var(--link-ring-prev); }
+
+.del-result__dups { font-size: 13.2px; line-height: 1.55; color: var(--text-body); }
+
+/* ---------- Legend swatches ---------- */
+.del-swatch.is-idle,
+.del-swatch.is-stay { border-color: var(--cell-border); background: var(--cell-bg); }
+.del-swatch.is-checking { border-color: var(--warning-edge); background: rgb(var(--warning-rgb) / 0.3); }
+.del-swatch.is-checked { border-color: var(--cell-border); border-style: dashed; background: var(--cell-bg); opacity: 0.6; }
+.del-swatch.is-deleting { border-color: var(--rose-edge); background: linear-gradient(160deg, var(--rose-fill-1), var(--rose-fill-3)); }
+.del-swatch.is-waiting { border-color: rgb(var(--warning-rgb) / 0.8); border-style: dashed; background: rgb(var(--warning-rgb) / 0.1); }
+.del-swatch.is-shifting { border-color: var(--sky-edge); background: rgb(var(--sky-rgb) / 0.35); }
+.del-swatch.is-shifted { border-color: rgb(var(--sky-rgb) / 0.6); background: rgb(var(--sky-rgb) / 0.12); }
+.del-swatch.is-gap { border-color: rgb(var(--accent-soft-rgb) / 0.7); border-style: dashed; background: transparent; }
+.del-swatch.is-capacity { border-color: rgb(var(--neutral-rgb) / 0.8); border-style: dashed; background: transparent; opacity: 0.7; }
+.del-swatch.is-done { border-color: rgb(var(--success-rgb) / 0.8); background: rgb(var(--success-rgb) / 0.25); }

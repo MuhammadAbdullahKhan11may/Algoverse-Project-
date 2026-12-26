@@ -1,0 +1,126 @@
+/* Algorithms module. Shell, playback and step list are the shared Array styles, the editor and the canvas are
+   those of the Graph module. Every colour is a Theme token. A role is `mk-<role>` on the canvas and in the legend. */
+
+.al-workspace .learn-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.al-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.al-head .dash-btn { flex: none; }
+.al-inputs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; }
+.al-inputs .gr-field { width: 130px; }
+.al-heuristic { flex: 1 1 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+.al-heuristic__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 6px; }
+.al-heuristic__grid label { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-family: var(--d-mono); font-size: 12.5px; color: var(--text-secondary); }
+.al-heuristic__grid input:disabled { opacity: 0.7; }
+
+/* ---------- Roles: vertices ---------- */
+.gr-node.mk-target circle { stroke: var(--info-color); stroke-width: 3.5; }
+.gr-node.mk-frontier circle { stroke: var(--warning-color); stroke-width: 3; stroke-dasharray: 5 4; }
+.gr-node.mk-visited circle, .gr-node.mk-forward circle { fill: var(--teal-color); stroke: var(--teal-edge); }
+.gr-node.mk-active circle { fill: var(--accent-fill-2); stroke: var(--accent-edge); stroke-width: 4; }
+.gr-node.mk-backward circle { fill: var(--warning-color); stroke: var(--warning-edge); }
+.gr-node.mk-path circle, .gr-node.mk-meet circle { fill: var(--chip-select-bg); stroke: var(--link-changed); stroke-width: 3; }
+.gr-node.mk-meet circle { stroke-width: 6; }
+.gr-node.mk-cycle circle, .gr-node.mk-rejected circle { stroke: var(--error-color); stroke-width: 4; }
+.gr-node.mk-cycle circle { fill: var(--error-fill); }
+.gr-node.mk-rejected circle { stroke-dasharray: 5 4; }
+.gr-node:is(.mk-active, .mk-cycle) > text:not(.gr-node__role) { fill: var(--on-fill); }
+.gr-node:is(.mk-visited, .mk-forward) > text:not(.gr-node__role) { fill: var(--on-teal); }
+.gr-node:is(.mk-path, .mk-meet) > text:not(.gr-node__role) { fill: var(--chip-select-text); }
+.gr-node.mk-backward > text:not(.gr-node__role) { fill: var(--on-warning); }
+
+/* ---------- Roles: edges ---------- */
+.gr-edge.mk-current { stroke: var(--accent-color); stroke-width: 5; }
+.gr-edge.mk-relaxed { stroke: var(--info-color); stroke-width: 5; }
+.gr-edge.mk-selected, .gr-edge.mk-forward { stroke: var(--teal-color); stroke-width: 4; }
+.gr-edge.mk-candidate, .gr-edge.mk-backward { stroke: var(--warning-color); stroke-width: 3; }
+.gr-edge.mk-candidate { stroke-dasharray: 8 6; }
+.gr-edge.mk-rejected { stroke: var(--neutral-color); stroke-width: 2.5; stroke-dasharray: 2 6; }
+.gr-edge.mk-path { stroke: var(--link-changed); stroke-width: 5; }
+.gr-edge.mk-cycle { stroke: var(--error-color); stroke-width: 5; }
+.gr-arrow.mk-current { fill: var(--accent-color); }
+.gr-arrow.mk-relaxed { fill: var(--info-color); }
+.gr-arrow.mk-selected, .gr-arrow.mk-forward { fill: var(--teal-color); }
+.gr-arrow.mk-candidate, .gr-arrow.mk-backward { fill: var(--warning-color); }
+.gr-arrow.mk-rejected { fill: var(--neutral-color); }
+.gr-arrow.mk-path { fill: var(--link-changed); }
+.gr-arrow.mk-cycle { fill: var(--error-color); }
+
+/* ---------- Caption and legend ---------- */
+.dash .al-caption { padding: 9px 12px; border: 1px solid var(--border-color); border-radius: 10px; background: rgb(var(--accent-rgb) / 0.08); font-size: 14px; color: var(--text-body); overflow-wrap: anywhere; }
+.al-caption strong { margin-right: 6px; color: var(--accent-text); }
+.al-caption span { margin-left: 10px; font-family: var(--d-mono); font-size: 13px; color: var(--text-muted); }
+.al-swatch { flex: none; width: 17px; height: 17px; border: 2px solid var(--cell-border); border-radius: 50%; background: var(--cell-bg); }
+.al-swatch.is-edge { width: 22px; height: 0; border: 0; border-top: 4px solid; border-radius: 0; background: none; }
+.al-swatch.is-node.mk-target { border-color: var(--info-color); border-width: 3px; }
+.al-swatch.is-node.mk-frontier { border: 2px dashed var(--warning-color); }
+.al-swatch.is-node:is(.mk-visited, .mk-forward) { background: var(--teal-color); border-color: var(--teal-edge); }
+.al-swatch.is-node.mk-active { background: var(--accent-fill-2); border-color: var(--accent-edge); }
+.al-swatch.is-node.mk-backward { background: var(--warning-color); border-color: var(--warning-edge); }
+.al-swatch.is-node:is(.mk-path, .mk-meet) { background: var(--chip-select-bg); border-color: var(--link-changed); }
+.al-swatch.is-node.mk-meet { border-width: 4px; }
+.al-swatch.is-node.mk-cycle { background: var(--error-fill); border-color: var(--error-color); }
+.al-swatch.is-node.mk-rejected { border: 2px dashed var(--error-color); }
+.al-swatch.is-edge.mk-current { border-color: var(--accent-color); }
+.al-swatch.is-edge.mk-relaxed { border-color: var(--info-color); }
+.al-swatch.is-edge:is(.mk-selected, .mk-forward) { border-color: var(--teal-color); }
+.al-swatch.is-edge.mk-candidate { border-top: 3px dashed var(--warning-color); }
+.al-swatch.is-edge.mk-backward { border-color: var(--warning-color); }
+.al-swatch.is-edge.mk-rejected { border-top: 3px dotted var(--neutral-color); }
+.al-swatch.is-edge.mk-path { border-color: var(--link-changed); }
+.al-swatch.is-edge.mk-cycle { border-color: var(--error-color); }
+
+/* ---------- Data structures ---------- */
+.al-data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.al-data__item { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.al-data__item:is(.is-table, .is-matrix), .al-data__item:only-child { grid-column: 1 / -1; }
+.al-data h3 { font-size: 13.5px; font-weight: 600; color: var(--text-body); }
+.dash .al-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.al-list li { padding: 4px 10px; border: 1px solid var(--cell-border); border-radius: 8px; background: var(--cell-bg); font-family: var(--d-mono); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.al-list .tone-active { border-color: var(--accent-color); background: rgb(var(--accent-rgb) / 0.24); }
+.al-list .tone-good { border-color: var(--teal-color); background: rgb(var(--teal-rgb) / 0.14); }
+.al-list .tone-bad { border-style: dashed; color: var(--text-muted); text-decoration: line-through; }
+.dash .al-empty { font-size: 13px; font-style: italic; color: var(--text-muted); }
+.al-table { width: 100%; border-collapse: collapse; font-family: var(--d-mono); font-size: 13.5px; }
+.al-table th, .al-table td { padding: 7px 12px; border-top: 1px solid var(--border-color); text-align: left; white-space: nowrap; }
+.al-table thead th { border-top: 0; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.al-table tbody th { font-weight: 700; }
+.al-table .tone-active { background: rgb(var(--accent-rgb) / 0.24); }
+.al-table .tone-target { background: rgb(var(--info-rgb) / 0.16); }
+.al-table .tone-visited { background: rgb(var(--teal-rgb) / 0.12); }
+.al-table .tone-path { background: rgb(var(--link-changed-rgb) / 0.18); }
+.al-table .tone-rejected { background: rgb(var(--error-rgb) / 0.14); }
+.gr-matrix.al-matrix tbody td { color: var(--text-secondary); white-space: nowrap; }
+.gr-matrix.al-matrix .tone-line { background: rgb(var(--accent-rgb) / 0.14); border-color: rgb(var(--accent-rgb) / 0.5); }
+.gr-matrix.al-matrix .tone-used { background: rgb(var(--info-rgb) / 0.16); border-color: var(--info-color); color: var(--text-primary); }
+.gr-matrix.al-matrix .tone-changed { background: rgb(var(--accent-rgb) / 0.3); border-color: var(--accent-color); font-weight: 700; color: var(--text-primary); }
+.gr-matrix.al-matrix .tone-bad { background: rgb(var(--error-rgb) / 0.16); border-color: var(--error-color); font-weight: 700; color: var(--text-primary); }
+
+/* ---------- Result ---------- */
+.al-result { display: flex; gap: 14px; border-color: rgb(var(--success-rgb) / 0.5); }
+.al-result > div { flex: 1; min-width: 0; }
+.al-result > svg { flex: none; width: 26px; height: 26px; color: var(--success-color); }
+.al-result.is-failed { border-color: rgb(var(--warning-rgb) / 0.55); }
+.al-result.is-failed > svg { color: var(--warning-color); }
+.al-result .dash-card__title, .al-result__text, .al-inspect__path { overflow-wrap: anywhere; }
+.dash .al-result__text { margin-top: 5px; font-size: 14px; line-height: 1.6; color: var(--text-body); }
+.al-inspect { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; margin-top: 12px; }
+.al-inspect .gr-field { width: 150px; }
+.al-inspect__path { flex: 1 1 200px; min-width: 0; padding-bottom: 9px; font-size: 14px; color: var(--text-body); }
+.al-inspect__path strong { font-family: var(--d-mono); }
+.al-inspect__path span { margin-left: 8px; white-space: nowrap; color: var(--text-muted); }
+
+/* ---------- About ---------- */
+.dash .al-about { padding: 0 2px 0 0; }
+.al-about .gr-steps p { flex: 1; }
+.dash .al-complexity { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.al-complexity div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding-top: 8px; border-top: 1px solid var(--border-color); }
+.al-complexity dt { font-size: 13.5px; font-weight: 600; }
+.al-complexity dd { font-family: var(--d-mono); font-size: 14px; font-weight: 700; color: var(--accent-text); }
+.al-complexity p { grid-column: 1 / -1; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.dash .al-limits { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; padding-left: 18px; list-style: disc; font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); }
+
+@media (max-width: 639.98px) {
+  .al-head { flex-direction: column; }
+  .al-data { grid-template-columns: minmax(0, 1fr); }
+  .al-inputs .gr-field, .al-inspect .gr-field { flex: 1 1 110px; width: auto; }
+  .al-table th, .al-table td { padding-inline: 8px; }
+}

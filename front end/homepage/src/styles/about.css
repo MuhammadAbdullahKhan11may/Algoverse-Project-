@@ -1,0 +1,91 @@
+/* Desktop: Phase 5 layout over the Phase 6 background (art on the left). */
+.about {
+  min-height: calc(var(--s) * 941);
+  padding: max(calc(var(--nav-h) + 32px), calc(var(--s) * 153)) 0 calc(var(--s) * 150);
+}
+
+.about__content {
+  margin-left: 47.1%;
+  width: 49.6%;
+}
+
+.about__title {
+  margin-top: calc(var(--s) * 16);
+  font-size: max(34px, calc(var(--s) * 72));
+}
+
+.about__text {
+  font-size: max(14px, calc(var(--s) * 20.5));
+  line-height: 1.36;
+  color: var(--text-secondary);
+}
+.about__title + .about__text { margin-top: calc(var(--s) * 40); }
+.about__text + .about__text { margin-top: calc(var(--s) * 22); }
+.about__text strong { color: var(--text-primary); font-weight: 600; }
+
+.about__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--s) * 20);
+  margin-top: calc(var(--s) * 34);
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: calc(var(--s) * 236);
+  padding: calc(var(--s) * 22) calc(var(--s) * 16) calc(var(--s) * 24);
+  border-radius: max(14px, calc(var(--s) * 18));
+}
+.about-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent-strong);
+  box-shadow: 0 0 28px rgb(var(--accent-rgb) / calc(0.35 * var(--glow-strength))), inset 0 0 22px rgb(var(--accent-rgb) / calc(0.1 * var(--glow-strength)));
+}
+.about-card__icon { width: max(46px, calc(var(--s) * 66)); height: max(46px, calc(var(--s) * 66)); }
+.about-card__divider { display: none; }
+.about-card__title {
+  margin-top: calc(var(--s) * 24);
+  font-size: max(15px, calc(var(--s) * 23));
+  font-weight: 600;
+  line-height: 1.25;
+}
+.about-card__text {
+  margin-top: calc(var(--s) * 12);
+  font-size: max(13px, calc(var(--s) * 17));
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Mobile: Phase 7 layout using Phase 8. */
+@media (max-width: 1023.98px) {
+  .about {
+    min-height: 0;
+    padding: calc(var(--nav-h) + clamp(28px, 7vw, 56px)) 0 calc(100vw * 0.13);
+    text-align: center;
+  }
+  .about__content { margin: 0 auto; width: auto; }
+  .about__content > :first-child,
+  .about__cards { max-width: 640px; margin-inline: auto; padding: 0 clamp(18px, 6vw, 40px); }
+  .about__title { margin-top: 14px; font-size: clamp(27px, 8.6vw, 60px); }
+  .about__text { font-size: clamp(14.5px, 3.9vw, 19px); line-height: 1.5; }
+  .about__title + .about__text { margin-top: clamp(18px, 4.5vw, 28px); }
+  .about__text + .about__text { margin-top: 12px; }
+  .about__art { margin-top: 4px; }
+
+  .about__cards { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; max-width: 600px; }
+  .about-card {
+    min-height: 0;
+    flex-direction: row;
+    text-align: left;
+    gap: clamp(14px, 4vw, 22px);
+    padding: clamp(14px, 3.6vw, 20px) clamp(16px, 5vw, 32px);
+  }
+  .about-card__icon { width: clamp(46px, 12vw, 58px); height: clamp(46px, 12vw, 58px); }
+  .about-card__divider { display: block; align-self: stretch; width: 1px; background: rgb(var(--line-accent-rgb) / 0.4); }
+  .about-card__body { flex: 1; min-width: 0; }
+  .about-card__title { margin-top: 0; font-size: clamp(16px, 4.3vw, 21px); }
+  .about-card__text { margin-top: 2px; font-size: clamp(13.5px, 3.6vw, 16px); line-height: 1.4; }
+}

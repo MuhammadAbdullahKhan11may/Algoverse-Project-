@@ -1,0 +1,97 @@
+/* Desktop: Phase 9 layout. The Phase 10 / 12 backgrounds were not
+   supplied, so without them the card grid is centred on plain navy. */
+.features {
+  min-height: calc(var(--s) * 941);
+  padding: max(calc(var(--nav-h) + 32px), calc(var(--s) * 137)) calc(var(--s) * 60) calc(var(--s) * 140);
+}
+
+.features__header {
+  text-align: center;
+  max-width: calc(var(--s) * 1000);
+  margin: 0 auto;
+}
+
+.features__title {
+  margin-top: calc(var(--s) * 16);
+  font-size: max(32px, calc(var(--s) * 62));
+}
+
+.features__intro {
+  margin: calc(var(--s) * 34) auto 0;
+  max-width: calc(var(--s) * 880);
+  font-size: max(14px, calc(var(--s) * 21.5));
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--s) * 24) calc(var(--s) * 22);
+  width: min(1180px, 90%);
+  margin: calc(var(--s) * 48) auto 0;
+}
+/* With the Phase 10 illustration the grid moves to the right column. */
+.features--illustrated .features__grid {
+  width: calc(var(--s) * 940);
+  margin-left: calc(var(--s) * 637);
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--s) * 20) calc(var(--s) * 22) calc(var(--s) * 26);
+  border-radius: max(14px, calc(var(--s) * 18));
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent-strong);
+  box-shadow: 0 0 28px rgb(var(--accent-rgb) / calc(0.35 * var(--glow-strength))), inset 0 0 22px rgb(var(--accent-rgb) / calc(0.1 * var(--glow-strength)));
+}
+.feature-card__icon { width: max(46px, calc(var(--s) * 66)); height: max(46px, calc(var(--s) * 66)); }
+.feature-card__title {
+  margin-top: calc(var(--s) * 18);
+  font-size: max(16px, calc(var(--s) * 23));
+  font-weight: 600;
+  line-height: 1.25;
+}
+.feature-card__text {
+  margin-top: calc(var(--s) * 10);
+  font-size: max(13.5px, calc(var(--s) * 17.5));
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Mobile: Phase 11 layout, two-column card grid. */
+@media (max-width: 1023.98px) {
+  .features {
+    min-height: 0;
+    padding: calc(var(--nav-h) + clamp(28px, 7vw, 56px)) 0 clamp(48px, 12vw, 80px);
+  }
+  .features__header,
+  .features__grid { max-width: 680px; padding: 0 clamp(16px, 5vw, 40px); }
+  .features__title { margin-top: 14px; font-size: clamp(26px, 7.6vw, 52px); }
+  .features__title .display-title__accent { white-space: normal; }
+  .features__intro { margin-top: clamp(14px, 4vw, 24px); max-width: none; font-size: clamp(14.5px, 3.9vw, 19px); }
+  .features__grid,
+  .features--illustrated .features__grid {
+    width: auto;
+    margin: clamp(26px, 7vw, 40px) auto 0;
+    gap: clamp(12px, 3vw, 18px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .features__art { margin-top: 4px; }
+  .features--illustrated .features__grid { margin-top: 0; }
+  .feature-card { padding: clamp(14px, 3.8vw, 22px) clamp(10px, 3vw, 20px) clamp(16px, 4vw, 24px); }
+  .feature-card__icon { width: clamp(42px, 11vw, 54px); height: clamp(42px, 11vw, 54px); }
+  .feature-card__title { margin-top: 12px; font-size: clamp(15px, 4vw, 20px); }
+  .feature-card__text { margin-top: 6px; font-size: clamp(13px, 3.4vw, 16px); }
+}
+
+/* Very narrow phones: one column keeps the long descriptions readable. */
+@media (max-width: 379.98px) {
+  .features__grid,
+  .features--illustrated .features__grid { grid-template-columns: 1fr; }
+}

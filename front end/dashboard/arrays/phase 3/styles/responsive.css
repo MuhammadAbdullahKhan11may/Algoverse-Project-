@@ -1,0 +1,73 @@
+/* Phase 3 responsive rules (layout shell breakpoints come from Phase 1's responsive.css). */
+
+@media (max-width: 1359.98px) {
+  .sort-select { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sort-stats .sort-stats__row { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+  .sort-quick { grid-template-columns: 1fr 1fr; }
+  .sort-quick div.is-wide { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1099.98px) {
+  .sort-select { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .sort-select { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639.98px) {
+  .sort-select { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sort-option { padding: 9px 10px; gap: 8px; }
+  .sort-option .trav-option__icon { width: 30px; height: 30px; }
+  .sort-option .trav-option__radio,
+  .sort-option__tagline { display: none; }
+  .sort-option .trav-option__label { font-size: 13.5px; line-height: 1.3; }
+  .sort-order { display: flex; }
+  .sort-order__btn { flex: 1; justify-content: center; padding: 8px 6px; flex-wrap: wrap; gap: 2px 6px; }
+  .sort-order__btn small { flex-basis: 100%; text-align: center; font-size: 11px; }
+
+  .sort-banner { gap: 8px 10px; padding: 9px 11px; }
+  .sort-banner__operand { min-width: 54px; padding: 2px 9px; font-size: 17px; }
+  .sort-banner__op { font-size: 20px; }
+  .sort-banner__verdict { margin-left: 0; flex-basis: 100%; }
+  .sort-explain { padding: 10px 11px; }
+  .sort-explain__text { font-size: 13.5px; }
+
+  .sort-stage { --pointer-h: 48px; --band-h: 10px; }
+  .sort-viz--selection .sort-stage,
+  .sort-viz--quick .sort-stage { --pointer-h: 64px; }
+  .sort-ptr { padding: 1px 5px; font-size: 11px; }
+  /* Eight elements fit a 320px screen; longer arrays scroll inside the stage. */
+  .sort-stage .viz-track { padding-inline: 2px; }
+  .sort-stage .viz-col { min-width: 28px; }
+  .sort-stage .viz-cell { font-size: 14px; }
+  .sort-band { margin: 0 -2px; } /* phone track gap is 4px */
+
+  .sort-stats .sort-stats__row,
+  .sort-stats .sort-stats__row--specific { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sort-result { padding: 12px; }
+  .sort-result__arrays { grid-template-columns: 1fr; }
+  .sort-result__facts div { flex: 1 1 40%; }
+
+  .sort-key { padding: 9px 11px; gap: 10px; }
+  .sort-key__slot { width: 52px; height: 48px; }
+  .sort-quick { grid-template-columns: 1fr 1fr; }
+
+  .merge-panel { padding: 10px 11px; }
+  .merge-panel__halves { grid-template-columns: 1fr; }
+  .merge-tree__grid { grid-template-columns: repeat(var(--cols), minmax(30px, 1fr)); row-gap: 14px; padding-inline: 4px; }
+  .merge-node { margin: 0 2px; padding: 2px; }
+  .merge-node__cell { height: 24px; font-size: 11.5px; }
+  .merge-cell { min-width: 34px; padding-inline: 4px; }
+
+  .heap-stage__size { margin-left: 0; flex-basis: 100%; }
+  .heap-formula { font-size: 12px; }
+
+  .sort-workspace .code__watch.code__watch--custom,
+  .sort-workspace .code__watch.code__watch--custom:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 359.98px) {
+  .sort-option .trav-option__icon { display: none; }
+  .sort-order__btn small { display: none; }
+}

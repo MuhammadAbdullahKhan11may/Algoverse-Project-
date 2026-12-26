@@ -1,0 +1,172 @@
+/* Search visualization. Reuses Phase 1's .viz-stage / .viz-track / .viz-col / .viz-cell
+   layout and adds the search cell states, pointers, comparison banner and range bar. */
+
+.srch-target-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgb(var(--warning-rgb) / 0.1);
+  border: 1px solid rgb(var(--warning-rgb) / 0.5);
+  color: var(--warning-text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.srch-target-badge svg { width: 16px; height: 16px; }
+.srch-target-badge strong { font-family: var(--d-mono); font-size: 16px; color: var(--text-primary); }
+
+.srch-working-note {
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: rgb(var(--info-rgb) / 0.08);
+  border: 1px solid rgb(var(--info-rgb) / 0.35);
+  font-size: 13.2px;
+  color: var(--info-tint-text);
+}
+
+/* ---------- Comparison banner ---------- */
+.srch-compare {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgb(var(--accent-rgb) / 0.07);
+  border: 1px solid rgb(var(--accent-rgb) / 0.25);
+}
+.srch-compare__text { font-size: 14px; line-height: 1.5; color: var(--text-body); }
+.srch-compare__text strong { font-family: var(--d-mono); color: var(--text-primary); }
+.srch-compare__operand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+  padding: 3px 12px;
+  border-radius: 10px;
+  background: rgb(var(--accent-rgb) / 0.2);
+  border: 1px solid rgb(var(--accent-soft-rgb) / 0.5);
+  font-family: var(--d-mono);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.srch-compare__operand small { font-size: 11px; font-weight: 500; color: var(--text-muted); }
+.srch-compare__operand.is-target { background: rgb(var(--warning-rgb) / 0.1); border-color: rgb(var(--warning-rgb) / 0.5); }
+.srch-compare__op { font-family: var(--d-mono); font-size: 24px; font-weight: 700; color: var(--text-primary); }
+.srch-compare__verdict { margin-left: auto; font-weight: 600; font-size: 14px; }
+.srch-compare.is-equal { background: rgb(var(--success-rgb) / 0.08); border-color: rgb(var(--success-rgb) / 0.45); }
+.srch-compare.is-equal .srch-compare__verdict { color: var(--success-text); }
+.srch-compare.is-miss .srch-compare__verdict { color: var(--rose-text); }
+.srch-compare.is-update { background: rgb(var(--info-rgb) / 0.07); border-color: rgb(var(--info-rgb) / 0.35); }
+
+/* ---------- Stage ---------- */
+.srch-stage { --pointer-h: 58px; }
+.srch-stage--binary { --pointer-h: 92px; --range-h: 14px; }
+.srch-stage--binary .viz-col,
+.srch-stage--binary .viz-rowlabels { grid-template-rows: var(--pointer-h) var(--cell-h) var(--index-h) var(--range-h); }
+.srch-rowlabels span { display: flex; align-items: center; height: 100%; }
+
+.srch-pointer-slot { padding-bottom: 4px; }
+.srch-ptrs { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.srch-ptrs__arrow { width: 16px; height: 16px; color: var(--accent-text); }
+.srch-ptr {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-family: var(--d-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: var(--on-info);
+}
+.srch-ptr--i { padding: 2px 8px; font-size: 12.5px; background: var(--accent-color); color: var(--on-fill); box-shadow: 0 0 12px rgb(var(--accent-rgb) / calc(0.6 * var(--glow-strength))); }
+.srch-ptr--low { background: var(--s-low); }
+.srch-ptr--mid { background: var(--s-mid); color: var(--on-fill); box-shadow: 0 0 10px rgb(var(--accent-rgb) / calc(0.6 * var(--glow-strength))); }
+.srch-ptr--high { background: var(--s-high); }
+.srch-ptr.is-found { background: var(--s-found); color: var(--on-success); box-shadow: 0 0 12px rgb(var(--success-rgb) / calc(0.6 * var(--glow-strength))); }
+.srch-ptr.is-end { background: var(--error-fill); color: var(--on-fill); box-shadow: 0 0 12px rgb(var(--error-rgb) / calc(0.5 * var(--glow-strength))); }
+
+.srch-col--ghost { flex: 0 0 56px; min-width: 56px; }
+.srch-col--ghost .viz-index { color: var(--error-text); }
+
+/* Cell states */
+.srch-col.is-current .viz-cell,
+.srch-col.is-mid .viz-cell {
+  border-color: var(--accent-edge);
+  background: linear-gradient(160deg, var(--accent-fill-1), var(--accent-fill-2));
+  box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.22), 0 0 22px rgb(var(--accent-rgb) / calc(0.6 * var(--glow-strength)));
+  color: var(--on-fill);
+}
+.srch-col.is-current .viz-index,
+.srch-col.is-mid .viz-index { color: var(--text-primary); font-weight: 700; }
+
+.srch-col.is-compared .viz-cell { border-color: rgb(var(--rose-rgb) / 0.6); background: rgb(var(--rose-rgb) / 0.1); color: var(--rose-tint-text); }
+.srch-col.is-compared .viz-index { color: var(--rose-text); }
+
+.srch-col.is-found .viz-cell {
+  border-color: var(--success-edge);
+  background: linear-gradient(160deg, var(--success-fill-1), var(--success-fill-2));
+  box-shadow: 0 0 0 4px rgb(var(--success-rgb) / 0.22), 0 0 24px rgb(var(--success-rgb) / calc(0.6 * var(--glow-strength)));
+  color: var(--on-fill);
+}
+.srch-col.is-found .viz-index { color: var(--success-text); font-weight: 700; }
+
+.srch-col.is-unchecked .viz-cell { border-style: dashed; border-color: var(--neutral-color); background: var(--cell-bg-dim); color: var(--text-secondary); }
+
+.srch-col.is-range .viz-cell { border-color: rgb(var(--info-rgb) / 0.7); background: rgb(var(--info-rgb) / 0.1); color: var(--info-tint-text); }
+
+.srch-col.is-discard .viz-cell {
+  border-style: dashed;
+  border-color: rgb(var(--rose-rgb) / 0.8);
+  background: repeating-linear-gradient(135deg, rgb(var(--rose-rgb) / 0.16) 0 6px, rgb(var(--rose-rgb) / 0.05) 6px 12px);
+  color: var(--rose-tint-text);
+}
+.srch-col.is-discard .viz-index { color: var(--rose-text); }
+
+/* Fade the cell and index only: pointers resting on eliminated positions stay readable. */
+.srch-col.is-eliminated .viz-cell,
+.srch-col.is-eliminated .viz-index { opacity: 0.32; filter: grayscale(0.8); transition: opacity 0.35s ease, filter 0.35s ease; }
+.srch-col.is-eliminated .viz-cell { border-color: var(--cell-border-dim); background: var(--cell-bg-dim); color: var(--text-dim); }
+
+.srch-mark {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  z-index: 2;
+}
+.srch-mark svg { width: 12px; height: 12px; stroke-width: 3; }
+.srch-mark.is-found { background: var(--on-fill); color: var(--success-fill-2); }
+.srch-mark.is-miss { background: var(--s-miss); color: var(--on-rose); }
+
+/* Range bar under the indexes: continuous across the active range. */
+.srch-rangebar { align-self: center; height: 5px; margin: 0 -4px; border-radius: 0; background: transparent; }
+.srch-col.in-range .srch-rangebar { background: var(--s-low); box-shadow: 0 0 8px rgb(var(--info-rgb) / calc(0.5 * var(--glow-strength))); }
+
+/* ---------- Stats, progress, legend ---------- */
+.srch-stats--linear { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.srch-stats--binary { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.srch-stats .viz-stat { padding: 10px; }
+.srch-stats .is-low dd { color: var(--s-low); }
+.srch-stats .is-mid dd { color: var(--accent-text); }
+.srch-stats .is-high dd { color: var(--s-high); }
+
+.viz-progress__label.is-compared { background: rgb(var(--rose-rgb) / 0.15); color: var(--rose-text); }
+.viz-progress__label.is-discard { background: rgb(var(--rose-rgb) / 0.15); color: var(--rose-text); }
+
+.srch-swatch.is-current, .srch-swatch.is-mid { border-color: var(--accent-edge); background: linear-gradient(160deg, var(--accent-fill-1), var(--accent-fill-2)); }
+.srch-swatch.is-compared { border-color: rgb(var(--rose-rgb) / 0.7); background: rgb(var(--rose-rgb) / 0.18); }
+.srch-swatch.is-found { border-color: var(--success-edge); background: linear-gradient(160deg, var(--success-fill-1), var(--success-fill-2)); }
+.srch-swatch.is-unchecked { border-color: var(--neutral-color); border-style: dashed; background: var(--cell-bg-dim); }
+.srch-swatch.is-range { border-color: rgb(var(--info-rgb) / 0.8); background: rgb(var(--info-rgb) / 0.18); }
+.srch-swatch.is-discard { border-color: rgb(var(--rose-rgb) / 0.8); border-style: dashed; background: repeating-linear-gradient(135deg, rgb(var(--rose-rgb) / 0.3) 0 3px, transparent 3px 6px); }
+.srch-swatch.is-eliminated { border-color: var(--cell-border-dim); background: var(--cell-bg-dim); opacity: 0.6; }
+.srch-legend__ptrs { gap: 5px !important; }

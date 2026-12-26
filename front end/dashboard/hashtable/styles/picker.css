@@ -1,0 +1,6 @@
+/* Hash-table picker: the shared overlay with three cards in a row. Loaded with the dashboard. */
+.hsh-overlay .ll-overlay__panel { width: min(900px, 100%); }
+.hsh-overlay .ll-overlay__grid { margin-bottom: 14px; } /* keeps the hint off the cards */
+@media (min-width: 900px) {
+  .hsh-overlay .ll-overlay__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
