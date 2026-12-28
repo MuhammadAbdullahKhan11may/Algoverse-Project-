@@ -1,7 +1,19 @@
 /* ---------- Visualization ---------- */
-.viz { display: flex; flex-direction: column; gap: 16px; }
+.viz { --viz-gap: 16px; display: flex; flex-direction: column; gap: var(--viz-gap); }
 .viz--empty p { color: var(--text-muted); margin-top: 6px; }
 .viz__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* Small bar-chart mark in front of every "Visualization" heading */
+.viz__head .dash-card__title { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 700; }
+.viz__head .dash-card__title::before {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 18px;
+  background:
+    linear-gradient(var(--accent-bright) 0 0) 0 100% / 5px 8px no-repeat,
+    linear-gradient(var(--accent-color) 0 0) 50% 100% / 5px 13px no-repeat,
+    linear-gradient(var(--accent-fill-2) 0 0) 100% 100% / 5px 18px no-repeat;
+}
 .viz__dir-toggle {
   display: inline-flex;
   gap: 3px;
@@ -24,9 +36,9 @@
   color: var(--text-muted);
 }
 .viz__dir-toggle svg { width: 15px; height: 15px; }
-.viz__dir-toggle code { font-family: var(--d-mono); font-size: 12px; opacity: 0.8; }
+.viz__dir-toggle code { font-family: var(--d-mono); font-size: 12px; }
 .viz__dir-toggle button:hover { color: var(--text-primary); }
-.viz__dir-toggle button.is-active { background: rgb(var(--accent-rgb) / 0.28); color: var(--text-primary); box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.6); }
+.viz__dir-toggle button.is-active { background: var(--accent-fill-1); color: var(--on-fill); box-shadow: 0 2px 8px rgb(var(--accent-rgb) / 0.22); }
 
 .viz-stage {
   --pointer-h: 54px;
@@ -36,7 +48,7 @@
   gap: 8px;
   padding: 6px 12px 6px;
   border-radius: 14px;
-  background: radial-gradient(ellipse at 50% 0%, rgb(var(--accent-rgb) / 0.1), transparent 70%), var(--surface-stage);
+  background: linear-gradient(180deg, var(--surface-stage) 0%, var(--surface-primary) 100%);
   border: 1px solid rgb(var(--line-rgb) / 0.16);
 }
 
@@ -51,7 +63,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--text-primary);
 }
 
 .viz-track {
@@ -142,7 +154,7 @@
 }
 .viz-col.is-active .viz-cell__order { background: var(--on-fill); color: var(--accent-on-white); }
 .viz-col.is-active .viz-index { color: var(--text-primary); font-weight: 700; }
-.viz-col.is-visited .viz-cell { border-color: var(--teal-color); background: rgb(var(--teal-rgb) / 0.13); color: var(--teal-tint-text); }
+.viz-col.is-visited .viz-cell { border-color: var(--teal-color); background: rgb(var(--teal-rgb) / 0.16); color: var(--teal-tint-text); }
 .viz-col.is-visited .viz-cell__order { background: var(--teal-color); color: var(--on-teal); }
 .viz-col.is-visited .viz-index { color: var(--teal-text); }
 
@@ -169,8 +181,8 @@
   gap: 10px;
   padding: 9px 14px;
   border-radius: 10px;
-  background: rgb(var(--accent-rgb) / 0.07);
-  border: 1px solid rgb(var(--accent-rgb) / 0.22);
+  background: var(--surface-blue);
+  border: 1px solid rgb(var(--accent-rgb) / 0.28);
   font-size: 13.5px;
   color: var(--text-body);
 }
@@ -184,6 +196,14 @@
   border: 1px solid var(--border-color);
 }
 .viz-stat dt { font-size: 12px; color: var(--text-muted); }
+/* The tiles take turns through four calm tints; the traversal tiles add an icon and a fifth tint. */
+.viz-stats > .viz-stat { --stat-bg: var(--stat-1-bg); --stat-border: var(--stat-1-border); --stat-icon: var(--stat-1-icon); border-color: var(--stat-border); background: var(--stat-bg); }
+.viz-stats > .viz-stat:nth-child(4n + 2) { --stat-bg: var(--stat-2-bg); --stat-border: var(--stat-2-border); --stat-icon: var(--stat-2-icon); }
+.viz-stats > .viz-stat:nth-child(4n + 3) { --stat-bg: var(--stat-3-bg); --stat-border: var(--stat-3-border); --stat-icon: var(--stat-3-icon); }
+.viz-stats > .viz-stat:nth-child(4n + 4) { --stat-bg: var(--stat-4-bg); --stat-border: var(--stat-4-border); --stat-icon: var(--stat-4-icon); }
+.viz-stats--icons > .viz-stat:nth-child(5) { --stat-bg: var(--stat-5-bg); --stat-border: var(--stat-5-border); --stat-icon: var(--stat-5-icon); }
+.viz-stats--icons .viz-stat { position: relative; padding-left: 48px; }
+.viz-stats--icons dt svg { position: absolute; left: 13px; top: 50%; width: 24px; height: 24px; transform: translateY(-50%); color: var(--stat-icon); }
 .viz-stat dd { font-family: var(--d-mono); font-size: 20px; font-weight: 700; color: var(--text-primary); }
 .viz-stat dd small { font-size: 13px; color: var(--text-muted); font-weight: 500; }
 
@@ -205,7 +225,7 @@
   border-radius: 999px;
 }
 .viz-progress__label.is-visited { background: rgb(var(--teal-rgb) / 0.15); color: var(--teal-label); }
-.viz-progress__label.is-active { background: rgb(var(--accent-rgb) / 0.22); color: var(--accent-text); }
+.viz-progress__label.is-active { background: rgb(var(--accent-rgb) / 0.12); color: var(--accent-text); }
 .viz-progress__label.is-pending { background: rgb(var(--neutral-rgb) / 0.18); color: var(--text-soft); }
 
 .viz-complete {
@@ -218,6 +238,7 @@
   border: 1px solid rgb(var(--success-rgb) / 0.45);
 }
 .viz-complete > svg { width: 24px; height: 24px; color: var(--success-color); }
+.viz-complete > .lucide-circle-check { width: 28px; height: 28px; fill: var(--success-color); color: var(--on-success); }
 .viz-complete__title { font-weight: 700; color: var(--success-text-strong); }
 .viz-complete__order { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 6px; font-family: var(--d-mono); }
 .viz-chip { padding: 2px 9px; border-radius: 7px; background: rgb(var(--teal-rgb) / 0.14); border: 1px solid rgb(var(--teal-rgb) / 0.4); font-weight: 600; }
@@ -232,6 +253,7 @@
   font-size: 13px;
   color: var(--text-muted);
 }
+.dash .viz-legend { padding-top: 12px; }
 .viz-legend li { display: inline-flex; align-items: center; gap: 7px; }
 .viz-legend strong { color: var(--text-primary); font-weight: 600; }
 .viz-swatch { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid; }
@@ -239,6 +261,47 @@
 .viz-swatch.is-pending { border-color: var(--neutral-color); border-style: dashed; background: var(--cell-bg-dim); }
 .viz-swatch.is-active { border-color: var(--accent-edge); background: linear-gradient(160deg, var(--accent-fill-1), var(--accent-fill-2)); }
 .viz-swatch.is-visited { border-color: var(--teal-color); background: rgb(var(--teal-rgb) / 0.2); }
+
+/* ---------- Collapsible part below the visualization (VizMore.jsx) ---------- */
+.viz-more__toggle {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface-blue);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.viz-more__toggle:hover { border-color: var(--border-strong); background: rgb(var(--accent-rgb) / 0.14); }
+.viz-more__label { font-size: 13px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+.viz-more__hint { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--text-muted); }
+.viz-more__toggle svg { width: 17px; height: 17px; color: var(--accent-text); transition: transform 0.26s ease; }
+.viz-more__toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+/* Closed: a row of height 0, and inert, so nothing in it can be focused or read aloud. The content is clipped only while closed or moving, so focus rings and shadows stay whole. */
+.viz-more__region {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease, margin-top 0.26s ease;
+}
+.viz-more__region.is-open { grid-template-rows: 1fr; }
+.viz-more__clip { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.viz-more__region.is-open > .viz-more__clip { overflow: visible; animation: viz-more-open 0.26s; }
+@keyframes viz-more-open { from, to { overflow: hidden; } }
+.viz-more__content { display: flex; flex-direction: column; }
+.viz-more__region--inside .viz-more__content { gap: var(--viz-gap); padding-top: var(--viz-gap); }
+.viz-more__region--cards .viz-more__content { gap: var(--center-gap); }
+/* A closed region leaves no double gap between its neighbours. */
+.viz-more__region--cards:not(.is-open) { margin-top: calc(-1 * var(--center-gap)); }
+@media (prefers-reduced-motion: reduce) {
+  .viz-more__region, .viz-more__toggle svg { transition: none; }
+  .viz-more__region.is-open > .viz-more__clip { animation: none; }
+}
 
 /* ---------- Playback ---------- */
 .playback { display: flex; flex-direction: column; gap: 14px; padding: 16px 22px; }
@@ -252,7 +315,7 @@
   height: 44px;
   border-radius: 50%;
   border: 1px solid var(--border-color);
-  background: rgb(var(--overlay-rgb) / 0.04);
+  background: var(--surface-primary);
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
 }
 .pb-btn svg { width: 19px; height: 19px; }
@@ -263,12 +326,12 @@
   width: 54px;
   height: 54px;
   border-color: var(--button-border);
-  background: linear-gradient(160deg, var(--accent-fill-1), var(--accent-fill-2));
-  box-shadow: 0 0 20px rgb(var(--accent-rgb) / calc(0.45 * var(--glow-strength)));
+  background: var(--accent-fill-1);
+  box-shadow: 0 3px 12px rgb(var(--accent-rgb) / 0.3);
 }
 .pb-btn--main svg { width: 22px; height: 22px; fill: currentColor; }
 .dash .pb-btn--main { color: var(--button-text); }
-.pb-btn--main:hover:not(:disabled) { background: linear-gradient(160deg, var(--accent-fill-1-hover), var(--accent-fill-2-hover)); }
+.pb-btn--main:hover:not(:disabled) { background: var(--accent-fill-2-hover); }
 
 .playback__speed {
   display: inline-flex;
@@ -289,7 +352,7 @@
   font-weight: 600;
   color: var(--text-muted);
 }
-.playback__speed button.is-active { background: rgb(var(--accent-rgb) / 0.28); color: var(--text-primary); box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.6); }
+.playback__speed button.is-active { background: var(--accent-fill-1); color: var(--on-fill); }
 
 .playback__timeline { display: flex; align-items: center; gap: 14px; }
 .playback__label { flex: none; min-width: 116px; text-align: right; font-size: 13px; color: var(--text-muted); font-family: var(--d-mono); }

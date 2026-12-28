@@ -18,9 +18,9 @@
   .dash-nav__brand { font-size: 18px; }
   .dash-nav__label, .dash-nav__soon { display: none; }
   .dash-nav__modules { justify-content: flex-start; }
-  .dash-nav__item, .dash-nav__theme { padding: 9px; }
+  .dash-nav__item { padding: 9px; }
   .dash-nav__item.is-soon { opacity: 0.7; }
-  .dash-nav__item svg, .dash-nav__theme svg { width: 20px; height: 20px; }
+  .dash-nav__item svg { width: 20px; height: 20px; }
 
   .dash-sidebar {
     position: fixed;
@@ -82,13 +82,13 @@
     color: var(--text-muted);
   }
   .dash-segment button svg { width: 16px; height: 16px; }
-  .dash-segment button.is-active { background: rgb(var(--accent-rgb) / 0.28); color: var(--text-primary); box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.55); }
+  .dash-segment button.is-active { background: var(--accent-fill-1); color: var(--on-fill); }
 
   .dash-center, .dash-learn { flex: 1; min-height: 0; }
   .dash-workspace[data-view='visualize'] .dash-learn { display: none; }
   .dash-workspace[data-view='learn'] .dash-center { display: none; }
   .dash-learn { border-left: none; }
-  .dash-center { padding: 16px 16px 40px; gap: 14px; }
+  .dash-center { padding: 16px 16px 40px; --center-gap: 14px; }
 }
 
 /* ---------- Phones ---------- */
@@ -113,7 +113,14 @@
   .viz-pointer__label { font-size: 11.5px; padding: 2px 6px; }
   .viz-stats { grid-template-columns: repeat(2, 1fr); }
   .viz-stats .viz-stat:last-child { grid-column: span 2; }
+  .viz-stats--icons .viz-stat { padding-left: 42px; }
+  .viz-stats--icons dt svg { left: 11px; width: 21px; height: 21px; }
   .viz-progress { grid-template-columns: 1fr; }
+  /* A taller switch for touch, with the hint under the label so it is never cut off */
+  .viz-more__toggle { min-height: 44px; display: grid; grid-template-columns: 17px minmax(0, 1fr) 17px; gap: 0 6px; padding: 4px 10px; }
+  .viz-more__label { grid-area: 1 / 2; line-height: 1.35; }
+  .viz-more__hint { grid-area: 2 / 2; font-size: 12px; line-height: 1.35; }
+  .viz-more__toggle svg { grid-area: 1 / 3 / span 2; }
 
   .playback { padding: 14px; }
   .playback__row { justify-content: center; }
@@ -134,12 +141,11 @@
 }
 
 /* ---------- Narrow phones: header modules on their own row ----------
-   Below this width the brand, eight module icons and the theme menu cannot share one row,
+   Below this width the brand and eight module icons cannot share one row,
    so the module icons move to a second, evenly spaced row where all of them fit
-   (8 × 36px buttons fit the 296px row of a 320px screen). The theme menu stays top right. */
+   (8 × 36px buttons fit the 296px row of a 320px screen). */
 @media (max-width: 579.98px) {
   .dash-nav { flex-wrap: wrap; height: auto; row-gap: 2px; padding: 6px 12px 4px; }
-  .dash-nav .theme-dropdown { margin-left: auto; }
   .dash-nav__modules {
     order: 3;
     flex: 0 0 100%;

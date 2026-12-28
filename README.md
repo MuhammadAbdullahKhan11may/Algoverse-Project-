@@ -39,7 +39,7 @@ AlgoVerse shows these steps. Every operation is recorded as a sequence of states
 - **Graph editor:** directed or undirected, weighted or unweighted, with movable vertices and three synchronized views (drawing, adjacency list, adjacency matrix).
 - **17 graph algorithms** that run on the graph you built, showing their queues, distance tables, sets or stacks.
 - **Input validation** that explains what is wrong and how to fix it.
-- **Dark and Light themes**, remembered in the browser.
+- **One consistent design:** black navigation bar, white and light-blue surfaces, blue and cyan accents.
 - **Responsive layout** for desktop and mobile.
 
 ## Modules and topics
@@ -69,13 +69,13 @@ In the Graph module, the traversal techniques are explained but not executed.
 
 ## Screenshots
 
-| Array sorting with code | Graph editor, light theme |
+| Array traversal | Array sorting with code |
 | --- | --- |
-| ![Array sorting with synchronized code](front%20end/Theme/screenshots/06-array-sorting-code-dark.png) | ![Graph editor in the light theme](front%20end/dashboard/graph/screenshots/06-light-graphical.png) |
+| ![Array traversal](front%20end/Theme/screenshots/10-array-traversal-new-theme.png) | ![Array sorting with synchronized code](front%20end/Theme/screenshots/11-array-sorting-code-new-theme.png) |
 
-| Hash table with chaining | Bridges and articulation points |
+| Hash table with chaining | Graph editor |
 | --- | --- |
-| ![Insertion into a hash table with chaining](front%20end/dashboard/hashtable/screenshots/02-chaining-insertion.png) | ![Bridges and articulation points in the light theme](front%20end/dashboard/algorithms/Phase%202/screenshots/15-bridges-result-light.png) |
+| ![Insertion into a hash table with chaining](front%20end/Theme/screenshots/12-hash-table-new-theme.png) | ![Graph editor](front%20end/Theme/screenshots/13-graph-editor-new-theme.png) |
 
 More screenshots are in the `screenshots` folder of each module.
 
@@ -89,7 +89,7 @@ More screenshots are in the `screenshots` folder of each module.
 | Build tool | Vite 8 |
 | Animation | Framer Motion |
 | Visualizations | Own SVG and HTML components, no chart or graph library |
-| Styling | Plain CSS with custom properties for the themes |
+| Styling | Plain CSS with custom properties for all colours |
 | Icons and font | Lucide React, Poppins (Fontsource) |
 
 AlgoVerse runs entirely in the browser. It has no backend and no database.
@@ -102,7 +102,7 @@ AlgoVerse runs entirely in the browser. It has no backend and no database.
 - **Shared playback:** all modules use the same playback logic for timing, slider, speed and step navigation.
 - **Learning Panel:** shows the execution steps, and the C++ and Python code or an "About" page, depending on the module.
 - **Shared graph:** the Graph module holds the only copy of the graph. The Algorithms module works on that same graph and never changes it while an algorithm runs.
-- **Themes** (`front end/Theme`): colours are defined once as CSS custom properties and used by all modules.
+- **Theme** (`front end/Theme`): colours are defined once as CSS custom properties and used by all modules.
 
 `index.html` is at the repository root, next to `front end`. `front end/homepage/vite.config.js` sets this up.
 
@@ -152,7 +152,7 @@ The build is written to `front end/homepage/dist`. `npm run preview` serves it l
     │   ├── trees/              BST, AVL and Heap Tree
     │   ├── graph/              Graph model, editor and representations
     │   └── algorithms/         Graph algorithms, Phase 1 and Phase 2
-    └── Theme/                  Dark and Light themes
+    └── Theme/                  Colour tokens and design references
 ```
 
 Most modules have their own README with design decisions, complexity and limitations.
@@ -182,7 +182,7 @@ node "front end/dashboard/algorithms/Phase 2/tests/logic.test.mjs" 100 42
 | Algorithms, Phase 1 | 805,313 logic checks, 0 failed |
 | Algorithms, Phase 2 | 2,762,895 logic checks, 0 failed |
 
-These figures come from the module READMEs. They are not results of a continuous integration run. Browser checks of playback, layout from 320 to 1440 px and contrast in both themes were done in Chrome with simulated phone sizes. Their scripts are not part of the repository.
+These figures come from the module READMEs. They are not results of a continuous integration run. Browser checks of playback, layout from 320 to 1440 px and contrast in the earlier dark and light themes were done in Chrome with simulated phone sizes. Their scripts are not part of the repository.
 
 ## Status and roadmap
 

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import ArrayNavbar from './ArrayNavbar.jsx';
 import ArraySidebar, { OPERATIONS as ARRAY_OPERATIONS } from './ArraySidebar.jsx';
+import { VizMoreProvider } from './VizMore.jsx';
 import TraversalWorkspace from './TraversalWorkspace.jsx';
 import SearchWorkspace from '../../phase 2/index.js';
 import SortingWorkspace from '../../phase 3/index.js';
@@ -263,6 +264,7 @@ export default function ArrayDashboard() {
           })}
         />
         <WorkspaceMemoryContext.Provider value={workspaceMemory}>
+          <VizMoreProvider>
           <Routes>
             <Route index element={<Navigate to={TRAVERSAL_PATH} replace />} />
             <Route path="array/traversal" element={<TraversalWorkspace onOpenSidebar={() => setDrawerOpen(true)} />} />
@@ -388,6 +390,7 @@ export default function ArrayDashboard() {
             />
             <Route path="*" element={<Navigate to={TRAVERSAL_PATH} replace />} />
           </Routes>
+          </VizMoreProvider>
         </WorkspaceMemoryContext.Provider>
         <ListTypeOverlay
           open={openPicker === 'linked-list'}

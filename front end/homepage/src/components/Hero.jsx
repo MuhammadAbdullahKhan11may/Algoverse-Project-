@@ -48,7 +48,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <BgBand image={bg.mobile} y0={900} y1={1568} fade="top" className="hero__art" />
+      <BgBand image={bg.mobile} y0={770} y1={1568} fade="top" className="hero__art" />
     </section>
   );
 }

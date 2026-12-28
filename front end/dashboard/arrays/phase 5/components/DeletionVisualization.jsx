@@ -3,6 +3,7 @@ import { MoveRight } from 'lucide-react';
 // Shared Phase 3 building blocks: the animated array row and the step banner / explanation / variables.
 import SortArray, { cellMove } from '../../phase 3/components/SortArray.jsx';
 import { OperationBanner, SortVariables, StepExplanation } from '../../phase 3/components/SortParts.jsx';
+import VizMore from '../../phase 1/components/VizMore.jsx';
 import DeletionStatistics from './DeletionStatistics.jsx';
 import DeletionResult from './DeletionResult.jsx';
 import { CAPACITY, fmt } from '../algorithms/deletion.js';
@@ -140,6 +141,7 @@ export default function DeletionVisualization({ state, operation, sectionRef, em
       <section className="dash-card viz viz--empty del-viz" aria-label="Visualization" ref={sectionRef}>
         <h2 className="dash-card__title">Visualization · {meta.label}</h2>
         <p>{emptyMessage}</p>
+        <VizMore />
       </section>
     );
   }
@@ -179,11 +181,13 @@ export default function DeletionVisualization({ state, operation, sectionRef, em
         </div>
       </div>
 
-      <IndexChanges state={state} />
-      <SortVariables vars={state.vars} />
-      <DeletionStatistics state={state} />
-      {state.phase === 'complete' && <DeletionResult state={state} onReplay={onReplay} />}
-      <DeleteLegend operation={state.operation} />
+      <VizMore>
+        <IndexChanges state={state} />
+        <SortVariables vars={state.vars} />
+        <DeletionStatistics state={state} />
+        {state.phase === 'complete' && <DeletionResult state={state} onReplay={onReplay} />}
+        <DeleteLegend operation={state.operation} />
+      </VizMore>
     </section>
   );
 }

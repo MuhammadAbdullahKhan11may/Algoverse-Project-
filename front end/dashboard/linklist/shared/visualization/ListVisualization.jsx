@@ -1,6 +1,7 @@
 import { CircleCheck, RotateCcw } from 'lucide-react';
 // Shared Array building blocks (Phase 3): operation banner, step explanation, variables
 import { OperationBanner, SortVariables, StepExplanation } from '../../../arrays/phase 3/components/SortParts.jsx';
+import VizMore from '../../../arrays/phase 1/components/VizMore.jsx';
 import ListCanvas from './ListCanvas.jsx';
 
 const LEGENDS = {
@@ -114,6 +115,7 @@ export default function ListVisualization({ state, title, badge, original, secti
       <section className="dash-card viz viz--empty ll-viz" aria-label="Visualization" ref={sectionRef}>
         <h2 className="dash-card__title">Visualization · {title}</h2>
         <p>{emptyMessage}</p>
+        <VizMore />
       </section>
     );
   }
@@ -142,28 +144,30 @@ export default function ListVisualization({ state, title, badge, original, secti
 
       <ListCanvas key={scope} state={state} scope={scope} />
 
-      <SortVariables vars={state.vars} />
-      <Statistics state={state} n={original.length} />
-      {state.phase === 'complete' && <Result state={state} original={original} onReplay={onReplay} />}
+      <VizMore>
+        <SortVariables vars={state.vars} />
+        <Statistics state={state} n={original.length} />
+        {state.phase === 'complete' && <Result state={state} original={original} onReplay={onReplay} />}
 
-      <div className="sort-legend">
-        <ul className="viz-legend sort-legend__cells ll-legend" aria-label="Legend">
-          {legendFor(state).map(([id, label, text]) => (
-            <li key={id}><span className={`viz-swatch ll-swatch is-${id}`} aria-hidden="true" /><strong>{label}</strong> {text}</li>
-          ))}
-          {state.doubly && (
-            <li><span className="ll-swatch-link is-prev" aria-hidden="true" /><strong>prev link</strong> lower arrow, from a node back to the node before it</li>
-          )}
-          {state.circular && (
-            <li><span className="ll-swatch-link is-ring" aria-hidden="true" /><strong>Closing link</strong> the last node's next, back to the first node</li>
-          )}
-          {state.circular && state.doubly && (
-            <li><span className="ll-swatch-link is-ring-prev" aria-hidden="true" /><strong>Closing prev link</strong> the first node's prev, back to the last node</li>
-          )}
-          <li><span className="ll-swatch-link is-changed" aria-hidden="true" /><strong>Changed link</strong> {state.doubly ? 'next or prev pointer' : 'next pointer'} written in this step</li>
-          <li><span className="ll-swatch-link is-followed" aria-hidden="true" /><strong>Followed link</strong> pointer moved along it</li>
-        </ul>
-      </div>
+        <div className="sort-legend">
+          <ul className="viz-legend sort-legend__cells ll-legend" aria-label="Legend">
+            {legendFor(state).map(([id, label, text]) => (
+              <li key={id}><span className={`viz-swatch ll-swatch is-${id}`} aria-hidden="true" /><strong>{label}</strong> {text}</li>
+            ))}
+            {state.doubly && (
+              <li><span className="ll-swatch-link is-prev" aria-hidden="true" /><strong>prev link</strong> lower arrow, from a node back to the node before it</li>
+            )}
+            {state.circular && (
+              <li><span className="ll-swatch-link is-ring" aria-hidden="true" /><strong>Closing link</strong> the last node's next, back to the first node</li>
+            )}
+            {state.circular && state.doubly && (
+              <li><span className="ll-swatch-link is-ring-prev" aria-hidden="true" /><strong>Closing prev link</strong> the first node's prev, back to the last node</li>
+            )}
+            <li><span className="ll-swatch-link is-changed" aria-hidden="true" /><strong>Changed link</strong> {state.doubly ? 'next or prev pointer' : 'next pointer'} written in this step</li>
+            <li><span className="ll-swatch-link is-followed" aria-hidden="true" /><strong>Followed link</strong> pointer moved along it</li>
+          </ul>
+        </div>
+      </VizMore>
     </section>
   );
 }

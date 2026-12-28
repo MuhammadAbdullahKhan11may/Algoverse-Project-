@@ -28,7 +28,7 @@ export default function Contact() {
         </p>
       </Reveal>
 
-      <BgBand image={bg.mobile} y0={375} y1={815} className="contact__art" />
+      <BgBand image={bg.mobile} y0={400} y1={910} className="contact__art" />
 
       <Reveal className="glass-card contact-card" delay={0.1}>
         <div className="contact-card__profile">

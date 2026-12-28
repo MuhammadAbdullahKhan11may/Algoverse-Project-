@@ -1,4 +1,5 @@
 import { ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-react';
+import VizMore from '../../phase 1/components/VizMore.jsx';
 import BubbleSortVisualization from './BubbleSortVisualization.jsx';
 import SelectionSortVisualization from './SelectionSortVisualization.jsx';
 import InsertionSortVisualization from './InsertionSortVisualization.jsx';
@@ -31,6 +32,7 @@ export default function SortingVisualization({ state, algorithm, sectionRef, emp
       <section className="dash-card viz viz--empty" aria-label="Visualization" ref={sectionRef}>
         <h2 className="dash-card__title">Visualization · {meta.label}</h2>
         <p>{emptyMessage}</p>
+        <VizMore />
       </section>
     );
   }
@@ -54,10 +56,12 @@ export default function SortingVisualization({ state, algorithm, sectionRef, emp
       <OperationBanner state={state} />
       <StepExplanation state={state} />
       <View key={scope} state={state} scope={scope} />
-      <SortVariables vars={state.vars} />
-      <SortingStatistics state={state} />
-      {state.phase === 'complete' && <SortingResult state={state} onReplay={onReplay} />}
-      <SortLegend algorithm={state.algorithm} order={state.order} />
+      <VizMore>
+        <SortVariables vars={state.vars} />
+        <SortingStatistics state={state} />
+        {state.phase === 'complete' && <SortingResult state={state} onReplay={onReplay} />}
+        <SortLegend algorithm={state.algorithm} order={state.order} />
+      </VizMore>
     </section>
   );
 }

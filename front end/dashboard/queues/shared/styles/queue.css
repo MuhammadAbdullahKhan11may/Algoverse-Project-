@@ -45,6 +45,7 @@
   color: var(--text-muted);
 }
 .que-index.is-front, .que-index.is-rear { color: var(--text-strong); font-weight: 700; }
+.que-slot.is-unusable .que-index { color: var(--text-strong); }
 .que-block.is-absent .que-slot { opacity: 0.4; }
 
 /* Ring: the way from the last slot back to slot 0 */

@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRightLeft, Brackets, CodeXml, Cpu, Hash, Layers, Link as LinkIcon, Network, Share2,
 } from 'lucide-react';
-import { ThemeDropdown } from '../../../../Theme/index.js';
 
 export const MODULES = [
   { id: 'array', label: 'Array', Icon: Brackets, ready: true },
@@ -48,8 +47,6 @@ export default function ArrayNavbar({ activeModule, onSelectArray, onSelectModul
           </button>
         ))}
       </nav>
-
-      <ThemeDropdown className="dash-nav__theme" labelClassName="dash-nav__label" />
     </header>
   );
 }

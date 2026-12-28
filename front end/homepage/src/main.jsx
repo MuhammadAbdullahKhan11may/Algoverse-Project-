@@ -9,17 +9,15 @@ import '@fontsource/poppins/600.css';
 import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import '@fontsource/poppins/800-italic.css';
-import { ThemeProvider } from '../../Theme/index.js'; // theme colours load before the app's styles
+import '../../Theme/theme.css'; // colour tokens load before the app's styles
 import './styles/global.css';
 
 import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </ThemeProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 );

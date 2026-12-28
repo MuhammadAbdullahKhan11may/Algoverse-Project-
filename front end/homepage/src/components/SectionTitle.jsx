@@ -1,4 +1,4 @@
-/* Heavy italic heading with the purple word and the curved underline. */
+/* Heavy italic heading with the blue word and the curved underline. */
 export function Swoosh() {
   return (
     <svg className="swoosh" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true">

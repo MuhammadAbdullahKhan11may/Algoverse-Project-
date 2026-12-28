@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BookOpen, CircleDot, Eye, Grid3x3, List, PanelLeft, Waypoints } from 'lucide-react';
+import VizMore, { VizMoreCards, VizMoreProvider } from '../../arrays/phase 1/components/VizMore.jsx';
 import { useRememberedState } from '../../arrays/phase 1/hooks/useWorkspaceMemory.js';
 import { arrange, moveVertex } from '../model/graph.js';
 import { REPRESENTATIONS } from '../learning/content.js';
@@ -65,27 +66,31 @@ export default function GraphWorkspace({ technique, onOpenSidebar }) {
           </div>
         </section>
 
-        <section className="dash-card viz gr-viz" aria-labelledby="gr-viz-title">
-          <div className="viz__head">
-            <h2 className="dash-card__title" id="gr-viz-title">{REPRESENTATIONS[view].label}</h2>
-            {view === 'graphical' && !empty && (
-              <button type="button" className="dash-btn dash-btn--ghost dash-btn--small" onClick={() => setGraph(arrange)}>
-                <CircleDot aria-hidden="true" /> Arrange in a circle
-              </button>
-            )}
-          </div>
-          {empty ? (
-            <div className="gr-empty">
-              <Waypoints aria-hidden="true" />
-              <p><strong>The graph is empty</strong></p>
-              <p>Add your first vertex below, or press Reset Graph for the sample graph.</p>
+        {/* The only card below the graph is its editor, an input. It has its own switch, so it starts open here. */}
+        <VizMoreProvider memory={memory} initial>
+          <section className="dash-card viz gr-viz" aria-labelledby="gr-viz-title">
+            <div className="viz__head">
+              <h2 className="dash-card__title" id="gr-viz-title">{REPRESENTATIONS[view].label}</h2>
+              {view === 'graphical' && !empty && (
+                <button type="button" className="dash-btn dash-btn--ghost dash-btn--small" onClick={() => setGraph(arrange)}>
+                  <CircleDot aria-hidden="true" /> Arrange in a circle
+                </button>
+              )}
             </div>
-          ) : view === 'graphical' ? (
-            <GraphCanvas graph={graph} ends={ends} onPick={pick} onMove={(id, x, y) => setGraph((g) => moveVertex(g, id, x, y))} />
-          ) : view === 'list' ? <AdjacencyList graph={graph} /> : <AdjacencyMatrix graph={graph} />}
-        </section>
+            {empty ? (
+              <div className="gr-empty">
+                <Waypoints aria-hidden="true" />
+                <p><strong>The graph is empty</strong></p>
+                <p>Add your first vertex below, or press Reset Graph for the sample graph.</p>
+              </div>
+            ) : view === 'graphical' ? (
+              <GraphCanvas graph={graph} ends={ends} onPick={pick} onMove={(id, x, y) => setGraph((g) => moveVertex(g, id, x, y))} />
+            ) : view === 'list' ? <AdjacencyList graph={graph} /> : <AdjacencyMatrix graph={graph} />}
+            <VizMore name="editor" hint="Vertices · Edges" />
+          </section>
 
-        <GraphBuilder editor={editor} />
+          <VizMoreCards><GraphBuilder editor={editor} /></VizMoreCards>
+        </VizMoreProvider>
       </main>
 
       <GraphLearningPanel technique={technique} graph={graph} view={view} />

@@ -1,8 +1,9 @@
 /* Desktop: Phase 9 layout. The Phase 10 / 12 backgrounds were not
-   supplied, so without them the card grid is centred on plain navy. */
+   supplied, so without them the card grid is centred on a plain light surface. */
 .features {
   min-height: calc(var(--s) * 941);
   padding: max(calc(var(--nav-h) + 32px), calc(var(--s) * 137)) calc(var(--s) * 60) calc(var(--s) * 140);
+  background-image: linear-gradient(180deg, var(--bg-primary) 0%, var(--surface-blue) 50%, var(--bg-primary) 100%);
 }
 
 .features__header {

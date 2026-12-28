@@ -6,7 +6,7 @@
 .gr-switch { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .gr-switch .arr-tab { white-space: nowrap; }
 .gr-label { font-size: 13px; font-weight: 600; color: var(--text-body); }
-.gr-viz { gap: 12px; }
+.gr-viz { --viz-gap: 12px; }
 .gr-viz .viz__head { min-height: 32px; }
 
 /* ---------- Editors ---------- */

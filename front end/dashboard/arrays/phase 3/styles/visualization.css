@@ -1,7 +1,7 @@
 /* Sorting visualization: operation banner, explanation, array cells, pointers,
    region bands, variables and legend. Reuses Phase 1's .viz-stage / .viz-col / .viz-cell grid. */
 
-.sort-viz { gap: 14px; }
+.sort-viz { --viz-gap: 14px; }
 .sort-view { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
 .sort-order-badge {

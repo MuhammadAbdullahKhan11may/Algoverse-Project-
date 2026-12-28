@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, CircleDot, Eye, Info, Lightbulb, ListOrdered, PanelLeft, Waypoints } from 'lucide-react';
 import LearningPanel from '../../../arrays/phase 1/components/LearningPanel.jsx';
 import PlaybackControls from '../../../arrays/phase 1/components/PlaybackControls.jsx';
+import VizMore, { VizMoreCards } from '../../../arrays/phase 1/components/VizMore.jsx';
 import { useRememberedState, useWorkspaceMemory } from '../../../arrays/phase 1/hooks/useWorkspaceMemory.js';
 import ConfirmDialog from '../../../graph/components/ConfirmDialog.jsx';
 import GraphBuilder from '../../../graph/components/GraphBuilder.jsx';
@@ -171,17 +172,23 @@ export default function AlgorithmWorkspace({ algorithm, onOpenSidebar }) {
           {state && (
             <>
               <p className="al-caption"><strong>{state.phase === 'ready' ? 'Ready' : `Step ${state.step}`}</strong> {state.title}{state.summary && <span>{state.summary}</span>}</p>
-              <ul className="viz-legend al-legend" aria-label="Meaning of the colours">
-                {content.legend.map(({ kind, role, text }) => <li key={kind + role}><span className={`al-swatch is-${kind} mk-${role}`} aria-hidden="true" /> {text}</li>)}
-              </ul>
+              <VizMore hint="Legend · Data structures · Result">
+                <ul className="viz-legend al-legend" aria-label="Meaning of the colours">
+                  {content.legend.map(({ kind, role, text }) => <li key={kind + role}><span className={`al-swatch is-${kind} mk-${role}`} aria-hidden="true" /> {text}</li>)}
+                </ul>
+              </VizMore>
             </>
           )}
         </section>
 
         <PlaybackControls traversal={playback} emptyLabel="Not ready" />
 
-        {state && <section className="dash-card" aria-label="Data structures of the current step"><DataPanels data={state.data} /></section>}
-        {finished && <ResultCard graph={graph} result={result} chosen={chosen} path={path} onChoose={(next) => setInspect({ result, chosen: next })} />}
+        {state && (
+          <VizMoreCards>
+            <section className="dash-card" aria-label="Data structures of the current step"><DataPanels data={state.data} /></section>
+            {finished && <ResultCard graph={graph} result={result} chosen={chosen} path={path} onChoose={(next) => setInspect({ result, chosen: next })} />}
+          </VizMoreCards>
+        )}
 
         <GraphBuilder editor={editor} />
       </main>

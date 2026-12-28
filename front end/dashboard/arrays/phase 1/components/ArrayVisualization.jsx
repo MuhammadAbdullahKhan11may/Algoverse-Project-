@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowLeft, ArrowRight, CircleCheck } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, CircleCheck, Database, Hash, Hourglass, Zap } from 'lucide-react';
+import VizMore from './VizMore.jsx';
 import { cellStatus } from '../algorithms/traversal.js';
 
 const LEGEND = [
@@ -55,6 +56,7 @@ export default function ArrayVisualization({ state, direction, onDirectionChange
       <section className="dash-card viz viz--empty" aria-label="Visualization" ref={sectionRef}>
         <h2 className="dash-card__title">Visualization</h2>
         <p>The array is empty. Add elements above and press <strong>Generate</strong> to build the visualization.</p>
+        <VizMore />
       </section>
     );
   }
@@ -120,66 +122,68 @@ export default function ArrayVisualization({ state, direction, onDirectionChange
         </div>
       </div>
 
-      <div className={`viz-direction${forward ? '' : ' is-backward'}`}>
-        <DirIcon aria-hidden="true" />
-        <span>
-          {forward
-            ? `Direction: left to right. The index increases by 1 each step (0 → ${n - 1}).`
-            : `Direction: right to left. The index decreases by 1 each step (${n - 1} → 0).`}
-        </span>
-      </div>
+      <VizMore>
+        <div className={`viz-direction${forward ? '' : ' is-backward'}`}>
+          <DirIcon aria-hidden="true" />
+          <span>
+            {forward
+              ? `Direction: left to right. The index increases by 1 each step (0 → ${n - 1}).`
+              : `Direction: right to left. The index decreases by 1 each step (${n - 1} → 0).`}
+          </span>
+        </div>
 
-      <dl className="viz-stats">
-        <div className="viz-stat">
-          <dt>Current index</dt>
-          <dd>{state.currentIndex ?? (complete ? `i = ${state.pointer}` : '—')}</dd>
-        </div>
-        <div className="viz-stat">
-          <dt>Current value</dt>
-          <dd>{state.currentValue ?? '—'}</dd>
-        </div>
-        <div className="viz-stat">
-          <dt>Elements visited</dt>
-          <dd>{state.stats.visitedCount} <small>of {n}</small></dd>
-        </div>
-        <div className="viz-stat">
-          <dt>Elements remaining</dt>
-          <dd>{state.stats.remainingCount}</dd>
-        </div>
-        <div className="viz-stat">
-          <dt>Execution step</dt>
-          <dd>{state.step} <small>of {state.stats.totalSteps}</small></dd>
-        </div>
-      </dl>
-
-      {complete ? (
-        <div className="viz-complete" role="status">
-          <CircleCheck aria-hidden="true" />
-          <div>
-            <p className="viz-complete__title">Traversal Completed Successfully</p>
-            <p className="viz-complete__order" aria-label="Traversal order">
-              {state.order.map((v, k) => (
-                <span key={k}>{k > 0 && <span className="viz-arrow">→</span>}<span className="viz-chip">{v}</span></span>
-              ))}
-            </p>
+        <dl className="viz-stats viz-stats--icons">
+          <div className="viz-stat">
+            <dt><Hash aria-hidden="true" />Current index</dt>
+            <dd>{state.currentIndex ?? (complete ? `i = ${state.pointer}` : '—')}</dd>
           </div>
-        </div>
-      ) : (
-        <div className="viz-progress">
-          <p><span className="viz-progress__label is-visited">Visited</span>{state.visited.length ? values(state.visited).join(', ') : 'none yet'}</p>
-          <p><span className="viz-progress__label is-active">Current</span>{state.currentValue ?? 'not started'}</p>
-          <p><span className="viz-progress__label is-pending">Remaining</span>{state.pending.length ? values(state.pending).join(', ') : 'none'}</p>
-        </div>
-      )}
+          <div className="viz-stat">
+            <dt><Database aria-hidden="true" />Current value</dt>
+            <dd>{state.currentValue ?? '—'}</dd>
+          </div>
+          <div className="viz-stat">
+            <dt><CircleCheck aria-hidden="true" />Elements visited</dt>
+            <dd>{state.stats.visitedCount} <small>of {n}</small></dd>
+          </div>
+          <div className="viz-stat">
+            <dt><Hourglass aria-hidden="true" />Elements remaining</dt>
+            <dd>{state.stats.remainingCount}</dd>
+          </div>
+          <div className="viz-stat">
+            <dt><Zap aria-hidden="true" />Execution step</dt>
+            <dd>{state.step} <small>of {state.stats.totalSteps}</small></dd>
+          </div>
+        </dl>
 
-      <ul className="viz-legend" aria-label="Legend">
-        {LEGEND.map((item) => (
-          <li key={item.id}>
-            <span className={`viz-swatch is-${item.id}`} aria-hidden="true" />
-            <strong>{item.label}</strong> {item.text}
-          </li>
-        ))}
-      </ul>
+        {complete ? (
+          <div className="viz-complete" role="status">
+            <CircleCheck aria-hidden="true" />
+            <div>
+              <p className="viz-complete__title">Traversal Completed Successfully</p>
+              <p className="viz-complete__order" aria-label="Traversal order">
+                {state.order.map((v, k) => (
+                  <span key={k}>{k > 0 && <span className="viz-arrow">→</span>}<span className="viz-chip">{v}</span></span>
+                ))}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="viz-progress">
+            <p><span className="viz-progress__label is-visited">Visited</span>{state.visited.length ? values(state.visited).join(', ') : 'none yet'}</p>
+            <p><span className="viz-progress__label is-active">Current</span>{state.currentValue ?? 'not started'}</p>
+            <p><span className="viz-progress__label is-pending">Remaining</span>{state.pending.length ? values(state.pending).join(', ') : 'none'}</p>
+          </div>
+        )}
+
+        <ul className="viz-legend" aria-label="Legend">
+          {LEGEND.map((item) => (
+            <li key={item.id}>
+              <span className={`viz-swatch is-${item.id}`} aria-hidden="true" />
+              <strong>{item.label}</strong> {item.text}
+            </li>
+          ))}
+        </ul>
+      </VizMore>
     </section>
   );
 }

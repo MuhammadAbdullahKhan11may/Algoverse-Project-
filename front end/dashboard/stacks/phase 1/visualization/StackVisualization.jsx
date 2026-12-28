@@ -1,6 +1,7 @@
 import { CircleCheck, RotateCcw, TriangleExclamationPoint } from 'lucide-react';
 // Shared Array building blocks: operation banner, step explanation, variables
 import { OperationBanner, SortVariables, StepExplanation } from '../../../arrays/phase 3/components/SortParts.jsx';
+import VizMore from '../../../arrays/phase 1/components/VizMore.jsx';
 import StackCanvas from './StackCanvas.jsx';
 
 const MOVING = ['moving', 'Moving', 'between s and aux'];
@@ -114,18 +115,20 @@ export default function StackVisualization({ state, title, badge, original, scop
 
       <Canvas key={scope} state={state} scope={scope} />
 
-      <SortVariables vars={state.vars} />
-      <Statistics state={state} n={original.length} view={view} />
-      {state.phase === 'complete' && <Result state={state} original={original} onReplay={onReplay} titles={view.resultTitles} direction={view.direction} />}
+      <VizMore>
+        <SortVariables vars={state.vars} />
+        <Statistics state={state} n={original.length} view={view} />
+        {state.phase === 'complete' && <Result state={state} original={original} onReplay={onReplay} titles={view.resultTitles} direction={view.direction} />}
 
-      <div className="sort-legend">
-        <ul className="viz-legend sort-legend__cells stk-legend" aria-label="Legend">
-          {legend.map(([id, label, text]) => (
-            <li key={id}><span className={`viz-swatch stk-swatch is-${id}`} aria-hidden="true" /><strong>{label}</strong> {text}</li>
-          ))}
-          {view.pointerLegend ?? <li><span className="stk-top stk-top--legend" aria-hidden="true">TOP</span> {view.topText}</li>}
-        </ul>
-      </div>
+        <div className="sort-legend">
+          <ul className="viz-legend sort-legend__cells stk-legend" aria-label="Legend">
+            {legend.map(([id, label, text]) => (
+              <li key={id}><span className={`viz-swatch stk-swatch is-${id}`} aria-hidden="true" /><strong>{label}</strong> {text}</li>
+            ))}
+            {view.pointerLegend ?? <li><span className="stk-top stk-top--legend" aria-hidden="true">TOP</span> {view.topText}</li>}
+          </ul>
+        </div>
+      </VizMore>
     </section>
   );
 }

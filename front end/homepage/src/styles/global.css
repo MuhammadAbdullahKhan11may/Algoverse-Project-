@@ -64,7 +64,7 @@ img, svg { display: block; }
 /* Desktop: the supplied extracted background is drawn at its reference
    proportions (full width, anchored to the bottom), so the illustration
    never grows into the text column when content needs extra height.
-   Its top edge fades into the navy page colour. */
+   Its top and bottom edges fade into the page colour. */
 .section--photo::before {
   content: '';
   position: absolute;
@@ -76,9 +76,12 @@ img, svg { display: block; }
   background-image: var(--bg-d);
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  filter: var(--art-filter);
-  mix-blend-mode: var(--art-blend);
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+}
+/* The contact waves run straight into the black footer. */
+.contact.section--photo::before {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
 }
@@ -94,8 +97,6 @@ img, svg { display: block; }
   width: 100%;
   background-repeat: no-repeat;
   background-size: 100% auto;
-  filter: var(--art-filter);
-  mix-blend-mode: var(--art-blend);
   pointer-events: none;
 }
 .bg-band--fade-both {
@@ -103,12 +104,16 @@ img, svg { display: block; }
   mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
 }
 .bg-band--fade-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 88%, transparent 100%);
+}
+.contact .bg-band--fade-top {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 18%);
 }
 .bg-band--fade-bottom {
-  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%);
-  mask-image: linear-gradient(to top, transparent 0, #000 30%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to top, transparent 0, #000 30%, #000 88%, transparent 100%);
 }
 .bg-band--top,
 .bg-band--bottom {
@@ -201,7 +206,6 @@ img, svg { display: block; }
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  filter: brightness(1.1);
   box-shadow: 0 0 34px rgb(var(--accent-rgb) / calc(0.75 * var(--glow-strength))), inset 0 1px 0 rgb(var(--on-fill-rgb) / 0.25);
 }
 .btn-primary:active { transform: translateY(0); }
@@ -242,15 +246,14 @@ img, svg { display: block; }
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1;
-  color: var(--text-primary);
+  color: var(--nav-text); /* the logo is only used on the black navbar and footer */
 }
 .logo__icon {
   width: 1.3em;
   height: 1.3em;
-  color: var(--accent-color);
-  filter: drop-shadow(0 0 6px rgb(var(--accent-rgb) / calc(0.55 * var(--glow-strength))));
+  color: var(--nav-text);
 }
-.logo__accent { color: var(--accent-color); }
+.logo__accent { color: var(--nav-accent); }
 
 /* ---------- Dashboard loading state (while /app loads) ---------- */
 .dashboard-loading {

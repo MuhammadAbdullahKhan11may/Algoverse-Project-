@@ -43,7 +43,7 @@ export default function About() {
           </p>
         </Reveal>
 
-        <BgBand image={bg.mobile} y0={570} y1={1025} className="about__art" />
+        <BgBand image={bg.mobile} y0={575} y1={1110} className="about__art" />
 
         <ul className="about__cards">
           {HIGHLIGHTS.map(({ Icon, title, text }, i) => (

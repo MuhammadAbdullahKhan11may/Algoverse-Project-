@@ -147,7 +147,7 @@
 .ll-node.has-changed-prev .ll-node__prev { background: rgb(var(--link-changed-rgb) / 0.16); }
 .ll-node.has-changed-prev .ll-node__prev .ll-node__dot { background: var(--ll-changed); box-shadow: 0 0 8px rgb(var(--link-changed-rgb) / calc(0.8 * var(--glow-strength))); }
 .ll-node__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ll-link); }
-.ll-node__null { font-family: var(--d-mono); font-size: 9.5px; color: var(--text-muted); }
+.ll-node__null { font-family: var(--d-mono); font-size: 9.5px; color: var(--text-body); }
 .ll-node.has-changed-link .ll-node__next { background: rgb(var(--link-changed-rgb) / 0.16); }
 .ll-node.has-changed-link .ll-node__dot { background: var(--ll-changed); box-shadow: 0 0 8px rgb(var(--link-changed-rgb) / calc(0.8 * var(--glow-strength))); }
 

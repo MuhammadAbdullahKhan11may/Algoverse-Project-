@@ -2,7 +2,7 @@
    changes and legend. The array row itself is Phase 3's SortArray (.sort-stage / .sort-col);
    the original row, index-change list and statistics grid are Phase 4's (ins-*). */
 
-.del-viz { gap: 14px; }
+.del-viz { --viz-gap: 14px; }
 .del-viz .sort-stage { --pointer-h: 72px; }
 
 /* ---------- Deleted-value slot ---------- */
@@ -27,8 +27,8 @@
   box-shadow: 0 0 16px rgb(var(--warning-rgb) / calc(0.4 * var(--glow-strength)));
 }
 .del-viz .sort-col.is-checking .viz-index { color: var(--warning-text); font-weight: 700; }
-.del-viz .sort-col.is-checked .viz-cell { opacity: 0.55; border-style: dashed; }
-.del-viz .sort-col.is-checked .viz-index { opacity: 0.7; }
+.del-viz .sort-col.is-checked .viz-cell { opacity: 0.8; border-style: dashed; }
+.del-viz .sort-col.is-checked .viz-index { opacity: 0.85; }
 .del-viz .sort-col.is-deleting .viz-cell {
   border-color: var(--rose-edge);
   background: linear-gradient(160deg, var(--rose-fill-1), var(--rose-fill-3));
@@ -48,8 +48,8 @@
 .del-viz .sort-col.is-shifted .viz-index { color: var(--sky-text); }
 .del-viz .sort-col.is-done .viz-cell { border-color: rgb(var(--success-rgb) / 0.75); background: rgb(var(--success-rgb) / 0.16); color: var(--success-tint-text); }
 .del-viz .sort-col.is-done .viz-index { color: var(--success-text); }
-.del-viz .sort-col.is-capacity .sort-cell--gap { opacity: 0.5; border-color: rgb(var(--neutral-rgb) / 0.8) !important; color: var(--text-muted); }
-.del-viz .sort-col.is-capacity .viz-index { opacity: 0.6; }
+.del-viz .sort-col.is-capacity .sort-cell--gap { opacity: 0.95; border-color: rgb(var(--neutral-rgb) / 0.8) !important; color: var(--text-muted); }
+.del-viz .sort-col.is-capacity .viz-index { opacity: 0.95; }
 
 .sort-ptr--del { background: var(--st-delete, var(--rose-fill-1)); color: var(--on-rose); box-shadow: 0 0 10px rgb(var(--rose-rgb) / calc(0.5 * var(--glow-strength))); }
 

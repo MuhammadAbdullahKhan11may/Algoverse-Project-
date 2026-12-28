@@ -3,6 +3,7 @@ import { MoveRight } from 'lucide-react';
 // Shared Phase 3 building blocks: the animated array row and the step banner / explanation / variables.
 import SortArray, { cellMove } from '../../phase 3/components/SortArray.jsx';
 import { OperationBanner, SortVariables, StepExplanation } from '../../phase 3/components/SortParts.jsx';
+import VizMore from '../../phase 1/components/VizMore.jsx';
 import InsertionStatistics from './InsertionStatistics.jsx';
 import InsertionResult from './InsertionResult.jsx';
 import { CAPACITY, fmt } from '../algorithms/insertion.js';
@@ -115,6 +116,7 @@ export default function InsertionVisualization({ state, operation, sectionRef, e
       <section className="dash-card viz viz--empty ins-viz" aria-label="Visualization" ref={sectionRef}>
         <h2 className="dash-card__title">Visualization · {meta.label}</h2>
         <p>{emptyMessage}</p>
+        <VizMore />
       </section>
     );
   }
@@ -151,11 +153,13 @@ export default function InsertionVisualization({ state, operation, sectionRef, e
         </div>
       </div>
 
-      <IndexChanges state={state} />
-      <SortVariables vars={state.vars} />
-      <InsertionStatistics state={state} />
-      {state.phase === 'complete' && <InsertionResult state={state} onReplay={onReplay} />}
-      <InsertLegend operation={state.operation} />
+      <VizMore>
+        <IndexChanges state={state} />
+        <SortVariables vars={state.vars} />
+        <InsertionStatistics state={state} />
+        {state.phase === 'complete' && <InsertionResult state={state} onReplay={onReplay} />}
+        <InsertLegend operation={state.operation} />
+      </VizMore>
     </section>
   );
 }

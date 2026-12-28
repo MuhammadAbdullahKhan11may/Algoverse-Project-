@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Crosshair, X } from 'lucide-react';
 import SearchPointers from './SearchPointers.jsx';
+import VizMore from '../../phase 1/components/VizMore.jsx';
 import SearchStatistics from './SearchStatistics.jsx';
 import SearchResult from './SearchResult.jsx';
 import { SEARCH_ALGORITHMS } from '../algorithms/searchInfo.js';
@@ -147,6 +148,7 @@ export default function SearchVisualization({ state, algorithm, sortedCopy, sect
       <section className="dash-card viz viz--empty" aria-label="Visualization" ref={sectionRef}>
         <h2 className="dash-card__title">Visualization · {meta.label}</h2>
         <p>{emptyMessage}</p>
+        <VizMore />
       </section>
     );
   }
@@ -213,26 +215,28 @@ export default function SearchVisualization({ state, algorithm, sortedCopy, sect
         </div>
       </div>
 
-      <SearchStatistics state={state} />
+      <VizMore>
+        <SearchStatistics state={state} />
 
-      {state.phase === 'complete' ? <SearchResult state={state} sortedCopy={sortedCopy} /> : <Progress state={state} />}
+        {state.phase === 'complete' ? <SearchResult state={state} sortedCopy={sortedCopy} /> : <Progress state={state} />}
 
-      <ul className="viz-legend srch-legend" aria-label="Legend">
-        {LEGENDS[state.algorithm].map((item) => (
-          <li key={item.id}>
-            <span className={`viz-swatch srch-swatch is-${item.id}`} aria-hidden="true" />
-            <strong>{item.label}</strong> {item.text}
-          </li>
-        ))}
-        {binary && (
-          <li className="srch-legend__ptrs">
-            <span className="srch-ptr srch-ptr--low">low</span>
-            <span className="srch-ptr srch-ptr--mid">mid</span>
-            <span className="srch-ptr srch-ptr--high">high</span>
-            pointers
-          </li>
-        )}
-      </ul>
+        <ul className="viz-legend srch-legend" aria-label="Legend">
+          {LEGENDS[state.algorithm].map((item) => (
+            <li key={item.id}>
+              <span className={`viz-swatch srch-swatch is-${item.id}`} aria-hidden="true" />
+              <strong>{item.label}</strong> {item.text}
+            </li>
+          ))}
+          {binary && (
+            <li className="srch-legend__ptrs">
+              <span className="srch-ptr srch-ptr--low">low</span>
+              <span className="srch-ptr srch-ptr--mid">mid</span>
+              <span className="srch-ptr srch-ptr--high">high</span>
+              pointers
+            </li>
+          )}
+        </ul>
+      </VizMore>
     </section>
   );
 }
