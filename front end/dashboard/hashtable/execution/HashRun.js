@@ -6,6 +6,7 @@
  *   step, phase, title, summary, explanation, facts, banner, vars, watch, output, stats
  *   line, relatedLines   keys into the C++ / Python line maps (see program.js)
  *   table                snapshot of the table: { open, count, rows }
+ *   formula              the hash function with the capacity filled in, as text
  *   calc                 the hash and probe calculations, as text
  *   path                 open addressing: the probes so far, [{ i, index, result }]
  *   at                   index of the bucket or slot the step works on, or null
@@ -13,9 +14,9 @@
  *   status               entry id -> diagram state
  *   changed              chaining: whose pointer this step wrote, an entry id or 'bucket'
  *   held                 an entry outside the table: { label, entry, status }, or null
- *   copy                 sorting: the extracted entries, [{ id, key, value }], or null
  */
 import { condition } from '../../linklist/shared/execution/Run.js';
+import { hashFunction } from '../structures/hashFunction.js';
 
 export { condition };
 export const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
@@ -23,11 +24,12 @@ export const show = (e) => `${e.key}:${e.value}`;
 export const loadFactor = (count, capacity) => (count / capacity).toFixed(2);
 
 export class HashRun {
-  /* setup { keys, values, capacity, deleted }: the entries are inserted in order, then `deleted` keys are erased. */
-  constructor(technique, { keys, values, capacity, deleted }, base) {
+  /* setup { keys, values, capacity, deleted, hash }: the entries are inserted in order, then `deleted` keys are erased. */
+  constructor(technique, { keys, values, capacity, deleted, hash = hashFunction() }, base) {
     this.technique = technique;
     this.capacity = capacity;
-    this.table = technique.create(capacity);
+    this.hash = hash;
+    this.table = technique.create(capacity, hash);
     keys.forEach((key, i) => this.table.insert(key, values[i]));
     deleted.forEach((key) => this.table.erase(key));
     this.before = this.table.entries().map(show);
@@ -38,7 +40,6 @@ export class HashRun {
     this.marks = {};
     this.status = {};
     this.held = null;
-    this.copy = null;
     this.at = null;
     this.counters = { probes: 0, comparisons: 0, collisions: 0 };
     this.output = '';
@@ -61,12 +62,12 @@ export class HashRun {
       technique: this.technique.id,
       capacity: this.capacity,
       table: this.table.snapshot(),
+      formula: `h(key) = ${this.hash.formula(this.capacity)}`,
       calc: [...this.calc],
       path: this.path.map((p) => ({ ...p })),
       at: this.at,
       marks: { ...this.marks },
       held: this.held && { ...this.held },
-      copy: this.copy && this.copy.map(({ id, key, value }) => ({ id, key, value })),
       ...fields,
       status: { ...this.status, ...(fields.status ?? {}) },
       output: this.output,
@@ -80,8 +81,9 @@ export class HashRun {
   hashStep(key, line, name) {
     const m = this.capacity;
     const home = this.table.hash(key);
+    const { builtIn, value } = this.hash;
     this.v[name] = home;
-    this.calc = [`h(${key}) = ((${key} % ${m}) + ${m}) % ${m} = ${home}`];
+    this.calc = [this.hash.calc(key, m)];
     this.marks[home] = 'home';
     this.at = home;
     this.step({
@@ -89,7 +91,7 @@ export class HashRun {
       relatedLines: ['hash'],
       title: `Hash the key ${key}`,
       summary: `h(${key}) = ${home}`,
-      explanation: `The key decides where to look: ${this.calc[0]}.${key < 0 ? ' The key is negative, so its remainder can be too. Adding the capacity makes the index valid.' : ''} ${this.technique.open ? `Slot ${home} is the home slot.` : `Only bucket ${home} can hold this key.`}`,
+      explanation: `The key decides where to look: ${this.calc[0]}.${builtIn && key < 0 ? ' The key is negative, so its remainder can be too. Adding the capacity makes the index valid.' : !builtIn && value(key, m) < 0 ? ' The result is negative, and mod turns it into a valid index.' : ''} ${this.technique.open ? `Slot ${home} is the home slot.` : `Only bucket ${home} can hold this key.`}`,
       facts: [{ label: 'Key', value: key }, { label: 'Capacity m', value: m }, { label: this.technique.open ? 'Home slot' : 'Bucket', value: home }],
     });
     return home;

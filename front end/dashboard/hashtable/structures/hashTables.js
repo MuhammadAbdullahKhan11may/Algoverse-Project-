@@ -7,28 +7,29 @@
  *
  * Keys are unique. insert() with an existing key replaces its value.
  */
+import { hashFunction } from './hashFunction.js';
+
 export const EMPTY = 'empty';
 export const OCCUPIED = 'occupied';
 export const DELETED = 'deleted'; // a tombstone
 
-/* The remainder has the sign of the key in C++ and JavaScript; the second % makes the index valid for negative keys. */
-export const hashOf = (key, capacity) => ((key % capacity) + capacity) % capacity;
-
+/* `hash` is a function read by hashFunction.js; without it the built-in one is used. */
 class Table {
-  constructor(capacity) {
+  constructor(capacity, hash = hashFunction()) {
+    this.hashFn = hash;
     this.capacity = capacity;
     this.count = 0;
     this.created = 0;
   }
 
-  hash(key) { return hashOf(key, this.capacity); }
+  hash(key) { return this.hashFn.index(key, this.capacity); }
 
   entry(key, value) { return { id: `e${this.created++}`, key, value }; }
 }
 
 export class ChainedTable extends Table {
-  constructor(capacity) {
-    super(capacity);
+  constructor(capacity, hash) {
+    super(capacity, hash);
     this.buckets = Array(capacity).fill(null);
   }
 
@@ -76,8 +77,8 @@ export class ChainedTable extends Table {
 
 export class OpenTable extends Table {
   /* offset(i): distance of probe i from the home index; probes: how many are tried. */
-  constructor(capacity, { offset, probes }) {
-    super(capacity);
+  constructor(capacity, { offset, probes }, hash) {
+    super(capacity, hash);
     this.offset = offset;
     this.probes = probes(capacity);
     this.slots = Array.from({ length: capacity }, () => ({ state: EMPTY }));

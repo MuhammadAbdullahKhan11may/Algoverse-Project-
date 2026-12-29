@@ -1,12 +1,12 @@
 /* Heap: tree and array of the same elements. Cards, inputs, playback, state colours, pointer labels
    and strips are the shared ones (stack.css, bst.css). Every colour is a Theme token. */
 
-.hp-canvas { gap: 8px; }
-.hp-kind { font-size: 12.5px; color: var(--text-muted); }
-.hp-kind strong { margin-right: 4px; font-size: 13.5px; color: var(--text-strong); }
-.hp-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-height: 34px; margin: 0; font-size: 12.5px; color: var(--text-muted); }
+.hp-canvas { gap: var(--space-8); }
+.hp-kind { font-size: var(--text-sm); color: var(--text-muted); }
+.hp-kind strong { margin-right: var(--space-4); font-size: var(--text-md); color: var(--text-strong); }
+.hp-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-6); min-height: 28px; margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
 .hp-caption strong { color: var(--text-strong); }
-.hp-removed { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.hp-removed { display: inline-flex; align-items: center; gap: var(--space-8); margin-left: auto; }
 
 .hp-edge { fill: none; stroke: var(--link-color); stroke-width: 1.8; stroke-linecap: round; }
 .hp-edge.is-compared { stroke: var(--accent-text); stroke-width: 3; }
@@ -18,23 +18,24 @@
 .hp-place { position: absolute; width: 0; height: 0; }
 .hp-place::before { content: ''; position: absolute; left: calc(var(--node) / -2); top: calc(var(--node) / -2); box-sizing: border-box; width: var(--node); height: var(--node); border: 1.5px solid var(--link-color); border-radius: 50%; background: var(--cell-bg-dim); }
 .hp-place.is-out::before { border-style: dashed; }
-.hp-index { font-family: var(--d-mono); font-size: 11px; font-weight: 600; line-height: 13px; color: var(--text-muted); }
+.hp-index { font-family: var(--d-mono); font-size: var(--text-xs); font-weight: 600; line-height: 13px; color: var(--text-muted); }
 .hp-place .hp-index { position: absolute; top: calc(var(--node) / 2 + 4px); left: 0; transform: translateX(-50%); }
 
 .hp-value { position: absolute; left: 0; top: 0; z-index: 1; width: 0; height: 0; }
-.hp-circle, .hp-box { left: calc(var(--node) / -2); top: calc(var(--node) / -2); width: var(--node); height: var(--node); border-width: 2px; font-size: 13px; }
+.hp-circle, .hp-box { left: calc(var(--node) / -2); top: calc(var(--node) / -2); width: var(--node); height: var(--node); border-width: 2px; font-size: var(--text-sm); }
 .hp-circle { border-radius: 50%; }
-.hp-box { border-radius: 8px; }
+.hp-box { border-radius: 8px; font-size: var(--text-xs); }
 
-.hp-array { height: 98px; }
-.hp-cell { position: absolute; top: 5px; height: 53px; text-align: center; }
+.hp-array { height: calc(var(--box) + 60px); }
+.hp-cell { position: absolute; top: 5px; height: calc(var(--box) + 15px); text-align: center; }
 .hp-cell .hp-index { display: block; }
 .hp-cell::after { content: ''; position: absolute; inset: 15px 3px 0; border: 1.5px solid var(--link-color); border-radius: 8px; background: var(--cell-bg-dim); }
 .hp-cell.is-free::after { border-style: dashed; border-color: var(--neutral-color); background: none; }
-.hp-array__pointer { top: 69px; }
-.hp-region { position: absolute; top: 79px; box-sizing: border-box; border-top: 2px solid var(--accent-text); font-family: var(--d-mono); font-size: 11px; font-weight: 600; line-height: 15px; color: var(--text-soft); white-space: nowrap; }
+.hp-array__pointer { top: calc(var(--box) + 31px); }
+.hp-region { position: absolute; top: calc(var(--box) + 41px); box-sizing: border-box; border-top: 2px solid var(--accent-text); font-family: var(--d-mono); font-size: var(--text-xs); font-weight: 600; line-height: 15px; color: var(--text-soft); white-space: nowrap; }
 .hp-region.is-sorted { border-top: 2px solid var(--success-color); color: var(--success-text); }
 
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
+  .hp-caption { min-height: 34px; }
   .hp-circle, .hp-box { font-size: 12px; }
 }

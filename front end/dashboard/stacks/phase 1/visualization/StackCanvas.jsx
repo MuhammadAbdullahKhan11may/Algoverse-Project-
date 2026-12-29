@@ -8,7 +8,7 @@ import { METRICS, TITLE_H, describeStack, layoutStack } from './layout.js';
  * from the state, so stepping backwards and forwards always shows exactly that step.
  */
 export const move = { type: 'tween', duration: 0.38, ease: [0.22, 1, 0.36, 1] };
-const COMPACT = '(max-width: 599.98px)';
+const COMPACT = '(max-width: 639.98px)';
 
 export function useCompact() {
   const [compact, setCompact] = useState(() => window.matchMedia(COMPACT).matches);

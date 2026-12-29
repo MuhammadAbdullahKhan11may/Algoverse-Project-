@@ -5,7 +5,7 @@ import RebalancePanel from './RebalancePanel.jsx';
 
 /* The nodes are larger than those of the BST, because height and balance factor are inside them. */
 const METRICS = {
-  regular: { r: 28, column: 52, rows: [76, 72, 66], pad: 92, top: 66 },
+  regular: { r: 26, column: 47, rows: [66, 62, 59], pad: 84, top: 58 },
   compact: { r: 26, column: 48, rows: [72, 68, 62], pad: 86, top: 64 },
 };
 /* Insert Root shows several parts side by side. There, neighbours in key order can be in the same row. */

@@ -11,7 +11,7 @@
  * which is what lets the canvas animate the move.
  */
 export const METRICS = {
-  regular: { padX: 18, minSlot: 46, maxSlot: 62, slotH: 42, tagH: 22, indexH: 17, gap: 5 },
+  regular: { padX: 14, minSlot: 42, maxSlot: 50, slotH: 33, tagH: 20, indexH: 16, gap: 4 },
   compact: { padX: 8, minSlot: 42, maxSlot: 54, slotH: 34, tagH: 19, indexH: 15, gap: 4 },
 };
 const PAD_Y = 12;
@@ -20,7 +20,7 @@ const HAND_LABEL_H = 18;
 const QUEUE_GAP = 12;
 const RING = { padX: 8, reach: 9, height: 28, label: 92, backLabel: 108 }; // label, backLabel: half the width kept free for the modulo text
 
-const PRIORITY_H = { regular: 22, compact: 24 }; // extra slot height for the priority and the insertion order
+const PRIORITY_H = { regular: 26, compact: 24 }; // extra slot height for the priority and the insertion order
 
 export function layoutQueues(state, stageWidth, metrics) {
   const { capacity, queues, held } = state;

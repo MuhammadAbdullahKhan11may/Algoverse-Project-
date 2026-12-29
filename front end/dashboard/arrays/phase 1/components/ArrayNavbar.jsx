@@ -8,13 +8,13 @@ export const MODULES = [
   { id: 'linked-list', label: 'Linked List', Icon: LinkIcon, ready: true, picker: true },
   { id: 'stack', label: 'Stack', Icon: Layers, ready: true, picker: true },
   { id: 'queue', label: 'Queue', Icon: ArrowRightLeft, ready: true, picker: true },
-  { id: 'hash-table', label: 'Hash Table', Icon: Hash, ready: true, picker: true },
+  { id: 'hash-table', label: 'Hash Table', Icon: Hash, ready: true },
   { id: 'trees', label: 'Trees', Icon: Network, ready: true, picker: true },
   { id: 'graphs', label: 'Graphs', Icon: Share2, ready: true },
   { id: 'algorithms', label: 'Algorithms', Icon: Cpu, ready: true },
 ];
 
-/* onSelectModule(id) handles ready modules other than Array (Linked List, Stack, Queue, Hash Table and Trees open their type pickers, Graphs and Algorithms open directly).
+/* onSelectModule(id) handles ready modules other than Array (Linked List, Stack, Queue and Trees open their type pickers; Hash Table, Graphs and Algorithms open directly).
    openPicker: id of the module whose picker is open, or null. */
 export default function ArrayNavbar({ activeModule, onSelectArray, onSelectModule, onComingSoon, openPicker = null }) {
   return (

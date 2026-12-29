@@ -22,21 +22,21 @@
 
 /* ---------- Operation cards ---------- */
 .ll-select--1 { grid-template-columns: minmax(0, 1fr); }
-.ll-select--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.ll-select--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.ll-select--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ll-select--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10); }
+.ll-select--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-10); }
+.ll-select--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10); }
 .ll-fields { margin-top: 2px; }
 .ll-capacity { line-height: 1.5; }
 
 /* ---------- Banner extras ---------- */
-.ll-banner-code { font-family: var(--d-mono); font-size: 14px; color: var(--text-strong); overflow-wrap: anywhere; }
+.ll-banner-code { font-family: var(--d-mono); font-size: var(--text-base); color: var(--text-strong); overflow-wrap: anywhere; }
 .ll-badge { overflow-wrap: anywhere; }
 .ll-stats .ins-stats__grid { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
 
 /* ---------- Diagram stage ---------- */
 .ll-stage {
   position: relative;
-  margin-top: 14px;
+  margin-top: var(--space-14);
   overflow-x: auto;
   overflow-y: hidden;
   border-radius: 12px;
@@ -83,12 +83,12 @@
 .ll-ring-label {
   position: absolute;
   transform: translate(-50%, -50%);
-  padding: 1px 7px;
+  padding: 1px var(--space-7);
   border-radius: 999px;
   border: 1px solid rgb(var(--link-ring-rgb) / 0.45);
   background: var(--cell-bg);
   font-family: var(--d-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.4;
   color: var(--ll-ring);
   white-space: nowrap;
@@ -99,7 +99,7 @@
 /* Row labels (sublists, sorted / unsorted parts, detached nodes) */
 .ll-row-label {
   position: absolute;
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -127,7 +127,7 @@
   place-items: center;
   font-family: var(--d-mono);
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--text-lg);
 }
 .ll-node__next {
   display: grid;
@@ -143,11 +143,10 @@
   background: rgb(var(--overlay-rgb) / 0.03);
 }
 .ll-node__prev .ll-node__dot { background: var(--ll-prev); }
-.ll-node.is-doubly .ll-node__null { font-size: 8px; letter-spacing: -0.02em; }
 .ll-node.has-changed-prev .ll-node__prev { background: rgb(var(--link-changed-rgb) / 0.16); }
 .ll-node.has-changed-prev .ll-node__prev .ll-node__dot { background: var(--ll-changed); box-shadow: 0 0 8px rgb(var(--link-changed-rgb) / calc(0.8 * var(--glow-strength))); }
 .ll-node__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ll-link); }
-.ll-node__null { font-family: var(--d-mono); font-size: 9.5px; color: var(--text-body); }
+.ll-node__null { font-family: var(--d-mono); font-size: var(--text-xs); letter-spacing: -0.07em; color: var(--text-body); }
 .ll-node.has-changed-link .ll-node__next { background: rgb(var(--link-changed-rgb) / 0.16); }
 .ll-node.has-changed-link .ll-node__dot { background: var(--ll-changed); box-shadow: 0 0 8px rgb(var(--link-changed-rgb) / calc(0.8 * var(--glow-strength))); }
 
@@ -225,7 +224,7 @@
   border-radius: 8px;
   border: 1.5px dashed var(--neutral-color);
   font-family: var(--d-mono);
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--text-muted);
 }
 
@@ -234,7 +233,7 @@
   position: absolute;
   transform: translateX(-50%);
   font-family: var(--d-mono);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -247,10 +246,10 @@
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  padding: 0 7px;
+  padding: 0 var(--space-7);
   border-radius: 6px;
   font-family: var(--d-mono);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   font-weight: 700;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -289,29 +288,27 @@
 .ll-swatch-link.is-ring-prev { border-top-color: var(--ll-ring-prev); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1099.98px) {
+@media (max-width: 1023.98px) {
   .ll-select--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 639.98px) {
   .ll-select--2,
   .ll-select--3,
-  .ll-select--4 { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ll-select--4 { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
   .ll-stats .ins-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ll-stats .viz-stat:last-child { grid-column: auto; }
   .ll-stats .viz-stat:nth-child(odd):last-child { grid-column: span 2; }
-  .ll-banner-code { font-size: 13px; }
+  .ll-banner-code { font-size: var(--text-md); }
 }
 
-@media (max-width: 599.98px) {
+@media (max-width: 639.98px) {
   /* Compact diagram metrics (see METRICS.compact in layout.js) */
-  .ll-node__data { font-size: 14px; }
-  .ll-node__null { font-size: 8.5px; }
-  .ll-node.is-doubly .ll-node__null { font-size: 7px; }
-  .ll-chip { font-size: 10.5px; padding: 0 5px; }
-  .ll-null { font-size: 11px; }
-  .ll-row-label { font-size: 10.5px; }
-  .ll-ring-label { font-size: 10px; padding: 1px 6px; }
+  .ll-node__data { font-size: var(--text-base); }
+  .ll-chip { font-size: var(--text-xs); padding: 0 var(--space-5); }
+  .ll-null { font-size: var(--text-xs); }
+  .ll-row-label { font-size: var(--text-xs); }
+  .ll-ring-label { font-size: var(--text-xs); padding: 1px var(--space-6); }
 }
 
 @media (prefers-reduced-motion: reduce) {

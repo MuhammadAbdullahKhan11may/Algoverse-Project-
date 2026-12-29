@@ -1,28 +1,28 @@
 /* Phase 4 responsive rules (layout shell breakpoints come from Phase 1's responsive.css;
    the array row's phone sizing comes from Phase 3's responsive.css). */
 
-@media (max-width: 1359.98px) {
-  .ins-stats .ins-stats__grid { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+@media (max-width: 1119.98px) {
+  .ins-stats .ins-stats__grid { grid-template-columns: repeat(auto-fit, minmax(var(--size-118), 1fr)); }
 }
 
 @media (max-width: 760px) {
-  .ins-select { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ins-select { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
 }
 
 @media (max-width: 639.98px) {
-  .ins-option { padding: 9px 10px; gap: 8px; }
-  .ins-option .trav-option__icon { width: 30px; height: 30px; }
-  .ins-option .trav-option__label { font-size: 13.5px; line-height: 1.3; }
-  .ins-option__tagline { font-size: 11.8px; }
+  .ins-option { padding: var(--space-9) var(--space-10); gap: var(--space-8); }
+  .ins-option .trav-option__icon { width: var(--size-30); height: var(--size-30); }
+  .ins-option .trav-option__label { font-size: var(--text-md); line-height: 1.3; }
+  .ins-option__tagline { font-size: var(--text-xs); }
 
   .ins-fields.has-index { grid-template-columns: minmax(0, 1fr); }
-  .ins-field { padding: 12px; }
+  .ins-field { padding: var(--space-12); }
   .ins-field__input { max-width: none; }
 
-  .ins-viz .sort-stage { --pointer-h: 64px; }
-  .ins-original__list li { min-width: 32px; padding: 2px 4px; }
-  .ins-original__value { font-size: 13px; }
-  .ins-moves__list li { padding: 3px 8px; }
+  .ins-viz .sort-stage { --pointer-h: var(--size-64); }
+  .ins-original__list li { min-width: var(--size-32); padding: 2px var(--space-4); }
+  .ins-original__value { font-size: var(--text-md); }
+  .ins-moves__list li { padding: var(--space-3) var(--space-8); }
 
   .ins-stats .ins-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 

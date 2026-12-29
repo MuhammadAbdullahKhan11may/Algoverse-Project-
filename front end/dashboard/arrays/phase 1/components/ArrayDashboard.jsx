@@ -19,7 +19,6 @@ import StackPicker from '../../../stacks/phase 1/components/StackPicker.jsx';
 import { STACK_OPERATIONS, STACK_TYPES, stackPath } from '../../../stacks/phase 1/stackTypes.js';
 import QueuePicker from '../../../queues/shared/components/QueuePicker.jsx';
 import { QUEUE_OPERATIONS, QUEUE_TYPES, queuePath, queueTypeById } from '../../../queues/shared/queueTypes.js';
-import HashPicker from '../../../hashtable/components/HashPicker.jsx';
 import { HASH_OPERATIONS, HASH_TYPES, hashPath, hashTypeById } from '../../../hashtable/hashTypes.js';
 import TreePicker from '../../../trees/shared/components/TreePicker.jsx';
 import { TREE_OPERATIONS, TREE_TYPES, treePath, treeTypeById } from '../../../trees/shared/treeTypes.js';
@@ -110,7 +109,7 @@ export default function ArrayDashboard() {
   const activeModule = listMatch ? 'linked-list' : stackMatch ? 'stack' : queueMatch ? 'queue' : hashMatch ? 'hash-table' : treeMatch ? 'trees' : graphMatch ? 'graphs' : algorithmMatch ? 'algorithms' : 'array';
   const activeOperation = (listMatch ? listMatch[2] : stackMatch ? stackMatch[2] : queueMatch ? queueMatch[2] : hashMatch ? hashMatch[2] : treeMatch ? treeMatch[2] : graphMatch ? graphMatch[1] : algorithmMatch ? algorithmMatch[1] : pathname.match(/^\/app\/array\/(\w+)/)?.[1]) ?? 'traversal';
   const [drawerOpen, setDrawerOpen] = useState(false); // sidebar drawer on small screens
-  const [openPicker, setOpenPicker] = useState(null); // module whose type picker is open: 'linked-list', 'stack', 'queue', 'hash-table', 'trees' or null
+  const [openPicker, setOpenPicker] = useState(null); // module whose type picker is open: 'linked-list', 'stack', 'queue', 'trees' or null
   const [toast, setToast] = useState(null);
   // Per-operation workspace state that survives switching between operations (see useWorkspaceMemory).
   const workspaceMemory = useWorkspaceMemoryStore();
@@ -149,11 +148,12 @@ export default function ArrayDashboard() {
 
   useEffect(() => {
     if (!toast) return undefined;
-    const timer = setTimeout(() => setToast(null), 2600);
+    const timer = setTimeout(() => setToast(null), Math.max(2600, toast.text.length * 90));
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const comingSoon = useCallback((name) => setToast({ id: Date.now(), text: `${name} is coming soon.` }), []);
+  const notify = useCallback((text) => setToast({ id: Date.now(), text }), []);
+  const comingSoon = useCallback((name) => notify(`${name} is coming soon.`), [notify]);
   const openArray = useCallback(() => {
     setOpenPicker(null);
     if (!pathname.startsWith('/app/array/')) navigate(TRAVERSAL_PATH);
@@ -161,7 +161,7 @@ export default function ArrayDashboard() {
   }, [navigate, pathname]);
 
   const selectModule = useCallback((id) => {
-    if (id === 'graphs' || id === 'algorithms') { // no type picker: opens the module, or its sidebar when it is already open
+    if (id === 'hash-table' || id === 'graphs' || id === 'algorithms') { // no type picker: opens the module, or its sidebar when it is already open
       setOpenPicker(null);
       if (!pathname.startsWith(`/app/${id}`)) navigate(`/app/${id}`);
       setDrawerOpen(true);
@@ -183,11 +183,6 @@ export default function ArrayDashboard() {
     setOpenPicker(null);
     if (queueType?.id !== type.id) navigate(queuePath(undefined, type.id));
   }, [navigate, queueType]);
-  const selectHashType = useCallback((type) => {
-    setOpenPicker(null);
-    // The operation stays the same, so the techniques can be compared.
-    if (hashType?.id !== type.id) navigate(hashPath(hashType ? activeOperation : undefined, type.id));
-  }, [navigate, hashType, activeOperation]);
   const selectTreeType = useCallback((type) => {
     setOpenPicker(null);
     if (treeType?.id !== type.id) navigate(treePath(undefined, type.id));
@@ -342,7 +337,7 @@ export default function ArrayDashboard() {
               path="hash-table/*"
               element={(
                 <Suspense fallback={<main className="dash-center" aria-busy="true"><p className="dash-eyebrow">Loading hash table…</p></main>}>
-                  <HashModule onOpenSidebar={openSidebar} />
+                  <HashModule onOpenSidebar={openSidebar} onNotify={notify} />
                 </Suspense>
               )}
             />
@@ -413,7 +408,6 @@ export default function ArrayDashboard() {
           onSelect={selectQueueType}
           onUnavailable={(t) => comingSoon(`${t.label} (Queue Phase ${t.phase})`)}
         />
-        <HashPicker open={openPicker === 'hash-table'} currentType={hashType?.id} onClose={closePicker} onSelect={selectHashType} />
         <TreePicker
           open={openPicker === 'trees'}
           currentType={treeType?.id}

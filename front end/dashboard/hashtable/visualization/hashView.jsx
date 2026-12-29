@@ -6,14 +6,13 @@ const COMPARING = ['comparing', 'Comparing', 'its key with the key'];
 const LEGENDS = (open) => ({
   indexOrder: [['current', 'Current', 'being printed'], ['visited', 'Visited', 'already printed']],
   lookup: [COMPARING, OTHER_KEY, ['match', 'Match', 'holds the key']],
-  bubble: [['current', 'Copied', 'the original stays'], ['comparing', 'Comparing', 'neighbours in the list'], ['swapping', 'Swapping', 'changing places'], ['sorted', 'Final', 'in its final place']],
   put: [['new', 'New entry', 'not in the table yet'], COMPARING, OTHER_KEY, ['inserted', 'Stored', 'new or updated']],
   remove: [COMPARING, OTHER_KEY, ['match', 'Match', 'will be deleted'], ...(open ? [] : [['deleting', 'Unlinked', 'not freed yet']])],
 });
 
 const RESULT_TITLES = {
   found: 'Key Found', 'not-found': 'Key Not Found', updated: 'Value Updated', traversal: 'Traversal Completed',
-  sorting: 'Sorting Completed · Table Unchanged', insertion: 'Insertion Completed', deletion: 'Deletion Completed',
+  insertion: 'Insertion Completed', deletion: 'Deletion Completed',
 };
 
 /* What the shared visualization card shows for one technique. */
@@ -27,10 +26,7 @@ export const hashView = (technique) => {
     tiles: ({ stats: st, variant, capacity, table }, n) => {
       const lookup = [...(open ? [['Probes', st.probes, `of ${technique.probes(capacity)}`]] : []), ['Comparisons', st.comparisons, null], ['Collisions', st.collisions, null]];
       return [
-        ...({
-          indexOrder: [['Visited', st.visited ?? 0, `of ${Math.min(n, table.count)}`]],
-          bubble: [['Comparisons', st.comparisons, null], ['Swaps', st.swaps ?? 0, `in ${st.passes ?? 0} pass${st.passes === 1 ? '' : 'es'}`]],
-        }[variant] ?? lookup),
+        ...(variant === 'indexOrder' ? [['Visited', st.visited ?? 0, `of ${Math.min(n, table.count)}`]] : lookup),
         ['Entries n', table.count, `m = ${capacity}`],
         ['Load factor', loadFactor(table.count, capacity), null],
         ...(open ? [['Tombstones', table.tombstones, null]] : []),

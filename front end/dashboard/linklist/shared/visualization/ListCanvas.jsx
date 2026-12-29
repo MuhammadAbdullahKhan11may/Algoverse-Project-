@@ -32,7 +32,7 @@ const POINTER_TONES = {
 };
 
 function useCompact() {
-  const query = '(max-width: 599.98px)';
+  const query = '(max-width: 639.98px)';
   const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
   useEffect(() => {
     const mq = window.matchMedia(query);

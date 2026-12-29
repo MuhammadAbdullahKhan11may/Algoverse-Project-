@@ -82,12 +82,12 @@ function HeapArray({ state, scope, m }) {
   const { room, size, sortedFrom, cells, building } = state;
   const count = Math.max(room.cells, 1);
   const left = (i) => m.arrayPad + i * m.cell;
-  const places = useMemo(() => Array.from({ length: count }, (_, i) => ({ x: m.arrayPad + (i + 0.5) * m.cell, y: 39 })), [count, m]);
+  const places = useMemo(() => Array.from({ length: count }, (_, i) => ({ x: m.arrayPad + (i + 0.5) * m.cell, y: 20 + m.box / 2 })), [count, m]);
   const used = cells.findLastIndex(Boolean) + 1;
   useInView(box, places[focusOf(state)]?.x, state.step);
   return (
     <div className="stk-stage hp-stage" ref={box} tabIndex={0} aria-label="Heap as an array (scrolls inside its box when it is large)">
-      <div className="stk-plane hp-array" style={{ width: m.arrayPad * 2 + count * m.cell, '--node': `${m.cell - 6}px` }} aria-hidden="true">
+      <div className="stk-plane hp-array" style={{ width: m.arrayPad * 2 + count * m.cell, '--node': `${m.cell - 6}px`, '--box': `${m.box}px` }} aria-hidden="true">
         {places.map((p, i) => (
           <span key={i} className={`hp-cell${cells[i] ? '' : ' is-free'}${sortedFrom !== null && i >= sortedFrom ? ' is-out' : ''}`} data-cell={i} style={{ left: left(i), width: m.cell }}>
             <span className="hp-index">{i}</span>

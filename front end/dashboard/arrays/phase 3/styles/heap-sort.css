@@ -1,27 +1,27 @@
 /* Heap Sort: stage chips, SVG tree and index formula. */
 
-.heap-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.heap-stage__size { margin-left: auto; font-size: 13px; color: var(--text-muted); }
+.heap-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.heap-stage__size { margin-left: auto; font-size: var(--text-md); color: var(--text-muted); }
 .heap-stage__size strong { font-family: var(--d-mono); color: var(--text-primary); }
 
 .heap-tree {
   overflow-x: auto;
-  padding: 6px;
-  border-radius: 12px;
+  padding: var(--space-6);
+  border-radius: var(--radius-12);
   background: radial-gradient(ellipse at 50% 0%, rgb(var(--accent-rgb) / 0.1), transparent 70%), var(--surface-stage);
   border: 1px solid rgb(var(--line-rgb) / 0.16);
   scrollbar-color: rgb(var(--accent-rgb) / 0.4) transparent;
 }
 .heap-tree__svg { display: block; width: 100%; height: auto; margin: 0 auto; }
-.heap-tree__svg--l1, .heap-tree__svg--l2 { max-width: 300px; }
-.heap-tree__svg--l3 { max-width: 380px; }
-.heap-tree__svg--l4 { max-width: 560px; min-width: 300px; }
-.heap-tree__svg--l5 { max-width: 920px; min-width: 600px; }
+.heap-tree__svg--l1, .heap-tree__svg--l2 { max-width: var(--size-300); }
+.heap-tree__svg--l3 { max-width: var(--size-380); }
+.heap-tree__svg--l4 { max-width: var(--size-560); min-width: var(--size-300); }
+.heap-tree__svg--l5 { max-width: 800px; min-width: 768px; }
 
 .heap-edge { stroke: rgb(var(--line-rgb) / 0.55); stroke-width: 2; transition: stroke 0.3s ease; }
 .heap-edge.is-cut { stroke: rgb(var(--success-rgb) / 0.35); stroke-dasharray: 4 4; }
 .heap-edge.is-focus { stroke: var(--warning-edge); stroke-width: 3; }
-.heap-index { fill: var(--text-muted); font-family: var(--d-mono); font-size: 10px; text-anchor: middle; }
+.heap-index { fill: var(--text-muted); font-family: var(--d-mono); font-size: 11px; text-anchor: middle; }
 
 .heap-node circle { fill: var(--cell-bg); stroke: var(--cell-border); stroke-width: 2; transition: fill 0.3s ease, stroke 0.3s ease; }
 .heap-node__value { fill: var(--text-primary); font-family: var(--d-mono); font-weight: 700; text-anchor: middle; }
@@ -34,12 +34,12 @@
 .heap-node.is-sorted circle { fill: var(--heap-sorted-bg); stroke: rgb(var(--success-rgb) / 0.85); stroke-dasharray: 4 3; }
 
 .heap-formula {
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-10);
   background: rgb(var(--surface-inset-rgb) / 0.6);
   border: 1px solid var(--border-color);
   font-family: var(--d-mono);
-  font-size: 13px;
+  font-size: var(--text-md);
   color: var(--text-secondary);
 }
 .heap-formula strong { color: var(--accent-text); }

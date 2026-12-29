@@ -2,8 +2,8 @@
    changes and legend. The array row itself is Phase 3's SortArray (.sort-stage / .sort-col);
    the original row, index-change list and statistics grid are Phase 4's (ins-*). */
 
-.del-viz { --viz-gap: 14px; }
-.del-viz .sort-stage { --pointer-h: 72px; }
+.del-viz { --viz-gap: var(--space-14); }
+.del-viz .sort-stage { --pointer-h: var(--size-72); }
 
 /* ---------- Deleted-value slot ---------- */
 .del-slot { background: rgb(var(--rose-rgb) / 0.05); border-color: rgb(var(--rose-rgb) / 0.4); }
@@ -58,7 +58,7 @@
 .ins-moves__list li.del-moves__removed.is-done .ins-moves__state { color: var(--rose-text); font-weight: 700; }
 .del-moves__dup { font-style: normal; color: var(--link-ring-prev); }
 
-.del-result__dups { font-size: 13.2px; line-height: 1.55; color: var(--text-body); }
+.del-result__dups { font-size: var(--text-md); line-height: 1.55; color: var(--text-body); }
 
 /* ---------- Legend swatches ---------- */
 .del-swatch.is-idle,

@@ -6,6 +6,7 @@ import { SAMPLES, operationsFor } from '../hashCatalog.js';
 import { TECHNIQUES, MAX_CAPACITY, MAX_ENTRIES, fittingCapacity, isPrime, unplacedKey } from '../structures/techniques.js';
 import { validateHashInput } from '../operations/validation.js';
 import { randomInput } from '../operations/randomInput.js';
+import { hashFunction } from '../structures/hashFunction.js';
 
 const RUNS = Number(process.argv[2] ?? 1200);
 let seed = Number(process.argv[3] ?? 20261225);
@@ -18,8 +19,15 @@ const ok = (cond, what) => { checks += 1; if (!cond) { failed += 1; if (failed <
 
 /* ---------- The model: arrays of [key, value], written from the definitions ---------- */
 const mod = (a, m) => { let r = a; while (r < 0) r += m; while (r >= m) r -= m; return r; };
+// Custom functions, written again as plain code. `home` is the function of the current run.
+const CUSTOM = {
+  key: (k) => k, 'key * 3 + 1': (k) => 3 * k + 1, '-key': (k) => -k, 'key * 0': () => 0, 'key * key + m': (k, m) => k * k + m,
+  '(key % 10 + 7) * (m - 1)': (k, m) => (mod(k, 10) + 7) * (m - 1), 'key % 3 - 50': (k) => mod(k, 3) - 50, 'key * 1001': (k) => k * 1001,
+};
+let hashText = 'key';
+const home = (key, m) => { const v = CUSTOM[hashText](key, m); return v - m * Math.floor(v / m); };
 const sequence = (id, key, m) => {
-  const h = mod(key, m);
+  const h = home(key, m);
   if (id === 'linear') return Array.from({ length: m }, (_, i) => mod(h + i, m));
   const seen = []; // quadratic: every different slot of the infinite sequence, in order
   for (let i = 0; i < 2 * m; i += 1) { const s = mod(h + i * i, m); if (!seen.includes(s)) seen.push(s); }
@@ -29,14 +37,14 @@ class Model {
   constructor(id, m) { this.id = id; this.m = m; this.rows = Array.from({ length: m }, () => (id === 'chaining' ? [] : null)); }
 
   look(key) {
-    if (this.id === 'chaining') { const b = mod(key, this.m); const k = this.rows[b].findIndex((e) => e[0] === key); return k < 0 ? null : [b, k]; }
+    if (this.id === 'chaining') { const b = home(key, this.m); const k = this.rows[b].findIndex((e) => e[0] === key); return k < 0 ? null : [b, k]; }
     for (const s of sequence(this.id, key, this.m)) { if (this.rows[s] === null) return null; if (this.rows[s] !== 'X' && this.rows[s][0] === key) return [s]; }
     return null;
   }
 
   insert(key, value) {
     const hit = this.look(key);
-    if (this.id === 'chaining') { if (hit) this.rows[hit[0]][hit[1]][1] = value; else this.rows[mod(key, this.m)].push([key, value]); return hit ? 'updated' : 'inserted'; }
+    if (this.id === 'chaining') { if (hit) this.rows[hit[0]][hit[1]][1] = value; else this.rows[home(key, this.m)].push([key, value]); return hit ? 'updated' : 'inserted'; }
     if (hit) { this.rows[hit[0]][1] = value; return 'updated'; }
     const free = sequence(this.id, key, this.m).find((s) => this.rows[s] === null || this.rows[s] === 'X');
     if (free === undefined) return 'failed';
@@ -87,20 +95,21 @@ function checkPath(id, s, key, m) {
 
 // Collisions of a lookup: other keys met before the key, an empty slot or the end of the chain
 function collisionsOf(model, id, key, m) {
-  const met = id === 'chaining' ? model.rows[mod(key, m)] : sequence(id, key, m).map((i) => model.rows[i]);
+  const met = id === 'chaining' ? model.rows[home(key, m)] : sequence(id, key, m).map((i) => model.rows[i]);
   const end = met.findIndex((e) => !e || e[0] === key);
   return (end < 0 ? met : met.slice(0, end)).filter((e) => e !== 'X').length;
 }
 
 const SPECS = Object.fromEntries(Object.keys(TECHNIQUES).map((id) => [id, operationsFor(id)]));
 
-function runOne(id, op, keys, params, order) {
+function runOne(id, op, keys, params) {
   const m = params.capacity;
-  where = `${id} ${op} ${order ?? ''} [${keys}] ${JSON.stringify(params)}`;
+  hashText = params.hash;
+  where = `${id} ${op} [${keys}] ${JSON.stringify(params)}`;
   const spec = SPECS[id][op];
   const variant = Object.keys(spec.variants)[0];
-  const list = spec.states(variant, keys, params, order);
-  const codes = { cpp: spec.code('cpp', variant, keys, params, order), python: spec.code('python', variant, keys, params, order) };
+  const list = spec.states(variant, keys, params);
+  const codes = { cpp: spec.code('cpp', variant, keys, params), python: spec.code('python', variant, keys, params) };
   runs += 1;
   tally[`${id} ${op}`] = (tally[`${id} ${op}`] ?? 0) + 1;
   checkStates(id, list, codes, m);
@@ -129,12 +138,6 @@ function runOne(id, op, keys, params, order) {
     ok(last.outcome === (hit ? 'found' : 'not-found'), 'outcome');
     ok(last.output === (hit ? `Found key ${params.target} ${id === 'chaining' ? 'in bucket' : 'at index'} ${hit[0]}, value ${entry[1]}` : `Key ${params.target} is not in the table`), `output ${last.output}`);
     ok(!hit || hit.length === 1 || last.stats.comparisons === hit[1] + 1, 'comparisons in the chain');
-  } else if (op === 'sorting') {
-    unchanged();
-    const want = model.entries().map((e) => [...e]).sort((a, b) => (order === 'asc' ? a[0] - b[0] : b[0] - a[0]));
-    ok(same(last.copy.map((e) => [e.key, e.value]), want), 'sorted copy');
-    ok(last.output === `Sorted by key: ${want.map((e) => e.join(':')).join(' ') || '(empty)'}\n${model.text()}`, 'output');
-    ok(last.stats.comparisons <= (want.length * (want.length - 1)) / 2, 'number of comparisons');
   } else if (op === 'insertion') {
     const result = model.insert(params.key, params.newValue);
     ok(last.output === `insert(${params.key}): ${result}\n${model.text()}`, `output ${last.output.split('\n')[0]}, expected ${result}`);
@@ -160,12 +163,11 @@ function runOne(id, op, keys, params, order) {
   ok(last.result.before.length === new Set(keys).size - params.deleted.length, 'result: before');
 }
 
-const orders = (op) => (op === 'sorting' ? ['asc', 'desc'] : [undefined]);
-
 // 1. All samples, with every technique
-for (const [op, samples] of Object.entries(SAMPLES)) for (const [, { values, ...params }] of samples) for (const id of Object.keys(TECHNIQUES)) for (const o of orders(op)) runOne(id, op, values, params, o);
+for (const [op, samples] of Object.entries(SAMPLES)) for (const [, { values, ...params }] of samples) for (const id of Object.keys(TECHNIQUES)) runOne(id, op, values, params);
 
-// 2. Random input: crowded tables, negative keys, tombstones, every capacity
+// 2. Random input: crowded tables, negative keys, tombstones, every capacity, built-in and custom hash functions
+const pickText = () => Object.keys(CUSTOM)[rnd(0, Object.keys(CUSTOM).length - 1)];
 for (const id of Object.keys(TECHNIQUES)) {
   for (const op of Object.keys(SAMPLES)) {
     for (let r = 0; r < RUNS; r += 1) {
@@ -173,13 +175,16 @@ for (const id of Object.keys(TECHNIQUES)) {
       const span = [12, 60, 999][rnd(0, 2)];
       const keys = [];
       while (keys.length < n) { const k = rnd(-span, span); if (!keys.includes(k)) keys.push(k); }
-      const capacity = fittingCapacity(TECHNIQUES[id], keys, r % 2 ? 2 : rnd(2, MAX_CAPACITY));
+      const hash = r % 3 ? pickText() : 'key';
+      const capacity = fittingCapacity(TECHNIQUES[id], keys, r % 2 ? 2 : rnd(2, MAX_CAPACITY), hashFunction(hash));
       const near = keys.length && rnd(0, 9) < 5 ? keys[rnd(0, n - 1)] : rnd(-span, span);
-      const params = { capacity, entryValues: keys.map(() => rnd(-999, 999)), deleted: keys.filter(() => rnd(0, 3) === 0), target: near, key: near, newValue: rnd(-999, 999) };
-      runOne(id, op, keys, params, orders(op)[r % orders(op).length]);
+      const params = { capacity, hash, entryValues: keys.map(() => rnd(-999, 999)), deleted: keys.filter(() => rnd(0, 3) === 0), target: near, key: near, newValue: rnd(-999, 999) };
+      runOne(id, op, keys, params);
     }
   }
 }
+
+hashText = 'key';
 
 // 3. Probe coverage: linear reaches every slot; quadratic with a prime reaches exactly floor(m / 2) + 1, without repeats
 where = 'coverage';
@@ -235,16 +240,29 @@ rejects('linear', ['1', '2', '3', '4'], { capacity: '3' }, /4 keys do not fit in
 rejects('quadratic', ['0', '7', '14', '21', '28'], { capacity: '7' }, /finds no free slot.*11/, 'capacity');
 ok(!check('chaining', ['1', '2', '3', '4'], { capacity: '2' }).errors.length, 'chains have no limit');
 
-// 5. Random button: always valid, always a collision
-where = 'random input';
 for (const id of Object.keys(TECHNIQUES)) {
-  for (const op of Object.keys(SAMPLES)) {
-    for (let r = 0; r < 200; r += 1) {
-      const { values, params } = randomInput(TECHNIQUES[id], op);
-      const texts = Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)]));
-      const { errors } = validateHashInput(TECHNIQUES[id], values.map(String), texts, SPECS[id][op].fields);
-      ok(!errors.length, `${errors}`);
-      ok(new Set(values.map((k) => mod(k, params.capacity))).size < values.length, 'a collision');
+  ok(same([check(id, ['1'], {}).params.hash, check(id, ['1'], { hash: ' key*3+1 ' }).params.hash], ['key', 'key * 3 + 1']), 'the hash function is read');
+  rejects(id, ['1'], { hash: '' }, /Enter the hash function/, 'hash');
+  rejects(id, ['1'], { hash: 'key / 2' }, /Hash function: "\/" at character 5/, 'hash');
+  rejects(id, ['1'], { hash: 'alert(key)' }, /not known/, 'hash');
+}
+rejects('quadratic', ['1', '2', '3', '4', '5'], { hash: 'key * 0' }, /finds no free slot.*11/, 'capacity');
+ok(!check('linear', ['1', '2', '3', '4', '5', '6', '7'], { hash: 'key * 0' }).errors.length, 'linear probing still reaches every slot');
+
+// 5. Random button: always valid, always a collision, with every hash function
+where = 'random input';
+for (const hash of Object.keys(CUSTOM)) {
+  hashText = hash;
+  for (const id of Object.keys(TECHNIQUES)) {
+    for (const op of Object.keys(SAMPLES)) {
+      for (let r = 0; r < 60; r += 1) {
+        const { values, params } = randomInput(TECHNIQUES[id], op, hashFunction(hash));
+        ok(params.hash === hash, 'keeps the hash function');
+        const texts = Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)]));
+        const { errors } = validateHashInput(TECHNIQUES[id], values.map(String), texts, SPECS[id][op].fields);
+        ok(!errors.length, `${errors}`);
+        ok(new Set(values.map((k) => home(k, params.capacity))).size < values.length, 'a collision');
+      }
     }
   }
 }

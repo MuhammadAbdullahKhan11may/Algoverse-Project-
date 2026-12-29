@@ -6,8 +6,8 @@
 import { KINDS, levelOf, parentOf } from '../structures/heap.js';
 
 export const METRICS = {
-  regular: { r: 21, leaf: { 4: 58, 3: 84, 2: 120, 1: 120 }, row: 74, pad: 50, top: 50, cell: 43, arrayPad: 10 },
-  compact: { r: 18, leaf: { 4: 46, 3: 62, 2: 92, 1: 92 }, row: 66, pad: 46, top: 46, cell: 38, arrayPad: 10 },
+  regular: { r: 17, leaf: { 4: 46, 3: 66, 2: 94, 1: 94 }, row: 60, pad: 44, top: 44, cell: 37, arrayPad: 8, box: 32 },
+  compact: { r: 18, leaf: { 4: 46, 3: 62, 2: 92, 1: 92 }, row: 66, pad: 46, top: 46, cell: 38, arrayPad: 10, box: 38 },
 };
 
 export function treeLayout({ room }, m) {

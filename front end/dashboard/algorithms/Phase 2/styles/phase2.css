@@ -11,6 +11,6 @@
 .gr-node.mk-cut > text:not(.gr-node__role) { fill: var(--on-fill); }
 .gr-edge.mk-bridge { stroke: var(--error-color); stroke-width: 6; stroke-dasharray: 14 6; stroke-linecap: butt; }
 
-.al-swatch.is-node.mk-groups { width: 34px; border-radius: 9px; border: 0; background: linear-gradient(90deg, var(--teal-color) 25%, var(--warning-color) 25% 50%, var(--info-color) 50% 75%, var(--chip-select-bg) 75%); }
+.al-swatch.is-node.mk-groups { width: var(--size-34); border-radius: var(--radius-9); border: 0; background: linear-gradient(90deg, var(--teal-color) 25%, var(--warning-color) 25% 50%, var(--info-color) 50% 75%, var(--chip-select-bg) 75%); }
 .al-swatch.is-node.mk-cut { background: var(--error-fill); border-color: var(--error-color); }
 .al-swatch.is-edge.mk-bridge { border-top: 4px dashed var(--error-color); }

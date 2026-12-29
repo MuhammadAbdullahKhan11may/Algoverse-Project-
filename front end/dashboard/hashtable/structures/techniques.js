@@ -20,10 +20,10 @@ export const isPrime = (n) => {
   return n > 1;
 };
 
-const open = (technique) => ({ ...technique, open: true, create: (capacity) => new OpenTable(capacity, technique) });
+const open = (technique) => ({ ...technique, open: true, create: (capacity, hash) => new OpenTable(capacity, technique, hash) });
 
 export const TECHNIQUES = {
-  chaining: { id: 'chaining', label: 'Separate Chaining', open: false, create: (capacity) => new ChainedTable(capacity) },
+  chaining: { id: 'chaining', label: 'Separate Chaining', open: false, create: (capacity, hash) => new ChainedTable(capacity, hash) },
   linear: open({
     id: 'linear', label: 'Linear Probing',
     offset: (i) => i,
@@ -43,16 +43,16 @@ export const TECHNIQUES = {
 };
 
 /* The first key that finds no slot, or null if all keys can be stored. */
-export function unplacedKey(technique, keys, capacity) {
-  const table = technique.create(capacity);
+export function unplacedKey(technique, keys, capacity, hash) {
+  const table = technique.create(capacity, hash);
   const key = keys.find((k) => !table.insert(k, 0));
   return key === undefined ? null : key;
 }
 
 export const allows = (technique, capacity) => capacity >= MIN_CAPACITY && capacity <= MAX_CAPACITY && (!technique.prime || isPrime(capacity));
 
-/* The smallest suitable capacity from `from` up that stores all keys; there is always one for MAX_ENTRIES keys. */
-export function fittingCapacity(technique, keys, from = MIN_CAPACITY) {
-  for (let m = from; m <= MAX_CAPACITY; m += 1) if (allows(technique, m) && unplacedKey(technique, keys, m) === null) return m;
+/* The smallest suitable capacity from `from` up that stores all keys; there is always one for MAX_ENTRIES keys, whatever the hash function. */
+export function fittingCapacity(technique, keys, from = MIN_CAPACITY, hash = undefined) {
+  for (let m = from; m <= MAX_CAPACITY; m += 1) if (allows(technique, m) && unplacedKey(technique, keys, m, hash) === null) return m;
   return null;
 }

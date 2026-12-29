@@ -5,6 +5,7 @@
  */
 import { validateValue } from '../../linklist/shared/structures/validation.js';
 import { validateEntries } from '../../arrays/phase 1/utils/arrayValidation.js';
+import { readHashFunction } from '../structures/hashFunction.js';
 import { MAX_CAPACITY, MAX_ENTRIES, MIN_CAPACITY, fittingCapacity, isPrime, unplacedKey } from '../structures/techniques.js';
 
 export const defaultValue = (key) => key * 10 || 0;
@@ -56,6 +57,9 @@ export function validateHashInput(technique, entries, texts, fields) {
   const capacity = readCapacity(texts.capacity, technique);
   if (capacity.error) fail('capacity', capacity.error); else params.capacity = capacity.value;
 
+  const hash = readHashFunction(texts.hash);
+  if (hash.error) fail('hash', `Hash function: ${hash.error}`); else params.hash = hash.fn.text;
+
   // Without keys the two lists have nothing to refer to, for example after Clear.
   const given = keysOk && !entries.length ? [] : list(texts.entryValues);
   const checked = given.map((raw, i) => validateValue(raw, `value ${i + 1}`));
@@ -78,10 +82,10 @@ export function validateHashInput(technique, entries, texts, fields) {
     else params.deleted.push(value);
   });
 
-  if (keysOk && params.capacity) {
-    const key = unplacedKey(technique, keys, params.capacity);
+  if (keysOk && params.capacity && hash.fn) {
+    const key = unplacedKey(technique, keys, params.capacity, hash.fn);
     if (key !== null) {
-      const fit = fittingCapacity(technique, keys, params.capacity);
+      const fit = fittingCapacity(technique, keys, params.capacity, hash.fn);
       fail('capacity', keys.length > params.capacity
         ? `${technique.label} stores one entry per slot, so ${keys.length} keys do not fit into ${params.capacity} slots. Use a capacity of ${fit} or more.`
         : `Key ${key} finds no free slot with capacity ${params.capacity}: its probe sequence reaches only ${technique.create(params.capacity).probes} slots, and all are taken. Use a capacity of ${fit}.`);

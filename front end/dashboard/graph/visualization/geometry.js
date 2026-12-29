@@ -1,6 +1,6 @@
 /* Pixel geometry of the graphical view: node centres, edge paths and weight labels, computed from the graph. */
 export const METRICS = {
-  regular: { r: 23, pad: 34, height: 420, bend: 26 },
+  regular: { r: 19, pad: 28, height: 340, bend: 21 },
   compact: { r: 19, pad: 26, height: 340, bend: 20 },
 };
 

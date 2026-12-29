@@ -50,7 +50,7 @@ AlgoVerse shows these steps. Every operation is recorded as a sequence of states
 | **Linked Lists** | Singly, Doubly, Circular Singly, Circular Doubly | Traversal, searching, sorting, insertion, deletion |
 | **Stacks** | Array-based, linked-list-based | Traversal, searching, sorting, push, pop |
 | **Queues** | Linear, Circular, Priority, Deque, Circular Deque | Traversal, searching, sorting, insertion, deletion |
-| **Hash Tables** | Separate Chaining, Linear Probing, Quadratic Probing | Traversal, searching, sorting a copy of the entries, insertion, deletion |
+| **Hash Tables** | Separate Chaining, Linear Probing, Quadratic Probing | Traversal, searching, insertion, deletion; built-in or custom hash function |
 | **Trees** | Binary Search Tree, AVL Tree, Heap Tree (max and min) | Traversal, searching, sorting, insertion, deletion; rotations in AVL trees, heapify and build heap in heaps |
 | **Graph** | Directed or undirected, weighted or unweighted | Building and editing graphs, three representations, explanations of BFS, DFS, iterative DFS and recursive DFS |
 | **Algorithms** | 17 graph algorithms | See below |
@@ -159,7 +159,7 @@ Most modules have their own README with design decisions, complexity and limitat
 
 ## Testing and quality assurance
 
-The repository contains 14 logic test scripts and 11 program test scripts for stacks, queues, hash tables, trees, graph and algorithms.
+The repository contains 15 logic test scripts and 11 program test scripts for stacks, queues, hash tables, trees, graph and algorithms.
 
 - **Logic tests** (`logic.test.mjs`) check the recorded states, for example against separately written reference models.
 - **Program tests** (`programs.test.mjs`) compile and run the generated C++ and Python programs and compare their output with the app. They need Windows, MSVC and Python.
@@ -175,7 +175,7 @@ node "front end/dashboard/algorithms/Phase 2/tests/logic.test.mjs" 100 42
 
 | Module | Documented result |
 | --- | --- |
-| Hash Tables | 2,996,909 logic checks, 0 failed; 153 of 153 programs match the app |
+| Hash Tables | 1,893,666 logic checks, 0 failed; 165 of 165 programs match the app |
 | Binary Search Tree | 11,153,000 logic checks, 0 failed; 162 of 162 programs match the app |
 | AVL Tree | 22,928,604 logic checks, 0 failed; 208 of 208 programs match the app |
 | Heap Tree | 5,397,062 logic checks, 0 failed; 298 of 298 programs match the app |
@@ -194,7 +194,7 @@ Ideas that are **not implemented yet**:
 - Comparing two algorithms side by side
 - Skipping between the passes of long algorithm runs
 - A condensed view of strongly connected components, and a drawing of the Union-Find trees
-- Resizing hash tables, and more hash functions
+- Resizing hash tables
 
 ## Contributing
 

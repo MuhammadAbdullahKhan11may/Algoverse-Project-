@@ -8,7 +8,7 @@
  * directly below is a short arrow, any other link is a curve, and null ends in a bar.
  */
 export const METRICS = {
-  regular: { chipW: 58, nodeW: 100, nextW: 28, sideW: 64, pairSideW: 14, gapX: 30, mergedX: 22, nodeH: 34, gapH: 18, denseNodeH: 26, denseGapH: 14, padX: 16 },
+  regular: { chipW: 54, nodeW: 82, nextW: 24, sideW: 62, pairSideW: 12, gapX: 24, mergedX: 20, nodeH: 28, gapH: 16, denseNodeH: 24, denseGapH: 13, padX: 13 },
   compact: { chipW: 36, nodeW: 64, nextW: 20, sideW: 54, pairSideW: 6, gapX: 10, mergedX: 8, nodeH: 30, gapH: 17, denseNodeH: 25, denseGapH: 14, padX: 4 },
 };
 const DENSE_ABOVE = 9; // rows

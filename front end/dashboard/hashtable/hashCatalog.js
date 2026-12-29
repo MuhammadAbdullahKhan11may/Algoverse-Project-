@@ -1,22 +1,22 @@
 /*
  * What the workspace needs to know about each operation, per technique: variants, inputs,
  * examples, samples, state and code generators, and complexity. Every sample works with every
- * technique, so the same data can be compared. A technique may point out what a sample shows.
+ * technique, so the same data can be compared, and uses the built-in hash function. A technique may point out what a sample shows.
  */
 import { row } from '../linklist/shared/operations/catalog.js';
+import { BUILT_IN_TEXT, hashFunction } from './structures/hashFunction.js';
 import { TECHNIQUES } from './structures/techniques.js';
 import { defaultValue } from './operations/validation.js';
 import { traversalCode, traversalStates } from './operations/traversal.js';
 import { searchCode, searchStates } from './operations/searching.js';
-import { sortCode, sortStates } from './operations/sorting.js';
 import { insertCode, insertStates } from './operations/insertion.js';
 import { deleteCode, deleteStates } from './operations/deletion.js';
 
-const input = (values, capacity, rest = {}) => ({ values, capacity, entryValues: values.map(defaultValue), deleted: [], ...rest });
+const input = (values, capacity, rest = {}) => ({ values, capacity, entryValues: values.map(defaultValue), deleted: [], hash: BUILT_IN_TEXT, ...rest });
 
 /* After Clear the parameters still belong to the old keys. */
-export const setupOf = (keys, { entryValues, capacity, deleted }) => ({
-  keys, capacity, values: keys.map((k, i) => entryValues[i] ?? defaultValue(k)), deleted: deleted.filter((k) => keys.includes(k)),
+export const setupOf = (keys, { entryValues, capacity, deleted, hash }) => ({
+  keys, capacity, hash: hashFunction(hash), values: keys.map((k, i) => entryValues[i] ?? defaultValue(k)), deleted: deleted.filter((k) => keys.includes(k)),
 });
 
 // With m = 7: 10, 17 and 24 share index 3; 5 and 12 share index 5.
@@ -37,12 +37,6 @@ const SAMPLES = {
     ['Empty bucket or slot', input(COLLIDING, 7, { target: 1 })],
     ['Behind a deleted key', input(COLLIDING, 7, { target: 24, deleted: [17] })],
   ],
-  sorting: [
-    ['Mixed keys', input(COLLIDING, 7)],
-    ['Already in order', input([0, 1, 2, 3, 11], 7)],
-    ['Negative keys', input([-3, 4, -10, 0, 9], 7)],
-    ['With a deleted key', input(COLLIDING, 7, { deleted: [17] })],
-  ],
   insertion: [
     ['Two collisions', input(THREE, 7, { key: 24, newValue: 240 })],
     ['No collision', input(THREE, 7, { key: 8, newValue: 80 })],
@@ -61,7 +55,7 @@ const SAMPLES = {
 };
 
 const example = (operation, index = 0) => SAMPLES[operation][index][1];
-const COMMON = ['entryValues', 'capacity', 'deleted'];
+const COMMON = ['hash', 'capacity', 'entryValues', 'deleted'];
 const SPACE = 'Space counts only the extra memory of the operation, not the table itself.';
 const AVERAGE = 'The average holds for a hash function that spreads the keys evenly and a load factor that stays small.';
 
@@ -154,32 +148,6 @@ export function operationsFor(id) {
       complexity: () => ({
         rows: lookupRow(open ? 'decided at the home slot' : 'head of the chain, or empty', open ? 'one long probe sequence' : 'all keys in one chain'),
         why: [...texts.why.lookup('search'), `Space is O(1): a few variables. ${SPACE}`],
-      }),
-    },
-
-    sorting: {
-      title: 'Hash Table Sorting',
-      intro: 'Copy the entries out of the table and sort the copy by key. The table itself does not change.',
-      pick: 'The sorting algorithm',
-      hasOrder: true,
-      fields: COMMON,
-      variants: {
-        bubble: {
-          label: 'Bubble Sort', tagline: 'on a copy of the entries',
-          description: 'Sorting is not an operation of a hash table: the hash decides where an entry is. So the entries are first copied into a list. Bubble Sort then swaps neighbours in that list until it is in order, and stops after a pass with no swap.',
-          example: example('sorting'),
-        },
-      },
-      samples: SAMPLES.sorting,
-      states: (v, keys, params, order) => sortStates(technique, setupOf(keys, params), order),
-      code: (lang, v, keys, params, order) => sortCode(technique, lang, setupOf(keys, params), order),
-      complexity: () => ({
-        rows: row('O(n + m)', 'O(n² + m)', 'O(n² + m)', 'O(n)', { best: 'copy already in order', worst: 'copy in reverse order', space: 'the copied entries' }),
-        why: [
-          `Copying the entries means one traversal, ${size}. Bubble Sort then makes up to n(n - 1) / 2 comparisons, O(n²), or n - 1 if the copy is already in order.`,
-          'This is not a constant-time operation: hashing speeds up finding a single key, and it destroys any order between keys. If sorted output is needed often, a balanced search tree fits better.',
-          'Space is O(n) for the copy. Sorting inside the table is not an option, because an entry that leaves its place can no longer be found by its hash.',
-        ],
       }),
     },
 

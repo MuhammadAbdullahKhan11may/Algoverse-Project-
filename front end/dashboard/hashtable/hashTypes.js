@@ -1,6 +1,6 @@
 /*
- * The three collision-resolution techniques and the five operations, for the picker, the
- * technique selector, the sidebar and the routes. Plain data, loaded with the dashboard;
+ * The three collision-resolution techniques and the four operations, for the technique
+ * selector, the sidebar and the routes. Plain data, loaded with the dashboard;
  * the module itself loads on first visit.
  */
 export const HASH_TYPES = [
@@ -12,7 +12,6 @@ export const HASH_TYPES = [
 export const HASH_OPERATIONS = [
   { id: 'traversal', label: 'Traversal', ready: true, hint: 'Visit the table by index' },
   { id: 'searching', label: 'Searching', ready: true, hint: 'Find a key by its hash' },
-  { id: 'sorting', label: 'Sorting', ready: true, hint: 'Sort a copy of the entries' },
   { id: 'insertion', label: 'Insertion', ready: true, hint: 'Add a key and its value' },
   { id: 'deletion', label: 'Deletion', ready: true, hint: 'Remove a key' },
 ];

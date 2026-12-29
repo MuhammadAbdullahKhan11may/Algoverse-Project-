@@ -49,7 +49,7 @@ export function buildProgram(technique, lang, setup, { members = [], functions =
   if (names.includes('erase') && technique.open) names.push('find');
   const used = Object.keys(source).filter((name) => name === 'print' || names.includes(name));
 
-  emit((technique.open ? OPEN_HEAD : CHAIN_HEAD)[lang](technique, setup.capacity));
+  emit((technique.open ? OPEN_HEAD : CHAIN_HEAD)[lang](technique, setup.capacity, setup.hash));
   used.forEach((name) => { add(''); emit(source[name], '    '); });
   emit(TAIL[technique.open ? 'open' : 'chaining'][lang]);
   gap();

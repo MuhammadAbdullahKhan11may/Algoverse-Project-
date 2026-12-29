@@ -7,7 +7,7 @@
  * the variables, which is what lets the canvas animate the move.
  */
 export const METRICS = {
-  regular: { chipW: 62, slotW: 104, indexW: 30, gapX: 56, slotH: 38, denseH: 28, padX: 18 },
+  regular: { chipW: 52, slotW: 82, indexW: 28, gapX: 44, slotH: 30, denseH: 25, padX: 14 },
   compact: { chipW: 38, slotW: 60, indexW: 22, gapX: 6, slotH: 32, denseH: 25, padX: 4 },
 };
 const DENSE_ABOVE = 12; // slots

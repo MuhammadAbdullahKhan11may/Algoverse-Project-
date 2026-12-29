@@ -2,7 +2,7 @@
  * The C++ and Python source of the two table classes, one entry per member, as rows [text, keys].
  * The operations in ../operations/ perform exactly these statements and name their keys.
  */
-const HASH = {
+const BUILT_IN = {
   cpp: [
     ['    // The second % keeps the index valid for negative keys'],
     ['    int hash(int key) const {'],
@@ -15,10 +15,32 @@ const HASH = {
     ['        return ((key % CAPACITY) + CAPACITY) % CAPACITY', 'hash'],
   ],
 };
+/* A custom function is written as its own expression. C++ gets a mod function, because its % can be negative. */
+const hashRows = (lang, hash) => {
+  if (!hash || hash.builtIn) return BUILT_IN[lang];
+  if (lang === 'cpp') {
+    return [
+      ['    // The remainder, never negative (in C++, a % b can be)'],
+      ['    static int mod(int a, int b) {'],
+      ['        return ((a % b) + b) % b;'],
+      ['    }'],
+      [''],
+      [`    // Custom hash function: (${hash.text}) mod m`],
+      ['    int hash(int key) const {'],
+      [`        return mod(${hash.cpp}, CAPACITY);`, 'hash'],
+      ['    }'],
+    ];
+  }
+  return [
+    [`    # Custom hash function: (${hash.text}) mod m. In Python, % is not negative here`],
+    ['    def hash(self, key):'],
+    [`        return (${hash.python}) % CAPACITY`, 'hash'],
+  ];
+};
 const INCLUDES = [['#include <iostream>'], ['#include <string>'], ['#include <utility>'], ['#include <vector>'], ['using namespace std;'], ['']];
 
 export const CHAIN_HEAD = {
-  cpp: (technique, capacity) => [
+  cpp: (technique, capacity, hash) => [
     ...INCLUDES,
     [`const int CAPACITY = ${capacity};`],
     [''],
@@ -40,9 +62,9 @@ export const CHAIN_HEAD = {
     ['        }'],
     ['    }'],
     [''],
-    ...HASH.cpp,
+    ...hashRows('cpp', hash),
   ],
-  python: (technique, capacity) => [
+  python: (technique, capacity, hash) => [
     [`CAPACITY = ${capacity}`],
     [''], [''],
     ['class Node:'],
@@ -56,12 +78,12 @@ export const CHAIN_HEAD = {
     ['        self.buckets = [None] * CAPACITY'],
     ['        self.count = 0'],
     [''],
-    ...HASH.python,
+    ...hashRows('python', hash),
   ],
 };
 
 export const OPEN_HEAD = {
-  cpp: ({ code }, capacity) => [
+  cpp: ({ code }, capacity, hash) => [
     ...INCLUDES,
     [`const int CAPACITY = ${capacity};`],
     [`const int PROBES = ${code.cppProbes};  // slots tried at most`],
@@ -72,13 +94,13 @@ export const OPEN_HEAD = {
     [''],
     ['class HashTable {'],
     ['public:'],
-    ...HASH.cpp,
+    ...hashRows('cpp', hash),
     [''],
     ['    int probe(int home, int i) const {'],
     [`        return ${code.probe};`, 'probe'],
     ['    }'],
   ],
-  python: ({ code }, capacity) => [
+  python: ({ code }, capacity, hash) => [
     [`CAPACITY = ${capacity}`],
     [`PROBES = ${code.pythonProbes}  # slots tried at most`],
     ['EMPTY, OCCUPIED, DELETED = 0, 1, 2'],
@@ -94,7 +116,7 @@ export const OPEN_HEAD = {
     ['        self.table = [Slot() for _ in range(CAPACITY)]'],
     ['        self.count = 0'],
     [''],
-    ...HASH.python,
+    ...hashRows('python', hash),
     [''],
     ['    def probe(self, home, i):'],
     [`        return ${code.probe}`, 'probe'],
@@ -181,18 +203,6 @@ export const MEMBERS = {
         ['    cout << endl;', 'trav.end'],
         ['}'],
       ],
-      entries: [
-        ['// A copy of all entries, in table order'],
-        ['vector<Entry> entries() const {'],
-        ['    vector<Entry> result;', 'srt.start'],
-        ['    for (int index = 0; index < CAPACITY; index++) {', 'srt.scan'],
-        ['        for (Node* cur = buckets[index]; cur != nullptr; cur = cur->next) {', 'srt.scan'],
-        ['            result.push_back({cur->key, cur->value});', 'srt.copy'],
-        ['        }'],
-        ['    }'],
-        ['    return result;', 'srt.copied'],
-        ['}'],
-      ],
       print: [
         ['void print() const {'],
         ['    for (int index = 0; index < CAPACITY; index++) {'],
@@ -264,16 +274,6 @@ export const MEMBERS = {
         ['            print(f" {cur.key}:{cur.value}", end="")', 'trav.visit'],
         ['            cur = cur.next', 'trav.chain'],
         ['    print(" (empty)" if self.count == 0 else "")', 'trav.end'],
-      ],
-      entries: [
-        ['# A copy of all entries, in table order'],
-        ['def entries(self):'],
-        ['    result = []', 'srt.start'],
-        ['    for cur in self.buckets:', 'srt.scan'],
-        ['        while cur is not None:', 'srt.scan'],
-        ['            result.append((cur.key, cur.value))', 'srt.copy'],
-        ['            cur = cur.next', 'srt.scan'],
-        ['    return result', 'srt.copied'],
       ],
       print: [
         ['def print(self):'],
@@ -354,18 +354,6 @@ export const MEMBERS = {
         ['    cout << endl;', 'trav.end'],
         ['}'],
       ],
-      entries: [
-        ['// A copy of all entries, in table order'],
-        ['vector<Entry> entries() const {'],
-        ['    vector<Entry> result;', 'srt.start'],
-        ['    for (int index = 0; index < CAPACITY; index++) {', 'srt.scan'],
-        ['        if (table[index].state == OCCUPIED) {', 'srt.scan'],
-        ['            result.push_back({table[index].key, table[index].value});', 'srt.copy'],
-        ['        }'],
-        ['    }'],
-        ['    return result;', 'srt.copied'],
-        ['}'],
-      ],
       print: [
         ['void print() const {'],
         ['    for (int index = 0; index < CAPACITY; index++) {'],
@@ -431,15 +419,6 @@ export const MEMBERS = {
         ['        if slot.state == OCCUPIED:', 'trav.check'],
         ['            print(f" {slot.key}:{slot.value}", end="")', 'trav.visit'],
         ['    print(" (empty)" if self.count == 0 else "")', 'trav.end'],
-      ],
-      entries: [
-        ['# A copy of all entries, in table order'],
-        ['def entries(self):'],
-        ['    result = []', 'srt.start'],
-        ['    for slot in self.table:', 'srt.scan'],
-        ['        if slot.state == OCCUPIED:', 'srt.scan'],
-        ['            result.append((slot.key, slot.value))', 'srt.copy'],
-        ['    return result', 'srt.copied'],
       ],
       print: [
         ['def print(self):'],

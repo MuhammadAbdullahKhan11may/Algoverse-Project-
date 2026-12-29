@@ -1,26 +1,26 @@
 /* ---------- Narrower desktops ---------- */
-@media (max-width: 1359.98px) {
-  .dash-workspace { grid-template-columns: minmax(0, 1fr) 380px; }
-  .dash-sidebar { width: 212px; }
-  .dash-nav__item { padding: 8px 9px; font-size: 13.5px; }
+@media (max-width: 1119.98px) {
+  .dash-workspace { grid-template-columns: minmax(0, 1fr) var(--size-380); }
+  .dash-sidebar { width: var(--size-212); }
+  .dash-nav__item { padding: var(--space-8) var(--space-9); font-size: var(--text-md); }
   .viz-stats { grid-template-columns: repeat(3, 1fr); }
   .complexity__grid { grid-template-columns: repeat(2, 1fr); }
   .complexity__notations { grid-template-columns: 1fr; }
   /* 380px learning panel: the three tab labels fit on one line without their icons */
-  .learn-tab { padding-inline: 4px; font-size: 13px; }
+  .learn-tab { padding-inline: var(--space-4); font-size: var(--text-md); }
   .learn-tab svg { display: none; }
 }
 
 
 /* ---------- Tablet and mobile: drawer sidebar + view tabs ---------- */
-@media (max-width: 1099.98px) {
-  .dash-nav { gap: 10px; padding: 0 12px; height: 58px; }
-  .dash-nav__brand { font-size: 18px; }
+@media (max-width: 1023.98px) {
+  .dash-nav { gap: var(--space-10); padding: 0 var(--space-12); height: var(--size-58); }
+  .dash-nav__brand { font-size: var(--text-xl); }
   .dash-nav__label, .dash-nav__soon { display: none; }
   .dash-nav__modules { justify-content: flex-start; }
-  .dash-nav__item { padding: 9px; }
+  .dash-nav__item { padding: var(--space-9); }
   .dash-nav__item.is-soon { opacity: 0.7; }
-  .dash-nav__item svg { width: 20px; height: 20px; }
+  .dash-nav__item svg { width: var(--size-20); height: var(--size-20); }
 
   .dash-sidebar {
     position: fixed;
@@ -28,7 +28,7 @@
     bottom: 0;
     left: 0;
     z-index: 50;
-    width: min(300px, 84vw);
+    width: min(var(--size-300), 84vw);
     transform: translateX(-100%);
     visibility: hidden;
     transition: transform 0.28s ease, visibility 0.28s;
@@ -53,8 +53,8 @@
     flex: none;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
+    gap: var(--space-10);
+    padding: var(--space-10) var(--space-14);
     border-bottom: 1px solid var(--border-color);
     background: var(--surface-panel);
   }
@@ -62,9 +62,9 @@
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    padding: 3px;
-    border-radius: 11px;
+    gap: var(--space-4);
+    padding: var(--space-3);
+    border-radius: var(--radius-11);
     background: var(--surface-inset);
     border: 1px solid var(--border-color);
   }
@@ -72,69 +72,69 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    height: 34px;
+    gap: var(--space-7);
+    height: var(--size-34);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     background: none;
-    font-size: 13.5px;
+    font-size: var(--text-md);
     font-weight: 600;
     color: var(--text-muted);
   }
-  .dash-segment button svg { width: 16px; height: 16px; }
+  .dash-segment button svg { width: var(--size-16); height: var(--size-16); }
   .dash-segment button.is-active { background: var(--accent-fill-1); color: var(--on-fill); }
 
   .dash-center, .dash-learn { flex: 1; min-height: 0; }
   .dash-workspace[data-view='visualize'] .dash-learn { display: none; }
   .dash-workspace[data-view='learn'] .dash-center { display: none; }
   .dash-learn { border-left: none; }
-  .dash-center { padding: 16px 16px 40px; --center-gap: 14px; }
+  .dash-center { padding: var(--space-16) var(--space-16) var(--space-40); --center-gap: var(--space-14); }
 }
 
 /* ---------- Phones ---------- */
 @media (max-width: 639.98px) {
-  .dash { font-size: 14.5px; }
-  .dash-card { padding: 16px 14px; border-radius: 14px; }
-  .dash-center { padding: 12px 10px 32px; }
-  .config__title { font-size: 24px; }
+  .dash { font-size: var(--text-base); }
+  .dash-card { padding: var(--space-16) var(--space-14); border-radius: var(--radius-14); }
+  .dash-center { padding: var(--space-12) var(--space-10) var(--space-32); }
+  .config__title { font-size: var(--text-3xl); }
   .trav-select { grid-template-columns: 1fr; }
   .arr-tabs { align-self: stretch; }
-  .arr-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12.5px; }
-  .arr-actions .dash-btn { flex: 1; padding: 0 10px; }
+  .arr-tab { flex: 1; justify-content: center; padding: var(--space-7) var(--space-8); font-size: var(--text-sm); }
+  .arr-actions .dash-btn { flex: 1; padding: 0 var(--space-10); }
 
   .viz__head { flex-wrap: wrap; }
   /* Tighter stage padding, gaps and minimum cell width so seven elements fit a 320px screen. */
-  .viz-stage { --pointer-h: 48px; --cell-h: 54px; padding: 10px 4px 4px; gap: 4px; }
+  .viz-stage { --pointer-h: var(--size-48); --cell-h: var(--size-54); padding: var(--space-10) var(--space-4) var(--space-4); gap: var(--space-4); }
   .viz-rowlabels { display: none; }
-  .viz-track { gap: 4px; padding: 8px 8px 10px; }
-  .viz-col { min-width: 30px; }
-  .viz-col--end { flex-basis: 46px; min-width: 46px; }
-  .viz-cell { font-size: 15px; }
-  .viz-pointer__label { font-size: 11.5px; padding: 2px 6px; }
+  .viz-track { gap: var(--space-4); padding: var(--space-8) var(--space-8) var(--space-10); }
+  .viz-col { min-width: var(--size-30); }
+  .viz-col--end { flex-basis: 46px; min-width: var(--size-46); }
+  .viz-cell { font-size: var(--text-lg); }
+  .viz-pointer__label { font-size: var(--text-xs); padding: 2px var(--space-6); }
   .viz-stats { grid-template-columns: repeat(2, 1fr); }
   .viz-stats .viz-stat:last-child { grid-column: span 2; }
-  .viz-stats--icons .viz-stat { padding-left: 42px; }
-  .viz-stats--icons dt svg { left: 11px; width: 21px; height: 21px; }
+  .viz-stats--icons .viz-stat { padding-left: var(--space-42); }
+  .viz-stats--icons dt svg { left: var(--size-11); width: var(--size-21); height: var(--size-21); }
   .viz-progress { grid-template-columns: 1fr; }
   /* A taller switch for touch, with the hint under the label so it is never cut off */
-  .viz-more__toggle { min-height: 44px; display: grid; grid-template-columns: 17px minmax(0, 1fr) 17px; gap: 0 6px; padding: 4px 10px; }
+  .viz-more__toggle { min-height: var(--size-44); display: grid; grid-template-columns: var(--size-17) minmax(0, 1fr) var(--size-17); gap: 0 var(--space-6); padding: var(--space-4) var(--space-10); }
   .viz-more__label { grid-area: 1 / 2; line-height: 1.35; }
-  .viz-more__hint { grid-area: 2 / 2; font-size: 12px; line-height: 1.35; }
+  .viz-more__hint { grid-area: 2 / 2; font-size: var(--text-sm); line-height: 1.35; }
   .viz-more__toggle svg { grid-area: 1 / 3 / span 2; }
 
-  .playback { padding: 14px; }
+  .playback { padding: var(--space-14); }
   .playback__row { justify-content: center; }
-  .playback__timeline { flex-direction: column; align-items: stretch; gap: 4px; }
+  .playback__timeline { flex-direction: column; align-items: stretch; gap: var(--space-4); }
   .playback__label { text-align: center; }
 
   .complexity__grid { grid-template-columns: repeat(2, 1fr); }
-  .learn-tabs { padding: 8px 8px 0; }
-  .learn-tab { font-size: 12.5px; gap: 4px; }
+  .learn-tabs { padding: var(--space-8) var(--space-8) 0; }
+  .learn-tab { font-size: var(--text-sm); gap: var(--space-4); }
   .learn-tab svg { display: none; }
-  .learn-body { padding: 10px; }
-  .code__pre { font-size: 12.5px; }
-  .code__num { width: 32px; padding-right: 8px; }
-  .code__line { padding-right: 8px; }
+  .learn-body { padding: var(--space-10); }
+  .code__pre { font-size: var(--text-sm); }
+  .code__num { width: var(--size-32); padding-right: var(--space-8); }
+  .code__line { padding-right: var(--space-8); }
   .code__watch { grid-template-columns: 1fr 1fr; }
   .code__watch div:last-child { grid-column: span 2; }
   .dash-toast { white-space: normal; max-width: 88vw; }
@@ -145,7 +145,7 @@
    so the module icons move to a second, evenly spaced row where all of them fit
    (8 × 36px buttons fit the 296px row of a 320px screen). */
 @media (max-width: 579.98px) {
-  .dash-nav { flex-wrap: wrap; height: auto; row-gap: 2px; padding: 6px 12px 4px; }
+  .dash-nav { flex-wrap: wrap; height: auto; row-gap: 2px; padding: var(--space-6) var(--space-12) var(--space-4); }
   .dash-nav__modules {
     order: 3;
     flex: 0 0 100%;
@@ -154,19 +154,19 @@
     padding-top: 0;
     margin-top: 0;
   }
-  .dash-nav__item { padding: 7px; }
+  .dash-nav__item { padding: var(--space-7); }
   .dash-segment button { white-space: nowrap; }
 }
 
 /* "Code & Steps" stays on one line: the view tabs drop their decorative icons, as the learning-panel tabs do. */
 @media (max-width: 379.98px) {
-  .dash-mobilebar { gap: 8px; padding-inline: 10px; }
+  .dash-mobilebar { gap: var(--space-8); padding-inline: var(--space-10); }
   .dash-segment button svg { display: none; }
 }
 
 @media (max-width: 359.98px) {
   .learn-tab { white-space: normal; line-height: 1.25; text-align: center; }
-  .playback__buttons { gap: 6px; }
-  .pb-btn { width: 40px; height: 40px; }
-  .pb-btn--main { width: 48px; height: 48px; }
+  .playback__buttons { gap: var(--space-6); }
+  .pb-btn { width: var(--size-40); height: var(--size-40); }
+  .pb-btn--main { width: var(--size-48); height: var(--size-48); }
 }

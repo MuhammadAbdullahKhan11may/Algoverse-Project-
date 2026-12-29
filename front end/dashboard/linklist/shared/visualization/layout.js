@@ -31,10 +31,10 @@
  */
 
 export const METRICS = {
-  regular: { nodeW: 82, dataW: 52, nodeH: 46, gap: 40, nullGap: 20, segGap: 30, chipH: 22, padX: 18, padY: 10, labelH: 20, posH: 22, rowGap: 14, ringH: 28 },
+  regular: { nodeW: 70, dataW: 40, nodeH: 36, gap: 32, nullGap: 16, segGap: 24, chipH: 18, padX: 14, padY: 8, labelH: 18, posH: 18, rowGap: 11, ringH: 25 },
   compact: { nodeW: 68, dataW: 42, nodeH: 42, gap: 28, segGap: 22, chipH: 21, padX: 12, padY: 8, labelH: 20, posH: 20, rowGap: 12, ringH: 26 },
-  doubly: { nodeW: 88, prevW: 22, dataW: 44, nodeH: 48, gap: 30, segGap: 26, chipH: 22, padX: 18, padY: 10, labelH: 20, posH: 22, rowGap: 14, ringH: 50, laneGap: 22 },
-  doublyCompact: { nodeW: 80, prevW: 20, dataW: 40, nodeH: 44, gap: 26, segGap: 20, chipH: 21, padX: 12, padY: 8, labelH: 20, posH: 20, rowGap: 12, ringH: 46, laneGap: 20 },
+  doubly: { nodeW: 92, prevW: 27, dataW: 38, nodeH: 38, gap: 27, segGap: 22, chipH: 18, padX: 14, padY: 8, labelH: 18, posH: 18, rowGap: 11, ringH: 45, laneGap: 20 },
+  doublyCompact: { nodeW: 92, prevW: 27, dataW: 38, nodeH: 44, gap: 26, segGap: 20, chipH: 21, padX: 12, padY: 8, labelH: 20, posH: 20, rowGap: 12, ringH: 46, laneGap: 20 },
 };
 
 const NULL_W = 46; // width of the null marker

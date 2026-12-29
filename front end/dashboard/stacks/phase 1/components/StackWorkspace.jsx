@@ -32,7 +32,8 @@ const FIELD_UI = {
  * passes its own object of this shape, so both types share this workspace. The queues use
  * it too: they also set icons, fieldUi, badges, orderDirection, valueVerb and randomParams,
  * which default to the stack's (see queues/shared/components/QueueWorkspace.jsx). The hash tables
- * also set head (extra content of the first card), maxItems, random(operation, params) and scope,
+ * also set head (extra content of the first card), maxItems, random(operation, params, variant, texts),
+ * onApply(input, { active, texts, sample }), called before new input is shown, and scope,
  * and give their operations `samples` (see hashtable/components/HashModule.jsx). The binary search
  * tree sets inputFor(operation, variant, active, original), the input for a newly chosen variant or
  * null to keep it; its variants can have their own `fields`, `samples`, and a `choice` of two
@@ -182,7 +183,8 @@ export default function StackWorkspace({ operation, onOpenSidebar, type = ARRAY_
     clearProblems();
     playback.reset();
   };
-  const apply = (input) => {
+  const apply = (input, sample = false) => {
+    type.onApply?.(input, { active, texts, sample });
     setOriginal(input);
     showInput(input);
     requestAnimationFrame(() => {
@@ -212,7 +214,7 @@ export default function StackWorkspace({ operation, onOpenSidebar, type = ARRAY_
   };
   const random = () => {
     if (type.random) {
-      apply(type.random(operation, active.params, variant));
+      apply(type.random(operation, active.params, variant, texts));
       return;
     }
     const values = randomArray();
@@ -264,7 +266,7 @@ export default function StackWorkspace({ operation, onOpenSidebar, type = ARRAY_
 
           <div className="config__block">
             <h2 className="dash-label">1. {spec.pick}</h2>
-            <VariantSelector spec={spec} icons={type.icons ?? ICONS} valueVerb={type.valueVerb ?? 'push'} value={variant} onChange={chooseVariant} onUseExample={apply} />
+            <VariantSelector spec={spec} icons={type.icons ?? ICONS} valueVerb={type.valueVerb ?? 'push'} value={variant} onChange={chooseVariant} onUseExample={(input) => apply(input, true)} />
           </div>
 
           {spec.hasOrder && (

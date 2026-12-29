@@ -6,7 +6,7 @@
  */
 /* `pad` leaves room for the name of a variable beside the first and the last node. */
 export const METRICS = {
-  regular: { r: 20, column: 46, rows: [66, 56, 48], pad: 84, top: 58 },
+  regular: { r: 17, column: 39, rows: [53, 46, 40], pad: 74, top: 48 },
   compact: { r: 18, column: 41, rows: [60, 52, 45], pad: 78, top: 54 },
 };
 

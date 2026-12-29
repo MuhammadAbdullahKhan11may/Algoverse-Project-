@@ -9,9 +9,9 @@ function Picture({ nodes, label, marked }) {
   const at = (i) => ({ x: 20 + i * COLUMN, y: 18 + nodes[i].depth * ROW });
   const width = 40 + (nodes.length - 1) * COLUMN;
   const height = 48 + Math.max(...nodes.map((n) => n.depth)) * ROW;
-  // Large subtrees shrink a little to fit; below that size the box scrolls.
+  // Never smaller than drawn, so the text stays readable; a large subtree scrolls inside its box.
   return (
-    <svg className="avl-picture" width={width} height={height} style={{ minWidth: width * 0.75, minHeight: height * 0.75 }} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label}: ${nodes.map((n) => `${n.key} with balance factor ${signed(n.balance)}`).join(', ')}`}>
+    <svg className="avl-picture" width={width} height={height} style={{ minWidth: width, minHeight: height }} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label}: ${nodes.map((n) => `${n.key} with balance factor ${signed(n.balance)}`).join(', ')}`}>
       {nodes.flatMap((n, i) => [n.left, n.right].filter((c) => c !== null).map((c) => {
         const [a, b] = [at(i), at(c)];
         return <line key={`${n.key}-${nodes[c].key}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;

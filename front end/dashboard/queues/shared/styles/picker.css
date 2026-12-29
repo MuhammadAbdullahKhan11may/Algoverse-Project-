@@ -1,7 +1,7 @@
 /* Queue type picker: the shared overlay with room for five types. Loaded with the dashboard. */
 .que-overlay { place-items: safe center; }
 .que-overlay .ll-overlay__panel { width: min(900px, 100%); }
-.que-overlay .ll-overlay__grid { margin-bottom: 14px; } /* keeps the hint off the last row */
+.que-overlay .ll-overlay__grid { margin-bottom: var(--space-14); } /* keeps the hint off the last row */
 @media (min-width: 900px) {
   .que-overlay .ll-overlay__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .que-overlay .ll-type { grid-column: span 2; }

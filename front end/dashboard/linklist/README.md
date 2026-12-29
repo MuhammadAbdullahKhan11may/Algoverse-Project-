@@ -307,7 +307,7 @@ The tests live outside the project, in the session scratchpad.
 - Middle operations walk from head only. The best case is O(1) at position 1.
 - During a bubble swap, the six pointer writes are drawn as they happen. The curved arrows of the node being moved can cross for a step.
 - The node removed by deletion keeps its old `next` / `prev` for the one step between being unlinked and being freed. It is unreachable from every list, and the diagram draws it in the detached row with those arrows. No list invariant is affected. Merge, insertion and selection sort no longer do this (see Invariants).
-- On phones (≤ 600 px) a 5-node doubly list scrolls inside the diagram, as Singly does. At 1440 px the default 5-node lists fit.
+- On phones (below 640 px) a 5-node doubly list scrolls inside the diagram, as Singly does. At 1440 px the default 5-node lists fit.
 
 ### Phase 3 (Circular Singly) — results
 

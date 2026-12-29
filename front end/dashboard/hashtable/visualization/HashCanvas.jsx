@@ -1,14 +1,16 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useCompact } from '../../stacks/phase 1/visualization/StackCanvas.jsx';
 
-/* Pixels. The row height is also in hash.css (--row-h). */
-const ROW = 42;
-const PITCH = 108; // from one chain node to the next, arrow included
-const COPY_PITCH = 68;
+/* Pixels. The rest of the diagram follows from these in hash.css. pitch: from one chain node to the next, arrow included. */
+const METRICS = {
+  regular: { row: 35, pitch: 96 },
+  compact: { row: 42, pitch: 108 },
+};
 const MOVE = { type: 'tween', duration: 0.36, ease: [0.22, 1, 0.36, 1] };
 
 const RESULTS = { now: '', collision: 'collision', tombstone: 'tombstone', free: 'free', match: 'match', stored: 'stored' };
-const ACTIVE = ['current', 'comparing', 'match', 'inserted', 'swapping'];
+const ACTIVE = ['current', 'comparing', 'match', 'inserted'];
 
 function Entry({ entry, status }) {
   return (
@@ -33,7 +35,7 @@ function Note({ mark, probes }) {
 
 /* What the pointer in the margin says. */
 function pointerText({ operation, technique, path, at }) {
-  if (operation === 'traversal' || operation === 'sorting') return 'index';
+  if (operation === 'traversal') return 'index';
   if (technique === 'chaining' || !path.length) return 'h(key)';
   const last = path[path.length - 1];
   return last.index === at ? `i = ${last.i}` : 'target';
@@ -71,19 +73,19 @@ function Slot({ slot, status }) {
 }
 
 /* A chain. Every node carries the arrow that points to it, so an arrow can never leave its node. */
-function Chain({ nodes, status, changed }) {
+function Chain({ nodes, status, changed, pitch }) {
   return (
     <>
       <span className={`hsh-bucket${nodes.length ? '' : ' is-null'}${changed === 'bucket' ? ' is-changed' : ''}`}>{nodes.length ? <span className="hsh-dot" /> : 'null'}</span>
-      <span className="hsh-chain" style={{ width: nodes.length * PITCH }}>
+      <span className="hsh-chain" style={{ width: nodes.length * pitch }}>
         <AnimatePresence initial={false}>
           {nodes.map((node, k) => (
             <motion.span
               key={node.id}
               className="hsh-node"
               data-entry={node.id}
-              initial={{ x: k * PITCH + 30, opacity: 0 }}
-              animate={{ x: k * PITCH, opacity: 1 }}
+              initial={{ x: k * pitch + 30, opacity: 0 }}
+              animate={{ x: k * pitch, opacity: 1 }}
               exit={{ y: 14, opacity: 0, transition: { duration: 0.2 } }}
               transition={MOVE}
             >
@@ -109,12 +111,12 @@ function follow(box, el) {
   if (top !== box.scrollTop || left !== box.scrollLeft) box.scrollTo({ top, left, behavior: 'smooth' });
 }
 
-/* The diagram: the calculation, the probe sequence, the table, and the sorted copy. Everything is read from the state. */
+/* The diagram: the calculation, the probe sequence and the table. Everything is read from the state. */
 export default function HashCanvas({ state }) {
-  const lookup = state.operation !== 'traversal' && state.operation !== 'sorting';
-  const { table, capacity: m, at, marks, status, held, copy, path, calc } = state;
+  const lookup = state.operation !== 'traversal';
+  const { table, at, marks, status, held, path, calc, formula } = state;
+  const m = useCompact() ? METRICS.compact : METRICS.regular;
   const stageRef = useRef(null);
-  const copyRef = useRef(null);
 
   useEffect(() => {
     // After the nodes have reached their places.
@@ -122,7 +124,6 @@ export default function HashCanvas({ state }) {
       const stage = stageRef.current;
       const row = stage?.querySelector('.hsh-row.is-at');
       follow(stage, row?.querySelector('[data-active]') ?? row?.querySelector('.hsh-index'));
-      follow(copyRef.current, [...(copyRef.current?.querySelectorAll('[data-active]') ?? [])].at(-1));
     }, 60);
     return () => clearTimeout(timer);
   }, [state]);
@@ -130,7 +131,7 @@ export default function HashCanvas({ state }) {
   return (
     <div className="hsh-canvas">
       <div className="hsh-calc" aria-label="Hash calculation">
-        <p><span>Hash function</span> h(key) = ((key % {m}) + {m}) % {m}</p>
+        <p><span>Hash function</span> {formula}</p>
         {lookup && (
           <p className="hsh-calc__now" aria-live="polite">{calc.length ? calc.map((line) => <span key={line}>{line}</span>) : <span>not calculated yet</span>}</p>
         )}
@@ -148,16 +149,16 @@ export default function HashCanvas({ state }) {
 
       <div className="stk-stage hsh-stage" ref={stageRef} tabIndex={0} aria-label="Hash table diagram (scrolls inside its box when it is large)">
         <p className="stk-sr">{describe(state)}</p>
-        <div className={`hsh-table${table.open ? ' is-open' : ''}`} aria-hidden="true">
+        <div className={`hsh-table${table.open ? ' is-open' : ''}`} style={{ '--row-h': `${m.row}px` }} aria-hidden="true">
           {at !== null && (
-            <motion.span className="hsh-pointer" initial={false} animate={{ y: at * ROW }} transition={MOVE}>
+            <motion.span className="hsh-pointer" initial={false} animate={{ y: at * m.row }} transition={MOVE}>
               <span>{pointerText(state)}</span>
             </motion.span>
           )}
           {table.rows.map((row, index) => (
             <div key={index} className={`hsh-row${marks[index] ? ` is-${marks[index]}` : ''}${at === index ? ' is-at' : ''}`} data-row={index}>
               <span className="hsh-index">{index}</span>
-              {table.open ? <Slot slot={row} status={status} /> : <Chain nodes={row} status={status} changed={at === index ? state.changed : undefined} />}
+              {table.open ? <Slot slot={row} status={status} /> : <Chain nodes={row} status={status} changed={at === index ? state.changed : undefined} pitch={m.pitch} />}
               {table.open && ['home', 'collision', 'tombstone', 'free', 'match', 'stored'].includes(marks[index]) && (
                 <Note mark={marks[index]} probes={path.filter((p) => p.index === index)} />
               )}
@@ -165,33 +166,6 @@ export default function HashCanvas({ state }) {
           ))}
         </div>
       </div>
-
-      {copy && (
-        <div className="hsh-copy">
-          <p className="hsh-copy__title"><strong>Extracted entries</strong> a copy, sorted by key; the table above stays as it is</p>
-          <div className="stk-stage hsh-copy__stage" ref={copyRef} tabIndex={0} aria-label={`Extracted entries: ${copy.map((e) => e.key).join(', ') || 'none'}`}>
-            <div className="hsh-copy__plane" style={{ width: Math.max(copy.length, 1) * COPY_PITCH }} aria-hidden="true">
-              {!copy.length && <span className="hsh-copy__none">no entries</span>}
-              <AnimatePresence initial={false}>
-                {copy.map((entry, i) => (
-                  <motion.span
-                    key={entry.id}
-                    className="hsh-copy__item"
-                    data-copy={entry.key}
-                    initial={{ x: i * COPY_PITCH, y: -14, opacity: 0 }}
-                    animate={{ x: i * COPY_PITCH, y: 0, opacity: 1 }}
-                    exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                    transition={MOVE}
-                  >
-                    <Entry entry={entry} status={status[entry.id]} />
-                  </motion.span>
-                ))}
-              </AnimatePresence>
-              {copy.map((entry, i) => <span key={i} className="hsh-copy__index" style={{ left: i * COPY_PITCH }}>{i}</span>)}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
