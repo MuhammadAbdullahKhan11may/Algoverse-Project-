@@ -170,3 +170,13 @@
   .pb-btn { width: var(--size-40); height: var(--size-40); }
   .pb-btn--main { width: var(--size-48); height: var(--size-48); }
 }
+
+/* ---------- Tablets and other touch screens ----------
+   scale.css keeps the controls that have a set size. These get their height from padding or text, or were small before. */
+@media (min-width: 640px) and (pointer: coarse) {
+  .dash-nav__item { min-width: 44px; min-height: 44px; justify-content: center; }
+  .dash-group__head, .dash-segment button, .arr-tab, .sort-order__btn, .dash .dash-btn.dash-btn--small, .learn-tab, .viz-more__toggle, .playback__speed button { min-height: 40px; }
+  .arr-manual__input { width: 52px; height: 40px; }
+  .arr-manual__remove { width: 40px; height: 40px; }
+  .pb-slider { height: 32px; }
+}

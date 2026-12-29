@@ -147,23 +147,27 @@
   user-select: none;
 }
 /*
- * Long lines wrap only at spaces (never inside a name or a number) and string
- * literals stay in one piece. The continuation starts --wrap characters deeper
- * than the line's own indentation (--indent, set per line), so it cannot be
- * mistaken for a nested block (4 spaces) and has no line number of its own.
- * A single piece of code longer than the panel still scrolls inside the code box.
+ * Long lines wrap at spaces and string literals stay in one piece. The
+ * continuation starts --wrap characters deeper than the line's own indentation
+ * (--indent, set per line), so it cannot be mistaken for a nested block
+ * (4 spaces) and has no line number of its own.
+ * A piece that is longer than the panel (.is-long, see splitLongPieces) may also
+ * break before a member access, after a bracket or a comma, and at spaces in a
+ * string. Only if that is not enough does it break inside a name.
  */
 .code__text {
   --wrap: 2;
   flex: 1;
   min-width: 0;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding-left: calc((var(--indent, 0) + var(--wrap)) * 1ch);
   text-indent: calc((var(--indent, 0) + var(--wrap)) * -1ch);
   font-family: inherit;
   color: var(--code-text);
 }
 .code__text .tok-str { white-space: pre; }
+.code__text .tok-str.is-long { white-space: pre-wrap; }
 .code__line.is-related { background: rgb(var(--accent-rgb) / 0.06); border-left-color: rgb(var(--accent-rgb) / 0.4); }
 .code__line.is-active { background: rgb(var(--accent-rgb) / 0.15); border-left-color: var(--accent-color); }
 .code__line.is-active .code__num { color: var(--text-primary); font-weight: 700; }

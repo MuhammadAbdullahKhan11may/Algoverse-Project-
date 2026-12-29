@@ -50,3 +50,47 @@ export function tokenizeLine(line, language) {
   if (comment) tokens.push({ type: 'comment', text: comment });
   return tokens;
 }
+
+/* What fits on one line of the narrowest code panel, in characters. */
+const FITS = 28;
+
+/* Can the line break before character i of `line`? In code: before a member access, after an opening bracket, a comma
+   or ::. In a string: before a {placeholder}. */
+function canBreak(line, i, inString) {
+  const before = line[i - 1];
+  const next = line[i];
+  if (inString) return next === '{' && before !== '{' && before !== '"';
+  if (next === '.') return /[\w)\]]/.test(before) && /[A-Za-z_]/.test(line[i + 1] ?? '');
+  if (next === '-' && line[i + 1] === '>') return true;
+  if (before === '(' || before === '[') return next !== ')' && next !== ']';
+  return before === ',' || (before === ':' && line[i - 2] === ':');
+}
+
+/* Lines wrap at the spaces between tokens. A piece without such a space that is too long for the panel would run past its
+   edge, so its tokens are split into `parts`, between which the line may break, and are marked `long`. */
+export function splitLongPieces(tokens) {
+  const line = tokens.map((token) => token.text).join('');
+  const start = line.length - line.trimStart().length + 2; // where a continued line begins (see .code__text)
+  const inString = tokens.flatMap((token) => Array(token.text.length).fill(token.type === 'str'));
+  const isGap = (i) => i >= line.length || (/\s/.test(line[i]) && !inString[i]);
+  const long = [];
+  for (let i = 0, from = 0; i <= line.length; i += 1) {
+    if (isGap(i)) {
+      if (start + i - from > FITS) long.push(...Array(i - from).fill(true), false);
+      else long.push(...Array(i - from + 1).fill(false));
+      from = i + 1;
+    }
+  }
+  let at = 0;
+  return tokens.map((token) => {
+    const from = at;
+    at += token.text.length;
+    if (!long.slice(from, at).includes(true)) return { ...token, parts: [token.text] };
+    const parts = [''];
+    for (let i = from; i < at; i += 1) {
+      if (i > 0 && long[i] && long[i - 1] && canBreak(line, i, inString[i] && inString[i - 1])) parts.push('');
+      parts[parts.length - 1] += line[i];
+    }
+    return { ...token, parts, long: true };
+  });
+}

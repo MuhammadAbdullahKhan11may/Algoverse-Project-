@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy, Terminal } from 'lucide-react';
-import { tokenizeLine } from '../utils/syntaxHighlight.js';
+import { splitLongPieces, tokenizeLine } from '../utils/syntaxHighlight.js';
 import { LANGUAGES } from '../algorithms/codeTemplates.js';
 
 /* Scrolls `el` into view inside `container` only when it is not fully visible. */
@@ -85,8 +85,10 @@ export default function CodeViewer({ language, code, state }) {
               <div key={n} className={`code__line${cls}`} data-line={n} aria-current={activeLines.has(n) ? 'step' : undefined}>
                 <span className="code__num" aria-hidden="true">{n}</span>
                 <code className="code__text" style={indent ? { '--indent': indent } : undefined}>
-                  {tokenizeLine(line, language).map((tok, j) => (
-                    <span key={j} className={`tok-${tok.type}`}>{tok.text}</span>
+                  {splitLongPieces(tokenizeLine(line, language)).map((tok, j) => (
+                    <span key={j} className={`tok-${tok.type}${tok.long ? ' is-long' : ''}`}>
+                      {tok.parts.map((part, k) => <Fragment key={k}>{k > 0 && <wbr />}{part}</Fragment>)}
+                    </span>
                   ))}
                   {line === '' && ' '}
                 </code>
